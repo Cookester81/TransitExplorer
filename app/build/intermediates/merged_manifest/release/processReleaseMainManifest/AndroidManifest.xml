@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="org.transitexplorer.demo"
-    android:versionCode="76"
-    android:versionName="0.69.4" >
+    android:versionCode="96"
+    android:versionName="0.69.24" >
 
     <uses-sdk
         android:minSdkVersion="33"
@@ -34,7 +34,7 @@
         android:icon="@mipmap/ic_launcher"
         android:label="Transit Explorer"
         android:roundIcon="@mipmap/ic_launcher"
-        android:theme="@android:style/Theme.Material.NoActionBar" >
+        android:theme="@style/TransitTheme" >
         <activity
             android:name="org.transitexplorer.demo.MainActivity"
             android:exported="true" >

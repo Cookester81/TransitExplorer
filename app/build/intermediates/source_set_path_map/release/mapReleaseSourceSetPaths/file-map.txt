@@ -14,10 +14,10 @@ org.transitexplorer.demo.app-android-sdk-11.8.0-12 /home/cloud/.gradle/caches/9.
 org.transitexplorer.demo.app-lifecycle-viewmodel-2.6.2-13 /home/cloud/.gradle/caches/9.6.0/transforms/c47210b4f3b1d8356cbe558f67b28b1d/transformed/lifecycle-viewmodel-2.6.2/res
 org.transitexplorer.demo.app-fragment-1.8.2-14 /home/cloud/.gradle/caches/9.6.0/transforms/c68622f03602b1ac8d4f20695a49a6c9/transformed/fragment-1.8.2/res
 org.transitexplorer.demo.app-activity-1.8.1-15 /home/cloud/.gradle/caches/9.6.0/transforms/f6cb7f6e1064b5987bcba1890b5f371f/transformed/activity-1.8.1/res
-org.transitexplorer.demo.app-pngs-16 /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/build/generated/res/pngs/release
-org.transitexplorer.demo.app-resValues-17 /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/build/generated/res/resValues/release
-org.transitexplorer.demo.app-packageReleaseResources-18 /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/build/intermediates/incremental/release/packageReleaseResources/merged.dir
-org.transitexplorer.demo.app-packageReleaseResources-19 /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/build/intermediates/incremental/release/packageReleaseResources/stripped.dir
-org.transitexplorer.demo.app-release-20 /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/build/intermediates/merged_res/release/mergeReleaseResources
-org.transitexplorer.demo.app-main-21 /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/res
-org.transitexplorer.demo.app-release-22 /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/release/res
+org.transitexplorer.demo.app-pngs-16 /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/build/generated/res/pngs/release
+org.transitexplorer.demo.app-resValues-17 /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/build/generated/res/resValues/release
+org.transitexplorer.demo.app-packageReleaseResources-18 /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/build/intermediates/incremental/release/packageReleaseResources/merged.dir
+org.transitexplorer.demo.app-packageReleaseResources-19 /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/build/intermediates/incremental/release/packageReleaseResources/stripped.dir
+org.transitexplorer.demo.app-release-20 /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/build/intermediates/merged_res/release/mergeReleaseResources
+org.transitexplorer.demo.app-main-21 /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/res
+org.transitexplorer.demo.app-release-22 /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/release/res

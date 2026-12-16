@@ -1,6 +1,6 @@
 plugins { id 'com.android.application' }
 android { namespace 'org.transitexplorer.demo'; compileSdk 35
- defaultConfig { applicationId 'org.transitexplorer.demo'; minSdk 33; targetSdk 35; versionCode 76; versionName '0.69.4' }
+ defaultConfig { applicationId 'org.transitexplorer.demo'; minSdk 33; targetSdk 35; versionCode 96; versionName '0.69.24' }
  // Temporary local-build workaround for release lint on JDK 25.
  lint { checkReleaseBuilds = false }
  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }

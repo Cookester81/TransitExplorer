@@ -178,6 +178,8 @@ drawable ic_call_answer_video
 drawable ic_call_answer_video_low
 drawable ic_call_decline
 drawable ic_call_decline_low
+drawable ic_coffee
+drawable ic_settings
 drawable launcher_foreground
 drawable maplibre_compass_icon
 drawable maplibre_info_bg_selector
@@ -345,6 +347,7 @@ style TextAppearance_Compat_Notification_Info
 style TextAppearance_Compat_Notification_Line2
 style TextAppearance_Compat_Notification_Time
 style TextAppearance_Compat_Notification_Title
+style TransitTheme
 style Widget_Compat_NotificationActionContainer
 style Widget_Compat_NotificationActionText
 style maplibre_LocationComponent

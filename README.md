@@ -1,12 +1,47 @@
 # Transit Explorer
 
-<p align="center"><img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="112" alt="Transit Explorer icon"></p>
+<p align="center"><img src="docs/transit_explorer_icon.png" width="112" alt="Transit Explorer icon"></p>
 
 **Explore public transport. Understand your connections. Chart your own journey.**
 
 Transit Explorer is an independent Android application for exploring public transit networks, browsing scheduled departures and building personalised, multi-operator journeys using publicly available General Transit Feed Specification (GTFS) data.
 
-**Current development release:** v0.69.4 · Android 13+ · Experimental/test release
+**Current development release:** v0.69.19 · Android 13+ · Experimental/test release
+
+## Application screenshots
+
+Screenshot gallery coming soon. See [screenshot setup](docs/screenshots/README.md) for the planned gallery and filenames.
+
+<!-- Remove this comment wrapper after adding all seven screenshots.
+<p align="center">
+  <img src="docs/screenshots/01_station_map.png" width="30%" alt="Station map">
+  <img src="docs/screenshots/02_departure_board.png" width="30%" alt="Departure board">
+  <img src="docs/screenshots/03_journey_map.png" width="30%" alt="Journey map">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/04_gps_navigation.png" width="30%" alt="GPS navigation">
+  <img src="docs/screenshots/05_stop_search.png" width="30%" alt="Stop search">
+  <img src="docs/screenshots/06_settings.png" width="30%" alt="Settings">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/07_support_development.png" width="30%" alt="Buy me a coffee">
+</p>
+
+-->
+
+## Support Transit Explorer
+
+If you find Transit Explorer useful and would like to support its independent development, voluntary donations are welcome. All existing functionality remains available without donating.
+
+**PayPal recipient:** `stevecooke.c@gmail.com`
+
+Open [PayPal](https://www.paypal.com/) and use the Send payment option with the email above. Verify the recipient before sending. No amount or currency is preset.
+
+**Bitcoin (BTC) — mainnet:** `bc1qr5n4feh27pktff0cmu3m4n2zd70s466tsrxzk3`
+
+Copy the address into your Bitcoin wallet. Verify the address and network before sending. Contributions are voluntary and are not required to unlock any features.
 
 ## Purpose and vision
 
@@ -130,7 +165,7 @@ The `-r` flag updates an existing installation while retaining app data when the
 
 ### 1. Import transit data
 
-Open **Networks** (the transit network manager). Download/update all public feeds or select individual networks. Alternatively, use **Import GTFS** to select a compatible GTFS ZIP downloaded from an operator. Accept applicable data licence terms, including the YRT notice, when prompted.
+Open **Settings (gear icon) → Networks** (the transit network manager). Download/update all public feeds or select individual networks. Alternatively, use **Settings → Import GTFS** to select a compatible GTFS ZIP downloaded from an operator. Accept applicable data licence terms, including the YRT notice, when prompted.
 
 Allow the import to finish and confirm the required networks are enabled. If an automatic download fails, try a fresh official feed manually. Refresh data regularly because published timetables expire and change.
 
@@ -223,3 +258,47 @@ Gold compass labels indicate approximate outbound direction. MULTI means multipl
 ### v0.69.4 — Operator display names
 
 Stop search results show the full operator name and stop ID on a second line, alongside the existing compass indicator. Departure board route labels and journey timeline labels also use full operator names. Internal GTFS identifiers and direction calculations are unchanged.
+
+## v0.69.5 map experiment
+Major stations use locally drawn building icons. The station map offsets overlapping icons and draws thin leader lines to their original coordinates; layout refreshes when the camera settles. Dense or offscreen icons may be omitted until zooming in. Journey maps use building icons at actual waypoint coordinates to preserve GPS navigation. Classification uses stop names and operator heuristics.
+
+## v0.69.8
+Restores v0.69.5 map layout and station roofs with distinct front-facing rail, subway, airport rail and bus silhouettes. Existing station classification and leader lines unchanged.
+
+
+## v0.69.9
+- Blue hub markers now show a front-facing bus and silver/red subway train under a shared roof. Existing marker size, classification and leader-line placement are unchanged. The hub symbol is generic and does not verify the modes served at each station.
+
+## v0.69.10 — Voluntary support
+- Added a Donate button to the station map header and a PayPal donation link to this README. No transit functionality or GTFS schema changes.
+
+## v0.69.11 — Personal PayPal support
+- Replaced the donation checkout URL with a copyable recipient email and optional PayPal homepage link.
+
+## v0.69.13 — Redesigned support panel
+- Custom charcoal and gold support dialog with selectable PayPal email, dedicated copy button, optional PayPal homepage and close button. No Bitcoin option or donation checkout URL.
+
+## v0.69.14 — Charcoal and gold theme
+
+Unified dark surfaces, gold Android control accents, cream button labels, gold Donate button and recoloured launcher artwork. Transport category colours and GPS indicators are retained.
+
+## v0.69.15 — Bitcoin support
+
+Added a selectable Bitcoin mainnet address and independent copy button to the existing black and gold support panel, alongside PayPal. Updated the README support section.
+
+## v0.69.16 — Compact map header
+
+The gold gear opens Settings (Import GTFS, Networks and Diagnostics). The gold coffee cup opens the voluntary PayPal and Bitcoin support panel. Both icons have accessible labels and long-press tooltips.
+
+## v0.69.17 — GitHub screenshot gallery
+
+Added a documentation-only screenshot directory and ready-to-enable README gallery. No runtime functionality changed.
+
+## Backup & Restore (experimental)
+Open Settings → Backup & Restore. Complete ZIP backups contain imported transit rows and preferences; lightweight backups contain preferences only. Restore replaces preferences and, for complete backups, transit rows. Keep a separate backup before restoring. Backups are not encrypted and may contain personal journey locations.
+
+### Live backup progress (v0.69.21)
+Export reports actual transit rows processed and serialized bytes; restore reports extracted bytes and actual row-stream bytes consumed during database insertion. Percentages and ETA are stage-specific, with indeterminate progress for stages without a known total. Cancellation is available before final commit; incomplete exports are deleted where the document provider permits. Restore uses a temporary row file and a database transaction. Preferences and database commits are not jointly atomic. Keep a separate backup and enough free storage for the extracted rows and database transaction. ZIP format 1 remains compatible.
+
+## v0.69.23 — GTFS transfer progress
+Automatic, manual and local GTFS imports display per-network transfer bytes and archive-read progress. Known HTTP content lengths are checked; partial HTTP responses are rejected. Import results report archive size, source and stored row counts. Unknown totals remain indeterminate. Archive-read progress is not database commit progress. Existing feeds are retained on failed transactional imports.

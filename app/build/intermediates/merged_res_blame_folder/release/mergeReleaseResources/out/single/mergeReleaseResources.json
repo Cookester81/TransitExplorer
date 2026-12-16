@@ -1,11 +1,19 @@
 [
     {
-        "merged": "org.transitexplorer.demo.app-release-20:/mipmap-xxxhdpi_ic_launcher.png.flat",
-        "source": "org.transitexplorer.demo.app-main-21:/mipmap-xxxhdpi/ic_launcher.png"
-    },
-    {
         "merged": "org.transitexplorer.demo.app-release-20:/drawable-mdpi_launcher_foreground.png.flat",
         "source": "org.transitexplorer.demo.app-main-21:/drawable-mdpi/launcher_foreground.png"
+    },
+    {
+        "merged": "org.transitexplorer.demo.app-release-20:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "org.transitexplorer.demo.app-main-21:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "org.transitexplorer.demo.app-release-20:/drawable-xhdpi_launcher_foreground.png.flat",
+        "source": "org.transitexplorer.demo.app-main-21:/drawable-xhdpi/launcher_foreground.png"
+    },
+    {
+        "merged": "org.transitexplorer.demo.app-release-20:/mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "org.transitexplorer.demo.app-main-21:/mipmap-xxxhdpi/ic_launcher.png"
     },
     {
         "merged": "org.transitexplorer.demo.app-release-20:/mipmap-xxhdpi_ic_launcher.png.flat",
@@ -16,8 +24,8 @@
         "source": "org.transitexplorer.demo.app-main-21:/mipmap-xhdpi/ic_launcher.png"
     },
     {
-        "merged": "org.transitexplorer.demo.app-release-20:/mipmap-anydpi-v26_ic_launcher.xml.flat",
-        "source": "org.transitexplorer.demo.app-main-21:/mipmap-anydpi-v26/ic_launcher.xml"
+        "merged": "org.transitexplorer.demo.app-release-20:/drawable_ic_coffee.xml.flat",
+        "source": "org.transitexplorer.demo.app-main-21:/drawable/ic_coffee.xml"
     },
     {
         "merged": "org.transitexplorer.demo.app-release-20:/mipmap-mdpi_ic_launcher.png.flat",
@@ -28,12 +36,12 @@
         "source": "org.transitexplorer.demo.app-main-21:/mipmap-hdpi/ic_launcher.png"
     },
     {
-        "merged": "org.transitexplorer.demo.app-release-20:/drawable-xxxhdpi_launcher_foreground.png.flat",
-        "source": "org.transitexplorer.demo.app-main-21:/drawable-xxxhdpi/launcher_foreground.png"
+        "merged": "org.transitexplorer.demo.app-release-20:/drawable_ic_settings.xml.flat",
+        "source": "org.transitexplorer.demo.app-main-21:/drawable/ic_settings.xml"
     },
     {
-        "merged": "org.transitexplorer.demo.app-release-20:/drawable-xhdpi_launcher_foreground.png.flat",
-        "source": "org.transitexplorer.demo.app-main-21:/drawable-xhdpi/launcher_foreground.png"
+        "merged": "org.transitexplorer.demo.app-release-20:/drawable-xxxhdpi_launcher_foreground.png.flat",
+        "source": "org.transitexplorer.demo.app-main-21:/drawable-xxxhdpi/launcher_foreground.png"
     },
     {
         "merged": "org.transitexplorer.demo.app-release-20:/drawable-xxhdpi_launcher_foreground.png.flat",
