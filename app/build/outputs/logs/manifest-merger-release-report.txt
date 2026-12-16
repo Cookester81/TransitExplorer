@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:1-726
-INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:1-726
-INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:1-726
-INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:1-726
+ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:1-726
+INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:1-726
+INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:1-726
+INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:1-726
 MERGED from [org.maplibre.gl:android-sdk:11.8.0] /home/cloud/.gradle/caches/9.6.0/transforms/b9ac61f4b2fb011b3711b087c102fc7e/transformed/android-sdk-11.8.0/AndroidManifest.xml:2:1-19:12
 MERGED from [androidx.fragment:fragment:1.8.2] /home/cloud/.gradle/caches/9.6.0/transforms/c68622f03602b1ac8d4f20695a49a6c9/transformed/fragment-1.8.2/AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.activity:activity:1.8.1] /home/cloud/.gradle/caches/9.6.0/transforms/f6cb7f6e1064b5987bcba1890b5f371f/transformed/activity-1.8.1/AndroidManifest.xml:17:1-22:12
@@ -28,34 +28,34 @@ MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/cloud/.gradle/caches/9
 MERGED from [com.jakewharton.timber:timber:5.0.1] /home/cloud/.gradle/caches/9.6.0/transforms/4896ac4440332136fd072eeb77f2c636/transformed/timber-5.0.1/AndroidManifest.xml:2:1-9:12
 MERGED from [androidx.annotation:annotation-experimental:1.4.0] /home/cloud/.gradle/caches/9.6.0/transforms/aff79ebf9777ac59b46516bf224b2bbd/transformed/annotation-experimental-1.4.0/AndroidManifest.xml:2:1-7:12
 	package
-		INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml
+		INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml
 	android:versionName
-		INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml
+		INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml
 	android:versionCode
-		INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml
+		INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml
 	xmlns:android
-		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:11-69
+		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:11-69
 uses-permission#android.permission.INTERNET
-ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:70-131
+ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:70-131
 MERGED from [org.maplibre.gl:android-sdk:11.8.0] /home/cloud/.gradle/caches/9.6.0/transforms/b9ac61f4b2fb011b3711b087c102fc7e/transformed/android-sdk-11.8.0/AndroidManifest.xml:13:5-67
 MERGED from [org.maplibre.gl:android-sdk:11.8.0] /home/cloud/.gradle/caches/9.6.0/transforms/b9ac61f4b2fb011b3711b087c102fc7e/transformed/android-sdk-11.8.0/AndroidManifest.xml:13:5-67
 	android:name
-		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:87-129
+		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:87-129
 uses-permission#android.permission.ACCESS_FINE_LOCATION
-ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:131-204
+ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:131-204
 MERGED from [org.maplibre.gl:android-sdk:11.8.0] /home/cloud/.gradle/caches/9.6.0/transforms/b9ac61f4b2fb011b3711b087c102fc7e/transformed/android-sdk-11.8.0/AndroidManifest.xml:17:5-79
 MERGED from [org.maplibre.gl:android-sdk:11.8.0] /home/cloud/.gradle/caches/9.6.0/transforms/b9ac61f4b2fb011b3711b087c102fc7e/transformed/android-sdk-11.8.0/AndroidManifest.xml:17:5-79
 	android:name
-		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:148-202
+		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:148-202
 uses-permission#android.permission.ACCESS_COARSE_LOCATION
-ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:204-279
+ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:204-279
 MERGED from [org.maplibre.gl:android-sdk:11.8.0] /home/cloud/.gradle/caches/9.6.0/transforms/b9ac61f4b2fb011b3711b087c102fc7e/transformed/android-sdk-11.8.0/AndroidManifest.xml:16:5-81
 MERGED from [org.maplibre.gl:android-sdk:11.8.0] /home/cloud/.gradle/caches/9.6.0/transforms/b9ac61f4b2fb011b3711b087c102fc7e/transformed/android-sdk-11.8.0/AndroidManifest.xml:16:5-81
 	android:name
-		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:221-277
+		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:221-277
 application
-ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:279-715
-INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:279-715
+ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:279-715
+INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:279-715
 MERGED from [androidx.core:core:1.13.1] /home/cloud/.gradle/caches/9.6.0/transforms/37a27513433e6931b336ccafd2f97036/transformed/core-1.13.1/AndroidManifest.xml:28:5-89
 MERGED from [androidx.core:core:1.13.1] /home/cloud/.gradle/caches/9.6.0/transforms/37a27513433e6931b336ccafd2f97036/transformed/core-1.13.1/AndroidManifest.xml:28:5-89
 MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/cloud/.gradle/caches/9.6.0/transforms/4bea28cece74aeb88b523c97aa73abc1/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
@@ -67,39 +67,39 @@ MERGED from [androidx.startup:startup-runtime:1.1.1] /home/cloud/.gradle/caches/
 MERGED from [com.jakewharton.timber:timber:5.0.1] /home/cloud/.gradle/caches/9.6.0/transforms/4896ac4440332136fd072eeb77f2c636/transformed/timber-5.0.1/AndroidManifest.xml:7:5-20
 MERGED from [com.jakewharton.timber:timber:5.0.1] /home/cloud/.gradle/caches/9.6.0/transforms/4896ac4440332136fd072eeb77f2c636/transformed/timber-5.0.1/AndroidManifest.xml:7:5-20
 	android:extractNativeLibs
-		INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml
+		INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml
 	android:appComponentFactory
 		ADDED from [androidx.core:core:1.13.1] /home/cloud/.gradle/caches/9.6.0/transforms/37a27513433e6931b336ccafd2f97036/transformed/core-1.13.1/AndroidManifest.xml:28:18-86
 	android:label
-		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:425-457
+		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:425-457
 	android:roundIcon
-		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:327-366
+		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:327-366
 	android:icon
-		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:292-326
+		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:292-326
 	android:allowBackup
-		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:458-485
+		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:458-485
 	android:theme
-		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:367-424
+		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:367-424
 activity#org.transitexplorer.demo.MainActivity
-ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:486-701
+ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:486-701
 	android:exported
-		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:525-548
+		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:525-548
 	android:name
-		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:496-524
+		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:496-524
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:549-690
+ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:549-690
 action#android.intent.action.MAIN
-ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:564-615
+ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:564-615
 	android:name
-		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:572-613
+		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:572-613
 category#android.intent.category.LAUNCHER
-ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:615-674
+ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:615-674
 	android:name
-		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:625-672
+		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:625-672
 uses-sdk
-INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
-INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml
-INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml
+INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml
+INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml
 MERGED from [org.maplibre.gl:android-sdk:11.8.0] /home/cloud/.gradle/caches/9.6.0/transforms/b9ac61f4b2fb011b3711b087c102fc7e/transformed/android-sdk-11.8.0/AndroidManifest.xml:5:5-44
 MERGED from [org.maplibre.gl:android-sdk:11.8.0] /home/cloud/.gradle/caches/9.6.0/transforms/b9ac61f4b2fb011b3711b087c102fc7e/transformed/android-sdk-11.8.0/AndroidManifest.xml:5:5-44
 MERGED from [androidx.fragment:fragment:1.8.2] /home/cloud/.gradle/caches/9.6.0/transforms/c68622f03602b1ac8d4f20695a49a6c9/transformed/fragment-1.8.2/AndroidManifest.xml:5:5-44
@@ -147,9 +147,9 @@ MERGED from [com.jakewharton.timber:timber:5.0.1] /home/cloud/.gradle/caches/9.6
 MERGED from [androidx.annotation:annotation-experimental:1.4.0] /home/cloud/.gradle/caches/9.6.0/transforms/aff79ebf9777ac59b46516bf224b2bbd/transformed/annotation-experimental-1.4.0/AndroidManifest.xml:5:5-44
 MERGED from [androidx.annotation:annotation-experimental:1.4.0] /home/cloud/.gradle/caches/9.6.0/transforms/aff79ebf9777ac59b46516bf224b2bbd/transformed/annotation-experimental-1.4.0/AndroidManifest.xml:5:5-44
 	android:targetSdkVersion
-		INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml
+		INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml
 	android:minSdkVersion
-		INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml
+		INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml
 uses-feature#0x00030000
 ADDED from [org.maplibre.gl:android-sdk:11.8.0] /home/cloud/.gradle/caches/9.6.0/transforms/b9ac61f4b2fb011b3711b087c102fc7e/transformed/android-sdk-11.8.0/AndroidManifest.xml:7:5-9:35
 	android:glEsVersion

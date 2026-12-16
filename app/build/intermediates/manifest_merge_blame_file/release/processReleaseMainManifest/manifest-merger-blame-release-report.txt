@@ -1,22 +1,22 @@
 1<?xml version="1.0" encoding="utf-8"?>
 2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
 3    package="org.transitexplorer.demo"
-4    android:versionCode="71"
-5    android:versionName="0.68.0" >
+4    android:versionCode="76"
+5    android:versionName="0.69.4" >
 6
 7    <uses-sdk
 8        android:minSdkVersion="33"
 9        android:targetSdkVersion="35" />
 10
 11    <uses-permission android:name="android.permission.INTERNET" />
-11-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:70-131
-11-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:87-129
+11-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:70-131
+11-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:87-129
 12    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-12-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:131-204
-12-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:148-202
+12-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:131-204
+12-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:148-202
 13    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" /> <!-- OpenGL ES 3.0 required -->
-13-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:204-279
-13-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:221-277
+13-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:204-279
+13-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:221-277
 14    <uses-feature
 14-->[org.maplibre.gl:android-sdk:11.8.0] /home/cloud/.gradle/caches/9.6.0/transforms/b9ac61f4b2fb011b3711b087c102fc7e/transformed/android-sdk-11.8.0/AndroidManifest.xml:7:5-9:35
 15        android:glEsVersion="0x00030000"
@@ -49,35 +49,35 @@
 28-->[androidx.core:core:1.13.1] /home/cloud/.gradle/caches/9.6.0/transforms/37a27513433e6931b336ccafd2f97036/transformed/core-1.13.1/AndroidManifest.xml:26:22-94
 29
 30    <application
-30-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:279-715
+30-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:279-715
 31        android:allowBackup="false"
-31-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:458-485
+31-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:458-485
 32        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
 32-->[androidx.core:core:1.13.1] /home/cloud/.gradle/caches/9.6.0/transforms/37a27513433e6931b336ccafd2f97036/transformed/core-1.13.1/AndroidManifest.xml:28:18-86
 33        android:extractNativeLibs="false"
 34        android:icon="@mipmap/ic_launcher"
-34-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:292-326
+34-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:292-326
 35        android:label="Transit Explorer"
-35-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:425-457
+35-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:425-457
 36        android:roundIcon="@mipmap/ic_launcher"
-36-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:327-366
+36-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:327-366
 37        android:theme="@android:style/Theme.Material.NoActionBar" >
-37-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:367-424
+37-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:367-424
 38        <activity
-38-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:486-701
+38-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:486-701
 39            android:name="org.transitexplorer.demo.MainActivity"
-39-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:496-524
+39-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:496-524
 40            android:exported="true" >
-40-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:525-548
+40-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:525-548
 41            <intent-filter>
-41-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:549-690
+41-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:549-690
 42                <action android:name="android.intent.action.MAIN" />
-42-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:564-615
-42-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:572-613
+42-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:564-615
+42-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:572-613
 43
 44                <category android:name="android.intent.category.LAUNCHER" />
-44-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:615-674
-44-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:625-672
+44-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:615-674
+44-->/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer_v0.69.4/app/src/main/AndroidManifest.xml:1:625-672
 45            </intent-filter>
 46        </activity>
 47

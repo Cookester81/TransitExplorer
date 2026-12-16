@@ -6,7 +6,7 @@
 
 Transit Explorer is an independent Android application for exploring public transit networks, browsing scheduled departures and building personalised, multi-operator journeys using publicly available General Transit Feed Specification (GTFS) data.
 
-**Current development release:** v0.68.0 · Android 13+ · Experimental/test release
+**Current development release:** v0.69.4 · Android 13+ · Experimental/test release
 
 ## Purpose and vision
 
@@ -115,7 +115,7 @@ Open the project in Android Studio, allow Gradle sync to finish, select a connec
 gradle assembleDebug
 ```
 
-The v0.68.0 source ZIP does not bundle a Gradle wrapper. If your local checkout already has a compatible wrapper, use `./gradlew assembleDebug` instead. Configure `ANDROID_HOME` or a local `local.properties` containing your SDK path if needed; do not commit machine-specific SDK paths.
+The v0.69.1 source ZIP does not bundle a Gradle wrapper. If your local checkout already has a compatible wrapper, use `./gradlew assembleDebug` instead. Configure `ANDROID_HOME` or a local `local.properties` containing your SDK path if needed; do not commit machine-specific SDK paths.
 
 Enable Developer options and USB debugging on your Android device, connect it, approve the debugging prompt and run:
 
@@ -136,7 +136,7 @@ Allow the import to finish and confirm the required networks are enabled. If an 
 
 ### 2. Explore the map
 
-Choose a starting point and destination if planning a journey. Adjust the geographic boundary to include useful interchange stations. Tap a stop or terminal to open its departure board. Stop search can help locate a specific stop by name or ID.
+Choose a starting point and destination if planning a journey. Adjust the geographic boundary to include useful interchange stations. Tap a stop or terminal to open its departure board. Stop search can help locate a specific stop by name or ID. Stop-search compass indicators are temporarily disabled to restore responsive searches and map loading. Departure-board compass indicators remain available.
 
 ### 3. Read a departure board
 
@@ -192,7 +192,7 @@ Internet access is still needed for feed downloads, uncached map tiles, online a
 - GPS progression and distance estimates are approximate; background tracking and arrival notifications are not implemented in this release.
 - Saved journeys retain their original scheduled times; loading one does not guarantee that those services still operate.
 - Older imported feeds may need reimporting to populate arrival, transport-type and pickup/drop-off fields.
-- v0.68.0 is a development release. Device compatibility and all features require further testing.
+- v0.69.1 is a development release. Device compatibility and all features require further testing.
 
 ## Technology
 
@@ -211,3 +211,15 @@ Transit Explorer is independent and is not an official application of any listed
 Report reproducible issues through the repository's [Issues](https://github.com/Cookester81/TransitExplorer/issues) page, if enabled. Include the app version, Android version, operator, stop, date/time and expected versus observed behaviour. Remove personal locations and other private information from screenshots and diagnostic logs before sharing.
 
 The project's guiding principle is simple: **make public transport information more accessible, understandable and useful, while leaving the passenger in control of the journey.**
+
+
+### v0.69.3 test build
+Stop search displays results first, then adds gold compass labels using a separate cancellable worker. Directions use explicit directional stop names or a bounded sample of scheduled next stops; they are indicative, not exhaustive. No schema change or reimport required.
+
+
+### Stop search direction indicators (v0.69.3)
+Gold compass labels indicate approximate outbound direction. MULTI means multiple directions or no single direction established, including while background calculation is pending. Search remains independent of direction enrichment.
+
+### v0.69.4 — Operator display names
+
+Stop search results show the full operator name and stop ID on a second line, alongside the existing compass indicator. Departure board route labels and journey timeline labels also use full operator names. Internal GTFS identifiers and direction calculations are unchanged.
