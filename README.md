@@ -1,4 +1,4 @@
-# Transit Explorer
+# Transit Explorer — Toronto & Greater Toronto Area (GTA), Ontario, Canada
 
 <p align="center"><img src="docs/transit_explorer_icon.png" width="112" alt="Transit Explorer icon"></p>
 
@@ -6,13 +6,18 @@
 
 Transit Explorer is an independent Android application for exploring public transit networks, browsing scheduled departures and building personalised, multi-operator journeys using publicly available General Transit Feed Specification (GTFS) data.
 
-**Current development release:** v0.69.19 · Android 13+ · Experimental/test release
+The application is currently configured for **Toronto and the Greater Toronto Area (GTA), Ontario, Canada**, including regional connections supported by GO Transit.
+
+**Current development release:** v0.69.24 · Android 13+ · Experimental/test release
+
+**Geographic coverage:** Toronto, York Region, Durham Region and surrounding communities served by the supported transit networks.
 
 ## Application screenshots
 
 Screenshot gallery coming soon. See [screenshot setup](docs/screenshots/README.md) for the planned gallery and filenames.
 
 <!-- Remove this comment wrapper after adding all seven screenshots.
+
 <p align="center">
   <img src="docs/screenshots/01_station_map.png" width="30%" alt="Station map">
   <img src="docs/screenshots/02_departure_board.png" width="30%" alt="Departure board">
@@ -41,15 +46,21 @@ Open [PayPal](https://www.paypal.com/) and use the Send payment option with the 
 
 **Bitcoin (BTC) — mainnet:** `bc1qr5n4feh27pktff0cmu3m4n2zd70s466tsrxzk3`
 
-Copy the address into your Bitcoin wallet. Verify the address and network before sending. Contributions are voluntary and are not required to unlock any features.
+Copy the address into your Bitcoin wallet. Verify the address and network before sending.
+
+Contributions are voluntary and are not required to unlock any features.
 
 ## Purpose and vision
 
 Transit Explorer aims to give passengers greater control over how they understand and navigate public transport. Rather than relying exclusively on an automated route recommendation, users can inspect actual scheduled services, explore alternative connections, prioritise dependable interchange stations and chart a journey one leg at a time.
 
-The project originated from the practical challenge of travelling across the Greater Toronto Area using multiple transit operators, including early-morning and late-night connections. Its approach is map-first, schedule-driven and offline-first, with no requirement for a Google Maps API key or paid routing service.
+The project originated from the practical challenge of travelling across Toronto and the Greater Toronto Area, Ontario, Canada, using multiple transit operators, including early-morning and late-night connections.
+
+Its approach is map-first, schedule-driven and offline-first, with no requirement for a Google Maps API key or paid routing service.
 
 The goal is not to replace official transit information, but to make published schedules easier to explore, compare and use independently.
+
+Although currently configured for Toronto and its surrounding region, the underlying GTFS-based architecture provides a foundation for potential future expansion into other Canadian and international transit networks.
 
 ## Inspiration Behind Transit Explorer
 
@@ -69,7 +80,7 @@ Rather than continuing to engage in unnecessary conflict or assuming responsibil
 
 Transit Explorer was developed as a practical response to both challenges: the need for greater transparency in public transportation scheduling and the preservation of personal autonomy.
 
-By providing direct access to published transit schedules, departure boards, geographic direction indicators, manual journey charting and GPS-assisted monitoring, the application aims to give passengers greater visibility into their transportation options without relying exclusively on third-party journey recommendations.
+By providing direct access to published transit schedules, departure boards, geographic direction indicators, interactive station discovery, manual journey charting and GPS-assisted monitoring, the application aims to give passengers greater visibility into their transportation options without relying exclusively on third-party journey recommendations.
 
 The application embodies several fundamental principles:
 
@@ -95,6 +106,10 @@ While no application can guarantee that public transportation services will oper
 | Feature | Description |
 | --- | --- |
 | Interactive map | Explore stops, stations and terminals using MapLibre and OpenFreeMap. |
+| Explore Area | Drag and resize a geographic selection box to discover stations and stops without planning a journey. |
+| Station discovery | Identify major stations using graphical, colour-coded station icons. |
+| Street-level stop discovery | Optionally reveal ordinary transit stops within the selected area. |
+| Direct stop selection | Set discovered stops as your starting point or destination, or open their departure boards. |
 | Local GTFS database | Import and browse published schedules without an ongoing internet connection. |
 | Multi-operator support | Explore GO Transit, TTC, YRT, Durham Region Transit and UP Express. |
 | Geographic boundaries | Set start and destination points and adjust the area of interest. |
@@ -110,24 +125,35 @@ While no application can guarantee that public transportation services will oper
 | Waypoint navigation | Step through journey stops using fixed horizontal arrows adapted to overall journey direction. |
 | GPS monitoring | View current location, accuracy, speed, heading and estimated journey progress. |
 | Official schedule links | Open operator schedule pages in a browser for independent verification. |
+| Backup and restore | Export complete or lightweight backups and restore locally stored application data. |
+| Live progress indicators | Monitor GTFS downloads, imports, backups and restoration using measured processing progress. |
+| Download integrity | Check available HTTP content lengths, reject partial HTTP responses and validate required GTFS data. |
+| Independent data ownership | Store transit information, preferences and journeys locally without requiring a dedicated cloud account. |
+| Black and gold interface | Consistent charcoal surfaces, gold controls and colour-coded transport categories. |
 
-## Supported transit networks
+## Supported transit networks — Ontario, Canada
+
+Transit Explorer currently supports the following public transportation networks serving Toronto, the Greater Toronto Area and surrounding regions.
 
 | Network | Coverage | Official website |
 | --- | --- | --- |
-| GO Transit | Regional buses and trains | [GO Transit](https://www.gotransit.com/) |
-| TTC | Toronto buses, subway and streetcars | [TTC](https://www.ttc.ca/) |
-| YRT | York Region buses | [YRT](https://www.yrt.ca/) |
-| DRT | Durham Region buses | [Durham Region Transit](https://www.durhamregiontransit.com/) |
-| UP Express | Union–Pearson airport rail | [UP Express](https://www.upexpress.com/) |
+| GO Transit | Regional buses and trains across the Greater Toronto and Hamilton Area and beyond | [GO Transit](https://www.gotransit.com/) |
+| TTC | City of Toronto buses, subway and streetcars | [Toronto Transit Commission](https://www.ttc.ca/) |
+| YRT | York Region, including Vaughan, Markham and Richmond Hill | [York Region Transit](https://www.yrt.ca/) |
+| DRT | Durham Region, including Pickering, Ajax, Whitby and Oshawa | [Durham Region Transit](https://www.durhamregiontransit.com/) |
+| UP Express | Union Station to Toronto Pearson International Airport | [UP Express](https://www.upexpress.com/) |
 
-Coverage depends on imported feeds and their validity periods. This is not a worldwide transit database.
+Coverage depends on imported feeds and their validity periods. Not every transit operator serving the GTA is currently supported.
+
+**Transit Explorer is not currently a worldwide transit database.** Its preconfigured transit networks are specific to Toronto and the surrounding region of Ontario, Canada.
 
 ## Installation
 
 ### Option A — Install a trusted APK
 
-If a compiled APK is available on the repository's Releases page, download it to your Android device and open it. Android may ask you to allow installation from that source. Only install APKs from sources you trust. A source ZIP is not an installable APK.
+If a compiled APK is available on the repository's [Releases page](https://github.com/Cookester81/TransitExplorer/releases), download it to your Android device and open it.
+
+Android may ask you to allow installation from that source. Only install APKs from sources you trust. A source ZIP is not an installable APK.
 
 ### Option B — Build from source
 
@@ -135,8 +161,9 @@ Requirements:
 
 - Android 13 (API 33) or newer on the device.
 - Android Studio or Android SDK command-line tools, including SDK Platform 35 and appropriate build tools.
-- JDK 17 recommended; Android Gradle Plugin 8.7.3 and Gradle 8.9 are a compatible starting point.
-- Git, and Android Platform Tools (`adb`) for USB installation.
+- JDK 17 recommended.
+- Android Gradle Plugin 8.7.3 and a compatible Gradle installation.
+- Git and Android Platform Tools (`adb`) for USB installation.
 - Internet access for initial dependency downloads.
 
 ```bash
@@ -144,13 +171,21 @@ git clone https://github.com/Cookester81/TransitExplorer.git
 cd TransitExplorer
 ```
 
-Open the project in Android Studio, allow Gradle sync to finish, select a connected device and run the app. Alternatively, from a terminal with the Android SDK and Gradle configured:
+Open the project in Android Studio, allow Gradle sync to finish, select a connected device and run the app.
+
+Alternatively, if a compatible Gradle wrapper is available:
+
+```bash
+./gradlew clean assembleDebug
+```
+
+If the Gradle wrapper is unavailable, use a compatible system Gradle installation:
 
 ```bash
 gradle assembleDebug
 ```
 
-The v0.69.1 source ZIP does not bundle a Gradle wrapper. If your local checkout already has a compatible wrapper, use `./gradlew assembleDebug` instead. Configure `ANDROID_HOME` or a local `local.properties` containing your SDK path if needed; do not commit machine-specific SDK paths.
+Configure `ANDROID_HOME` or a local `local.properties` containing your SDK path if needed. Do not commit machine-specific SDK paths.
 
 Enable Developer options and USB debugging on your Android device, connect it, approve the debugging prompt and run:
 
@@ -159,25 +194,84 @@ adb devices
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The `-r` flag updates an existing installation while retaining app data when the signing key matches. Back up important journeys before changing signing keys or uninstalling. For distribution, create a signed release using Android Studio and keep signing keys private.
+The `-r` flag updates an existing installation while retaining application data when the signing key matches.
+
+Use the built-in Backup & Restore feature before changing signing keys or uninstalling the application.
+
+For distribution, create a signed release using Android Studio and keep signing keys private.
 
 ## Getting started
 
-### 1. Import transit data
+### 1. Import Toronto and GTA transit data
 
-Open **Settings (gear icon) → Networks** (the transit network manager). Download/update all public feeds or select individual networks. Alternatively, use **Settings → Import GTFS** to select a compatible GTFS ZIP downloaded from an operator. Accept applicable data licence terms, including the YRT notice, when prompted.
+Open **Settings (gear icon) → Networks**.
 
-Allow the import to finish and confirm the required networks are enabled. If an automatic download fails, try a fresh official feed manually. Refresh data regularly because published timetables expire and change.
+Download or update all supported public feeds, or select individual networks.
 
-### 2. Explore the map
+Alternatively, use **Settings → Import GTFS** to select a compatible GTFS ZIP downloaded from an operator.
 
-Choose a starting point and destination if planning a journey. Adjust the geographic boundary to include useful interchange stations. Tap a stop or terminal to open its departure board. Stop search can help locate a specific stop by name or ID. Stop-search compass indicators are temporarily disabled to restore responsive searches and map loading. Departure-board compass indicators remain available.
+Accept applicable data licence terms, including the YRT notice, when prompted.
 
-### 3. Read a departure board
+The application displays measured download and import progress, including:
 
-Boards normally show a two-hour window from the current time or the scheduled arrival of the preceding leg. Use the date selector, time interval and −2h/+2h controls to explore other services. Expand a departure using **+** to see downstream stops. Tap a downstream stop to explore its onward services.
+- Current transit network.
+- Downloaded bytes and total size when available.
+- Archive processing progress.
+- Download source.
+- Imported database record counts.
+- Completion or failure information.
 
-Direction indicators describe the overall displacement from the boarding stop to the trip's final stop, not every turn:
+Automatic updates may download only missing networks or networks requiring a refresh. This does not necessarily indicate an incomplete download.
+
+Allow the import to finish and confirm the required networks are enabled.
+
+Refresh data regularly because published timetables expire and change.
+
+### 2. Discover stations using Explore Area
+
+Introduced in v0.69.24, Explore Area allows passengers to discover transit infrastructure without first selecting a departure point or destination.
+
+1. Open the main map.
+2. Select **Explore Area**.
+3. Drag the geographic selection rectangle over the desired location.
+4. Resize the rectangle using its corner handles.
+5. Discover major stations and terminals within the selected area.
+6. Use the refresh options to include ordinary street-level stops or centre exploration around your GPS location.
+7. Tap a station or stop to view the available actions.
+
+Available actions include:
+
+- View departures.
+- Set as start.
+- Set as destination.
+
+Explore Area is particularly useful when visiting unfamiliar parts of Toronto or the GTA and identifying suitable starting points or interchange stations.
+
+The feature uses locally imported transit information and background geographic queries rather than automated journey calculations.
+
+Ordinary street-level markers are limited at closer zoom levels to protect application performance.
+
+### 3. Explore the map and search for stops
+
+Choose a starting point and destination if planning a journey.
+
+Adjust the geographic boundary to include useful interchange stations.
+
+Stop search can help locate a specific stop by name or ID. Search results include full operator names, stop IDs and indicative compass labels.
+
+Major stations use graphical building icons with distinct front-facing transport silhouettes. Overlapping station icons may be repositioned using thin leader lines to identify their original coordinates.
+
+Ordinary street stops use simpler markers to reduce visual clutter.
+
+### 4. Read a departure board
+
+Boards normally show a two-hour window from the current time or the scheduled arrival of the preceding leg.
+
+Use the date selector, time interval and −2h/+2h controls to explore other services.
+
+Expand a departure using **+** to see downstream stops. Tap a downstream stop to explore its onward services.
+
+Direction indicators describe the overall displacement from the boarding stop to the trip's final stop, not every turn.
 
 | Indicator | Meaning |
 | --- | --- |
@@ -185,11 +279,16 @@ Direction indicators describe the overall displacement from the boarding stop to
 | → E | Mostly eastbound |
 | ↑ N | Mostly northbound |
 | ↓ S | Mostly southbound |
+| MULTI | Multiple directions or no single predominant direction established in stop search |
 | · | Direction unavailable |
 
-Use **All**, W, E, N or S to filter the board. Services that terminate at the current stop or prohibit boarding are excluded where the imported data supports that determination. Use **Web Schedules** to check official information.
+Use **All**, W, E, N or S to filter the departure board.
 
-### 4. Chart a journey
+Services that terminate at the current stop or prohibit boarding are excluded where the imported data supports that determination.
+
+Use **Web Schedules** to check official information.
+
+### 5. Chart a journey
 
 1. Open the departure board for your starting stop.
 2. Expand a suitable service and inspect its downstream stops.
@@ -198,107 +297,224 @@ Use **All**, W, E, N or S to filter the board. Services that terminate at the cu
 5. Look for orange-highlighted services that directly reach your destination area; confirm the desired service and continue charting.
 6. Open **My Journey** to review, save or load a journey, then choose **Show on map**.
 
-Yellow highlights identify bookmarked/selected services and charted journey elements. Orange highlights identify potential direct services. Always check that transfers allow sufficient time for walking, platform changes and delays.
+Yellow highlights identify bookmarked or selected services and charted journey elements.
 
-### 5. Navigate the journey map
+Orange highlights identify potential direct services.
 
-The map shows the charted route and its stop sequence. Orange pins indicate ordinary stops; red pins indicate recognised hubs or terminals. Hub recognition is based on stop naming heuristics, not a verified count of connecting services.
+Always check that transfers allow sufficient time for walking, platform changes and delays.
 
-Expand or collapse the journey timeline using the +/− controls. Boarding and alighting entries remain visible; intermediate stops can be expanded. Select a waypoint to view its name and scheduled time, or use the horizontal arrows to step through the sequence. For predominantly westbound journeys the left arrow advances; otherwise the right arrow advances. Opening a waypoint departure board and returning should restore the journey view.
+### 6. Navigate the journey map
 
-### 6. Use GPS monitoring
+The map shows the charted route and its stop sequence.
 
-Tap the floating location/crosshair button in the bottom-right corner of the map and grant precise location permission if desired. The blue marker represents your device location, with an accuracy circle when available. Follow mode centres the map on your movement; manually moving the map pauses following, and tapping the button resumes it. Long-press the button to disable GPS.
+Graphical station icons distinguish recognised hubs and terminals, while simpler markers identify ordinary stops.
 
-GPS monitoring can show speed, heading, approximate distance to the next stop and estimated schedule progress. These are device-derived estimates, not live vehicle positions. Current monitoring is foreground-only; underground reception may be poor and stale fixes should not be relied on.
+Hub recognition is based on stop naming and operator heuristics, not a verified count of connecting services.
+
+Expand or collapse the journey timeline using the +/− controls. Boarding and alighting entries remain visible; intermediate stops can be expanded.
+
+Select a waypoint to view its name and scheduled time, or use the horizontal arrows to step through the sequence.
+
+For predominantly westbound journeys the left arrow advances; otherwise the right arrow advances.
+
+Opening a waypoint departure board and returning should restore the journey view.
+
+### 7. Use GPS monitoring
+
+Tap the floating location/crosshair button in the bottom-right corner of the map and grant precise location permission if desired.
+
+The blue marker represents your device location, with an accuracy circle when available.
+
+Follow mode centres the map on your movement. Manually moving the map pauses following, and tapping the button resumes it.
+
+Long-press the button to disable GPS.
+
+GPS monitoring can show:
+
+- Current location.
+- Location accuracy.
+- Speed.
+- Heading.
+- Approximate distance to the next stop.
+- Estimated schedule progress.
+
+These are device-derived estimates, not live vehicle positions.
+
+Current monitoring is foreground-only. Underground reception may be poor, and stale fixes should not be relied on.
+
+## Backup & Restore
+
+Open **Settings → Backup & Restore**.
+
+Transit Explorer supports two backup formats:
+
+| Backup type | Contents |
+| --- | --- |
+| Complete backup | Imported transit database rows and application preferences, including locally saved journey information. |
+| Lightweight backup | Application preferences without the imported transit database rows. |
+
+Backups are exported as ZIP archives using the Android file picker.
+
+They can be stored on your device, external storage, computer or a storage provider of your choice.
+
+### Live backup and restore progress
+
+The application reports measured processing progress, including:
+
+- Actual transit rows processed during export.
+- Serialized bytes processed.
+- Extracted bytes during restoration.
+- Row-stream bytes consumed during database insertion.
+- Processing speed.
+- Elapsed time.
+- Estimated remaining time where a meaningful estimate is available.
+- Current processing stage.
+
+Percentages and estimated remaining times are stage-specific. Operations without a known total display indeterminate progress rather than fabricated percentages.
+
+Cancellation is available before final commitment. Incomplete exports are deleted where the document provider permits.
+
+Restore uses temporary row storage and a database transaction.
+
+ZIP backup format 1 remains compatible.
+
+### Important backup considerations
+
+- Backups are not encrypted and may contain personal journey locations.
+- Restoration replaces application preferences and, for complete backups, imported transit rows.
+- Database and preference commits are not jointly atomic.
+- Keep a separate backup before attempting restoration.
+- Ensure sufficient free storage for extracted rows and database transactions.
+- Confirm a successful backup before uninstalling or changing APK signing keys.
+
+## Download and import integrity
+
+Transit Explorer includes additional checks to improve the reliability and transparency of GTFS data transfers.
+
+These include:
+
+- Rejection of partial HTTP responses.
+- Comparison of downloaded file size against advertised content length when available.
+- Validation of required GTFS files.
+- Verification that required timetable tables contain records.
+- Detection of expired timetable data.
+- Reporting of actual stored database record counts.
+- Preservation of existing feeds when transactional imports fail.
+
+Archive-read progress does not represent database commitment progress.
+
+These checks improve download and import integrity but cannot independently guarantee that an operator's published archive contains every scheduled service.
 
 ## Offline operation and privacy
 
-Imported timetable data and saved journey snapshots are stored locally. Native Android location services are used for GPS monitoring, without a dedicated external tracking service or Google Maps API key. Location permission is optional for timetable browsing.
+Imported timetable data and saved journey snapshots are stored locally.
 
-Internet access is still needed for feed downloads, uncached map tiles, online address lookup and official schedule links. These external services may receive ordinary network request information. Offline-first does not mean every map or network feature works without connectivity.
+Native Android location services are used for GPS monitoring, without a dedicated external tracking service or Google Maps API key.
+
+Location permission is optional for timetable browsing.
+
+Explore Area uses locally imported transit data to discover stations and stops.
+
+Internet access is still needed for:
+
+- Initial and updated GTFS feed downloads.
+- Uncached map tiles.
+- Online address lookup.
+- Official schedule links.
+- External websites.
+
+These external services may receive ordinary network request information.
+
+Offline-first does not mean every map or network feature works without connectivity.
 
 ## Limitations and development status
 
+- Transit Explorer is currently configured for Toronto and the Greater Toronto Area, Ontario, Canada.
 - Timetables are scheduled GTFS data, not guaranteed live departures, cancellations, delays or platform assignments.
 - Overnight service-day interpretation has not been fully verified against official schedules. Check late-night and early-morning departures independently.
 - Manual journey charting is the primary workflow; the app does not guarantee the fastest or most reliable connection.
 - Map route lines may connect stop coordinates rather than reproduce the exact vehicle path.
-- GPS progression and distance estimates are approximate; background tracking and arrival notifications are not implemented in this release.
+- GPS progression and distance estimates are approximate.
+- Background tracking and arrival notifications are not implemented in this release.
 - Saved journeys retain their original scheduled times; loading one does not guarantee that those services still operate.
 - Older imported feeds may need reimporting to populate arrival, transport-type and pickup/drop-off fields.
-- v0.69.1 is a development release. Device compatibility and all features require further testing.
+- Station classification and compass indicators use heuristics and may not represent every available service.
+- Dense station and street-stop markers may be limited to maintain performance.
+- Backup and restore functionality remains experimental.
+- v0.69.24 is a development release. Explore Area has been successfully tested on Android, but comprehensive device compatibility and feature testing remain ongoing.
 
 ## Technology
 
 Java · Android SDK · SQLite · GTFS · MapLibre Android SDK 11.8.0 · OpenFreeMap / OpenStreetMap · Gradle / Android Gradle Plugin 8.7.3.
 
-The project uses Java 17 source compatibility, compile/target SDK 35 and package ID `org.transitexplorer.demo`. Release lint checking is temporarily disabled in the existing build configuration; restore and run lint before production distribution.
+The project uses Java 17 source compatibility, compile/target SDK 35 and package ID `org.transitexplorer.demo`.
+
+Release lint checking is temporarily disabled in the existing build configuration. Restore and run lint before production distribution.
 
 ## Data attribution and licensing
 
-Transit schedules are supplied by their respective transit agencies and remain subject to the applicable data licences and terms. Contains public transit information made available under YRT's Open Data Licence. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright); map service provided by [OpenFreeMap](https://openfreemap.org/). Rendering uses [MapLibre](https://maplibre.org/).
+Transit schedules are supplied by their respective transit agencies and remain subject to applicable data licences and terms.
 
-Transit Explorer is independent and is not an official application of any listed transit operator. Operator names and marks identify their services and do not imply endorsement. Review permissions for bundled data, artwork and redistribution before publishing. No project source-code licence is asserted by this README; consult the repository's licence if one is added.
+Contains public transit information made available under YRT's Open Data Licence.
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
+Map service provided by [OpenFreeMap](https://openfreemap.org/).
+
+Rendering uses [MapLibre](https://maplibre.org/).
+
+Transit Explorer is independent and is not an official application of any listed transit operator or government authority.
+
+Operator names and marks identify their services and do not imply endorsement.
+
+Review permissions for bundled data, artwork and redistribution before publishing.
+
+No project source-code licence is asserted by this README; consult the repository's licence if one is added.
+
+## Development history
+
+| Version | Development milestone |
+| --- | --- |
+| v0.69.3 | Background stop-search compass indicators. |
+| v0.69.4 | Full operator names across search, departure boards and journey timelines. |
+| v0.69.5 | Graphical station buildings, collision-aware placement and leader lines. |
+| v0.69.8 | Distinct front-facing transport silhouettes. |
+| v0.69.9 | Combined bus and subway hub artwork. |
+| v0.69.10–13 | Voluntary PayPal support and redesigned support panel. |
+| v0.69.14 | Unified charcoal and gold application theme. |
+| v0.69.15 | Voluntary Bitcoin support. |
+| v0.69.16 | Compact map header with Settings and coffee cup icons. |
+| v0.69.17 | GitHub screenshot gallery structure. |
+| v0.69.18–19 | Updated gold and black launcher artwork. |
+| v0.69.20 | Complete and lightweight Backup & Restore functionality. |
+| v0.69.21 | Measured backup and restore progress indicators. |
+| v0.69.22 | Backup restoration compilation fix. |
+| v0.69.23 | GTFS download and import progress, integrity checks and record-count reporting. |
+| v0.69.24 | Interactive Explore Area, geographic station discovery, GPS-assisted exploration and direct stop selection. |
 
 ## Feedback and contributions
 
-Report reproducible issues through the repository's [Issues](https://github.com/Cookester81/TransitExplorer/issues) page, if enabled. Include the app version, Android version, operator, stop, date/time and expected versus observed behaviour. Remove personal locations and other private information from screenshots and diagnostic logs before sharing.
+Report reproducible issues through the repository's [Issues](https://github.com/Cookester81/TransitExplorer/issues) page, if enabled.
 
-The project's guiding principle is simple: **make public transport information more accessible, understandable and useful, while leaving the passenger in control of the journey.**
+Include:
 
+- Application version.
+- Android version.
+- Transit operator.
+- Stop or station.
+- Date and time.
+- Expected versus observed behaviour.
 
-### v0.69.3 test build
-Stop search displays results first, then adds gold compass labels using a separate cancellable worker. Directions use explicit directional stop names or a bounded sample of scheduled next stops; they are indicative, not exhaustive. No schema change or reimport required.
+Remove personal locations and other private information from screenshots and diagnostic logs before sharing.
 
+## Future vision
 
-### Stop search direction indicators (v0.69.3)
-Gold compass labels indicate approximate outbound direction. MULTI means multiple directions or no single direction established, including while background calculation is pending. Search remains independent of direction enrichment.
+Transit Explorer currently focuses on public transportation across Toronto and the Greater Toronto Area, Ontario, Canada.
 
-### v0.69.4 — Operator display names
+Future development may include additional Canadian and international transit networks, subject to compatible GTFS availability, applicable data licences and further development.
 
-Stop search results show the full operator name and stop ID on a second line, alongside the existing compass indicator. Departure board route labels and journey timeline labels also use full operator names. Internal GTFS identifiers and direction calculations are unchanged.
+The project's guiding principle is simple:
 
-## v0.69.5 map experiment
-Major stations use locally drawn building icons. The station map offsets overlapping icons and draws thin leader lines to their original coordinates; layout refreshes when the camera settles. Dense or offscreen icons may be omitted until zooming in. Journey maps use building icons at actual waypoint coordinates to preserve GPS navigation. Classification uses stop names and operator heuristics.
+**Make public transport information more accessible, understandable and useful, while leaving the passenger in control of the journey.**
 
-## v0.69.8
-Restores v0.69.5 map layout and station roofs with distinct front-facing rail, subway, airport rail and bus silhouettes. Existing station classification and leader lines unchanged.
-
-
-## v0.69.9
-- Blue hub markers now show a front-facing bus and silver/red subway train under a shared roof. Existing marker size, classification and leader-line placement are unchanged. The hub symbol is generic and does not verify the modes served at each station.
-
-## v0.69.10 — Voluntary support
-- Added a Donate button to the station map header and a PayPal donation link to this README. No transit functionality or GTFS schema changes.
-
-## v0.69.11 — Personal PayPal support
-- Replaced the donation checkout URL with a copyable recipient email and optional PayPal homepage link.
-
-## v0.69.13 — Redesigned support panel
-- Custom charcoal and gold support dialog with selectable PayPal email, dedicated copy button, optional PayPal homepage and close button. No Bitcoin option or donation checkout URL.
-
-## v0.69.14 — Charcoal and gold theme
-
-Unified dark surfaces, gold Android control accents, cream button labels, gold Donate button and recoloured launcher artwork. Transport category colours and GPS indicators are retained.
-
-## v0.69.15 — Bitcoin support
-
-Added a selectable Bitcoin mainnet address and independent copy button to the existing black and gold support panel, alongside PayPal. Updated the README support section.
-
-## v0.69.16 — Compact map header
-
-The gold gear opens Settings (Import GTFS, Networks and Diagnostics). The gold coffee cup opens the voluntary PayPal and Bitcoin support panel. Both icons have accessible labels and long-press tooltips.
-
-## v0.69.17 — GitHub screenshot gallery
-
-Added a documentation-only screenshot directory and ready-to-enable README gallery. No runtime functionality changed.
-
-## Backup & Restore (experimental)
-Open Settings → Backup & Restore. Complete ZIP backups contain imported transit rows and preferences; lightweight backups contain preferences only. Restore replaces preferences and, for complete backups, transit rows. Keep a separate backup before restoring. Backups are not encrypted and may contain personal journey locations.
-
-### Live backup progress (v0.69.21)
-Export reports actual transit rows processed and serialized bytes; restore reports extracted bytes and actual row-stream bytes consumed during database insertion. Percentages and ETA are stage-specific, with indeterminate progress for stages without a known total. Cancellation is available before final commit; incomplete exports are deleted where the document provider permits. Restore uses a temporary row file and a database transaction. Preferences and database commits are not jointly atomic. Keep a separate backup and enough free storage for the extracted rows and database transaction. ZIP format 1 remains compatible.
-
-## v0.69.23 — GTFS transfer progress
-Automatic, manual and local GTFS imports display per-network transfer bytes and archive-read progress. Known HTTP content lengths are checked; partial HTTP responses are rejected. Import results report archive size, source and stored row counts. Unknown totals remain indeterminate. Archive-read progress is not database commit progress. Existing feeds are retained on failed transactional imports.
+**Independent transit discovery. Informed decision-making. Personal autonomy.**
