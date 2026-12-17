@@ -6,7 +6,7 @@
 
 Transit Explorer is an independent Android application for exploring public transit networks, browsing scheduled departures and building personalised, multi-operator journeys using publicly available General Transit Feed Specification (GTFS) data.
 
-**Current development release:** v0.69.46 · Android 13+ · Experimental/test release
+**Current development release:** v0.69.47 · Android 13+ · Experimental/test release
 
 ## Application screenshots
 
@@ -46,6 +46,8 @@ Open [PayPal](https://www.paypal.com/) and use the Send payment option with the 
 **Bitcoin (BTC) — mainnet:** `bc1qr5n4feh27pktff0cmu3m4n2zd70s466tsrxzk3`
 
 Copy the address into your Bitcoin wallet. Verify the address and network before sending. Contributions are voluntary and are not required to unlock any features.
+
+**My other projects:** [Arkhive](https://realityonairplanemode.github.io/Veilocity/index.html)
 
 ## Purpose and vision
 
@@ -400,3 +402,7 @@ Fix departure board horizontal row sizing: wrap-content time navigation and clea
 ### v0.69.46 — Screenshot documentation update
 
 Added nine original screenshots and a clickable GitHub gallery. Application code and version remain unchanged. Preserve `docs/screenshots/` in future project archives.
+
+### v0.69.47 — Other projects
+
+Added an Arkhive link to the voluntary support panel and README.
