@@ -4,5 +4,8 @@ color launcher_background
 drawable ic_coffee
 drawable ic_settings
 drawable launcher_foreground
+drawable launcher_monochrome
+drawable soft_dialog_background
 mipmap ic_launcher
+style TransitAlertTheme
 style TransitTheme

@@ -181,6 +181,7 @@ drawable ic_call_decline_low
 drawable ic_coffee
 drawable ic_settings
 drawable launcher_foreground
+drawable launcher_monochrome
 drawable maplibre_compass_icon
 drawable maplibre_info_bg_selector
 drawable maplibre_info_icon_default
@@ -213,6 +214,7 @@ drawable notification_template_icon_bg
 drawable notification_template_icon_low_bg
 drawable notification_tile_bg
 drawable notify_panel_notification_icon_bg
+drawable soft_dialog_background
 id accessibility_action_clickable_span
 id accessibility_custom_action_0
 id accessibility_custom_action_1
@@ -347,6 +349,7 @@ style TextAppearance_Compat_Notification_Info
 style TextAppearance_Compat_Notification_Line2
 style TextAppearance_Compat_Notification_Time
 style TextAppearance_Compat_Notification_Title
+style TransitAlertTheme
 style TransitTheme
 style Widget_Compat_NotificationActionContainer
 style Widget_Compat_NotificationActionText

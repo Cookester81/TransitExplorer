@@ -5,7 +5,7 @@
     <color name="androidx_core_secondary_text_default_material_light">#8a000000</color>
     <color name="call_notification_answer_color">#1d873b</color>
     <color name="call_notification_decline_color">#d93025</color>
-    <color name="launcher_background">#000000</color>
+    <color name="launcher_background">#18191C</color>
     <color name="maplibre_blue">#1E8CAB</color>
     <color name="maplibre_gray">#7D7F80</color>
     <color name="maplibre_gray_dark">#5F5F5F</color>
@@ -144,7 +144,8 @@
         <item name="android:textColor">?android:attr/textColorSecondary</item>
     </style>
     <style name="TextAppearance.Compat.Notification.Title" parent="@android:style/TextAppearance.StatusBar.EventContent.Title"/>
-    <style name="TransitTheme" parent="android:style/Theme.Material.NoActionBar"><item name="android:colorAccent">#E5B52C</item><item name="android:windowBackground">#15171A</item><item name="android:colorBackground">#15171A</item><item name="android:statusBarColor">#15171A</item><item name="android:navigationBarColor">#15171A</item><item name="android:colorButtonNormal">#30343A</item><item name="android:textColorPrimary">#FAFAFA</item><item name="android:textColorSecondary">#D1D5DB</item></style>
+    <style name="TransitAlertTheme" parent="android:style/Theme.Material.Dialog.Alert"><item name="android:colorAccent">#E5B52C</item><item name="android:windowBackground">@drawable/soft_dialog_background</item></style>
+    <style name="TransitTheme" parent="android:style/Theme.Material.NoActionBar"><item name="android:colorAccent">#E5B52C</item><item name="android:windowBackground">#15171A</item><item name="android:colorBackground">#15171A</item><item name="android:statusBarColor">#15171A</item><item name="android:navigationBarColor">#15171A</item><item name="android:colorButtonNormal">#30343A</item><item name="android:textColorPrimary">#FAFAFA</item><item name="android:textColorSecondary">#D1D5DB</item><item name="android:alertDialogTheme">@style/TransitAlertTheme</item></style>
     <style name="Widget.Compat.NotificationActionContainer" parent=""/>
     <style name="Widget.Compat.NotificationActionText" parent=""/>
     <style name="maplibre_LocationComponent">

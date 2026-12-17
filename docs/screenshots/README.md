@@ -1,13 +1,26 @@
-# Application screenshots
+# Transit Explorer screenshot gallery
 
-Save genuine application screenshots here using these exact filenames (PNG):
+Original v0.69.46 screenshots. Keep these files in future releases and update the root README gallery when replacing images.
 
-- `01_station_map.png` — Station map
-- `02_departure_board.png` — Departure board
-- `03_journey_map.png` — Journey map
-- `04_gps_navigation.png` — GPS navigation
-- `05_stop_search.png` — Stop search
-- `06_settings.png` — Settings
-- `07_support_development.png` — Buy me a coffee
-
-Once all screenshots are present, edit the root README.md: remove the “Screenshot gallery coming soon” paragraph and the HTML comment opening and closing lines surrounding the gallery. Commit the screenshots and README together. For fewer screenshots, remove the unused image tags before enabling the gallery. Crop or redact private locations and other personal information before publishing. These files are outside the Android app resources and are not packaged into the APK.
+<table>
+  <tr>
+    <td width="50%" align="center"><a href="01_main_map.png"><img src="01_main_map.png" width="360" alt="Main map — satellite imagery"></a><br><b>Main map — satellite imagery</b></td>
+    <td width="50%" align="center"><a href="02_explore_area.png"><img src="02_explore_area.png" width="360" alt="Explore Area — station discovery"></a><br><b>Explore Area — station discovery</b></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="03_departure_board.png"><img src="03_departure_board.png" width="360" alt="Departure board — direct connections"></a><br><b>Departure board — direct connections</b></td>
+    <td width="50%" align="center"><a href="04_expanded_service.png"><img src="04_expanded_service.png" width="360" alt="Expanded service — subsequent stops"></a><br><b>Expanded service — subsequent stops</b></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="05_journey_map.png"><img src="05_journey_map.png" width="360" alt="Journey map — waypoint navigation"></a><br><b>Journey map — waypoint navigation</b></td>
+    <td width="50%" align="center"><a href="06_transfer_board.png"><img src="06_transfer_board.png" width="360" alt="Transfer board — timetable estimates"></a><br><b>Transfer board — timetable estimates</b></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="07_network_manager.png"><img src="07_network_manager.png" width="360" alt="Transit network manager"></a><br><b>Transit network manager</b></td>
+    <td width="50%" align="center"><a href="08_settings.png"><img src="08_settings.png" width="360" alt="Application settings"></a><br><b>Application settings</b></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="09_support_development.png"><img src="09_support_development.png" width="360" alt="Buy me a coffee"></a><br><b>Buy me a coffee</b></td>
+    <td width="50%"></td>
+  </tr>
+</table>

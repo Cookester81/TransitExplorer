@@ -6,30 +6,34 @@
 
 Transit Explorer is an independent Android application for exploring public transit networks, browsing scheduled departures and building personalised, multi-operator journeys using publicly available General Transit Feed Specification (GTFS) data.
 
-**Current development release:** v0.69.19 · Android 13+ · Experimental/test release
+**Current development release:** v0.69.46 · Android 13+ · Experimental/test release
 
 ## Application screenshots
 
-Screenshot gallery coming soon. See [screenshot setup](docs/screenshots/README.md) for the planned gallery and filenames.
+Screenshots from v0.69.46 on Android. Select any image to view the full-resolution original. Timetable estimates are not confirmed services.
 
-<!-- Remove this comment wrapper after adding all seven screenshots.
-<p align="center">
-  <img src="docs/screenshots/01_station_map.png" width="30%" alt="Station map">
-  <img src="docs/screenshots/02_departure_board.png" width="30%" alt="Departure board">
-  <img src="docs/screenshots/03_journey_map.png" width="30%" alt="Journey map">
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/04_gps_navigation.png" width="30%" alt="GPS navigation">
-  <img src="docs/screenshots/05_stop_search.png" width="30%" alt="Stop search">
-  <img src="docs/screenshots/06_settings.png" width="30%" alt="Settings">
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/07_support_development.png" width="30%" alt="Buy me a coffee">
-</p>
-
--->
+<table>
+  <tr>
+    <td width="50%" align="center"><a href="docs/screenshots/01_main_map.png"><img src="docs/screenshots/01_main_map.png" width="360" alt="Main map — satellite imagery"></a><br><b>Main map — satellite imagery</b></td>
+    <td width="50%" align="center"><a href="docs/screenshots/02_explore_area.png"><img src="docs/screenshots/02_explore_area.png" width="360" alt="Explore Area — station discovery"></a><br><b>Explore Area — station discovery</b></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="docs/screenshots/03_departure_board.png"><img src="docs/screenshots/03_departure_board.png" width="360" alt="Departure board — direct connections"></a><br><b>Departure board — direct connections</b></td>
+    <td width="50%" align="center"><a href="docs/screenshots/04_expanded_service.png"><img src="docs/screenshots/04_expanded_service.png" width="360" alt="Expanded service — subsequent stops"></a><br><b>Expanded service — subsequent stops</b></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="docs/screenshots/05_journey_map.png"><img src="docs/screenshots/05_journey_map.png" width="360" alt="Journey map — waypoint navigation"></a><br><b>Journey map — waypoint navigation</b></td>
+    <td width="50%" align="center"><a href="docs/screenshots/06_transfer_board.png"><img src="docs/screenshots/06_transfer_board.png" width="360" alt="Transfer board — timetable estimates"></a><br><b>Transfer board — timetable estimates</b></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="docs/screenshots/07_network_manager.png"><img src="docs/screenshots/07_network_manager.png" width="360" alt="Transit network manager"></a><br><b>Transit network manager</b></td>
+    <td width="50%" align="center"><a href="docs/screenshots/08_settings.png"><img src="docs/screenshots/08_settings.png" width="360" alt="Application settings"></a><br><b>Application settings</b></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="docs/screenshots/09_support_development.png"><img src="docs/screenshots/09_support_development.png" width="360" alt="Buy me a coffee"></a><br><b>Buy me a coffee</b></td>
+    <td width="50%"></td>
+  </tr>
+</table>
 
 ## Support Transit Explorer
 
@@ -349,3 +353,50 @@ Nearby subway and future timetable estimate checkboxes share one horizontal row 
 ### v0.69.38 - Interactive estimated services
 
 Estimated departures can be bookmarked and used to open subsequent boards and chart journeys. Estimated legs retain their status in saved journeys and map timelines. Verify estimated times against official schedules before travel.
+
+
+### v0.69.40 — Departure board spacing
+
+- Move the two timetable checkboxes below Show on Map and Web Schedules.
+- Add 12dp horizontal board padding and 8dp additional vertical padding.
+- Refine main map outer spacing and journey map vertical spacing.
+- Preserve timetable logic and Material Design icon.
+
+### v0.69.39 — Material Design launcher icon
+
+Gold transit-network artwork on charcoal, updated launcher densities, adaptive and monochrome themed icon support. Application logic unchanged from v0.69.38.
+
+### v0.69.41 — Soft Material map
+
+- Soft Material map palette by default; Settings → Map appearance restores the original palette.
+- Rounded map frames and dialogs, increased screen padding and Android 15 system bar clearance.
+- Existing transit data and routing unchanged.
+
+### v0.69.42 — Experimental satellite map
+
+- Soft Material remains the default; Settings → Map appearance now offers experimental satellite imagery instead of the original palette.
+- Uses Esri World Imagery raster tiles with existing vector labels and transit overlays. Internet access is required; an initial availability check falls back to Soft Material on failure. Later individual tile failures may still occur. Provider terms and attribution requirements must be verified before public distribution.
+
+### v0.69.43 — Context-sensitive map navigation
+
+- Main Map replaces Station Map in the startup heading.
+- Journey maps distinguish entry from a departure board versus the main map or active Explore Area.
+- Departure board return labels identify the underlying screen. Existing dialog dismissal preserves the underlying view.
+
+
+### v0.69.44
+Fix departure board horizontal row sizing: wrap-content time navigation and clear-highlights buttons so weighted controls remain visible.
+
+
+### v0.69.45
+- Resizable departure board controls with gold drag handle, single/double tap collapse and restore, and persistent position.
+- Independent departure list scrolling; title, back and refresh remain visible.
+
+### v0.69.46
+
+- Include the return and refresh buttons in the collapsible departure-board controls. Station title, handle and departure list remain visible. Existing drag and restore preferences are retained.
+
+
+### v0.69.46 — Screenshot documentation update
+
+Added nine original screenshots and a clickable GitHub gallery. Application code and version remain unchanged. Preserve `docs/screenshots/` in future project archives.

@@ -1,0 +1,26 @@
+{
+    "logs": [
+        {
+            "outputFile": "org.transitexplorer.demo.app-mergeReleaseResources-18:/values-v35/values-v35.xml",
+            "map": [
+                {
+                    "source": "/mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/res/values-v35/styles.xml",
+                    "from": {
+                        "startLines": "0,0",
+                        "startColumns": "644,11",
+                        "startOffsets": "644,11",
+                        "endColumns": "859,644",
+                        "endOffsets": "859,644"
+                    },
+                    "to": {
+                        "startLines": "2,3",
+                        "startColumns": "4,4",
+                        "startOffsets": "55,275",
+                        "endColumns": "219,637",
+                        "endOffsets": "270,908"
+                    }
+                }
+            ]
+        }
+    ]
+}
