@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="org.transitexplorer.demo"
-    android:versionCode="124"
-    android:versionName="0.69.52" >
+    android:versionCode="126"
+    android:versionName="0.69.54" >
 
     <uses-sdk
         android:minSdkVersion="33"

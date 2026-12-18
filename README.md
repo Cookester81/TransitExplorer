@@ -6,7 +6,7 @@
 
 Transit Explorer is an independent Android application for exploring public transit networks, browsing scheduled departures and building personalised, multi-operator journeys using publicly available General Transit Feed Specification (GTFS) data.
 
-**Current development release:** v0.69.52 · Android 13+ · Experimental/test release
+**Current development release:** v0.69.53 · Android 13+ · Experimental/test release
 
 ## Application screenshots
 
@@ -430,3 +430,13 @@ Refined the personal fundraiser caption and supporting message.
 ### v0.69.48 — GoFundMe support
 
 Added an optional personal fundraiser link to the support panel and README.
+
+### v0.69.53 — Automatic location
+
+- Request foreground location permission on startup; use GPS, network and native fused providers when available.
+- Restore location marker after station/exploration refreshes; reduce accuracy shading.
+- Floating location control replaces journey GPS row; long press opens Wi-Fi or location settings.
+
+### v0.69.54 — Independent location overlay
+
+Location rendering is independent of transit annotations. Explore Area pauses automatic camera following while continuing foreground location acquisition.
