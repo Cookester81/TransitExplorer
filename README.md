@@ -6,7 +6,7 @@
 
 Transit Explorer is an independent Android application for exploring public transit networks, browsing scheduled departures and building personalised, multi-operator journeys using publicly available General Transit Feed Specification (GTFS) data.
 
-**Current development release:** v0.69.48 · Android 13+ · Experimental/test release
+**Current development release:** v0.69.50 · Android 13+ · Experimental/test release
 
 ## Application screenshots
 
@@ -47,7 +47,9 @@ Open [PayPal](https://www.paypal.com/) and use the Send payment option with the 
 
 Copy the address into your Bitcoin wallet. Verify the address and network before sending. Contributions are voluntary and are not required to unlock any features.
 
-**GoFundMe — personal fundraiser:** [Help me rebuild my life](https://www.gofundme.com/f/help-me-rebuild-my-life-after-losing-almost-everything-cmjq8)
+**GoFundMe — personal fundraiser:** [Support My Path Forward](https://www.gofundme.com/f/help-me-rebuild-my-life-after-losing-almost-everything-cmjq8)
+
+Supporting meaningful innovation, personal growth and freely accessible technology.
 
 **My other projects:** [Arkhive](https://realityonairplanemode.github.io/Veilocity/index.html)
 
@@ -408,6 +410,14 @@ Added nine original screenshots and a clickable GitHub gallery. Application code
 ### v0.69.47 — Other projects
 
 Added an Arkhive link to the voluntary support panel and README.
+
+### v0.69.50 — Meaningful Innovation
+
+- Refined the personal fundraiser message in the donation panel and README.
+
+### v0.69.49 — Support My Path Forward
+
+Refined the personal fundraiser caption and supporting message.
 
 ### v0.69.48 — GoFundMe support
 
