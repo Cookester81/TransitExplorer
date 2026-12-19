@@ -440,3 +440,7 @@ Added an optional personal fundraiser link to the support panel and README.
 ### v0.69.54 — Independent location overlay
 
 Location rendering is independent of transit annotations. Explore Area pauses automatic camera following while continuing foreground location acquisition.
+
+### v0.69.55 — Independent Explore Area boards
+
+Tap a displayed station or GO bus stop to open its departure board without a journey. Browse directions and downstream stops, and return through the board stack to the unchanged exploration map. Explore boards do not modify journey legs or bookmarks.
