@@ -444,3 +444,17 @@ Location rendering is independent of transit annotations. Explore Area pauses au
 ### v0.69.55 — Independent Explore Area boards
 
 Tap a displayed station or GO bus stop to open its departure board without a journey. Browse directions and downstream stops, and return through the board stack to the unchanged exploration map. Explore boards do not modify journey legs or bookmarks.
+
+### v0.69.56 — Responsive departure boards
+
+Departure rows adapt to measured available width. Compact screens show the destination on a separate full-width line; wide screens retain the existing columns. Expanded stops, direction filters, bookmarks and direct-service highlighting are preserved.
+
+
+### v0.69.58 — Pinch-to-resize departure boards
+
+- Pinch the departure list to adjust text size (75–160%); preference persists.
+- Reset board text size from the expanded board controls. Larger text uses the compact destination layout.
+
+### v0.69.57 — Inline departure expansion
+
+Tap a departure row, destination or plus/minus control to expand or collapse its subsequent stops inline. The separate preview dialog is removed. Downstream stop navigation and independent bookmark controls are retained on compact and wide boards.
