@@ -1,0 +1,43 @@
+{
+    "logs": [
+        {
+            "outputFile": "org.transitexplorer.veilocity.app-mergeReleaseResources-18:/values-es/values-es.xml",
+            "map": [
+                {
+                    "source": "/home/cloud/.gradle/caches/9.6.0/transforms/37a27513433e6931b336ccafd2f97036/transformed/core-1.13.1/res/values-es/values-es.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6,7,8,9",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,154,256,356,454,561,667,787",
+                        "endColumns": "98,101,99,97,106,105,119,100",
+                        "endOffsets": "149,251,351,449,556,662,782,883"
+                    },
+                    "to": {
+                        "startLines": "2,3,4,5,6,7,8,16",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,154,256,356,454,561,667,1746",
+                        "endColumns": "98,101,99,97,106,105,119,100",
+                        "endOffsets": "149,251,351,449,556,662,782,1842"
+                    }
+                },
+                {
+                    "source": "/home/cloud/.gradle/caches/9.6.0/transforms/b9ac61f4b2fb011b3711b087c102fc7e/transformed/android-sdk-11.8.0/res/values-es/values-es.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6,7,8",
+                        "startColumns": "4,4,4,4,4,4,4",
+                        "startOffsets": "55,197,275,416,554,720,843",
+                        "endColumns": "141,77,140,137,165,122,170",
+                        "endOffsets": "192,270,411,549,715,838,1009"
+                    },
+                    "to": {
+                        "startLines": "9,10,11,12,13,14,15",
+                        "startColumns": "4,4,4,4,4,4,4",
+                        "startOffsets": "787,929,1007,1148,1286,1452,1575",
+                        "endColumns": "141,77,140,137,165,122,170",
+                        "endOffsets": "924,1002,1143,1281,1447,1570,1741"
+                    }
+                }
+            ]
+        }
+    ]
+}
