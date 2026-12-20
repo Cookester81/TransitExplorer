@@ -487,3 +487,29 @@ Tapered crescent ends, faint gold fill (16%) and thin outline (25%). Existing to
 ### v0.69.68 - Centred Finder
 
 Each activation resets the Finder to the centre of the visible map. Deactivation clears Finder results. The map camera, Explorer rectangle, tapered design and 1 km radius are unchanged. Results remain restricted to the Explorer boundary.
+
+### v0.69.69 — Current Journey (experimental)
+My Journey now offers a GPS-assisted charted stop board, nearest-leg selection, a red nearest-stop indicator and optional automatic scrolling. Uses saved stop coordinates and scheduled times as a tie-breaker; not live vehicle tracking. Requires a fresh accurate foreground location.
+
+### v0.69.70 — Current Journey discovery
+Current Journey is always available. Without charted stop paths it waits for GPS, ranks up to 12 nearby enabled stops using scheduled departures, bookmarks and direct destination relevance, and opens the existing interactive departure board. Charted journeys retain live follow mode. Discovery does not chart a journey or identify a vehicle.
+
+### v0.69.71
+GPS nearest-stop indicators in expanded Current Journey discovery boards, refreshed every two seconds with accuracy and freshness checks. Charted boards retain hollow stop indicators.
+
+### v0.69.72 — Persistent GPS stop indicators
+Retains the last reliable nearest-stop match during stale, inaccurate or unmatched GPS readings. Discovery boards cache matches per scheduled departure across redraws; charted follow mode retains its displayed stop while open. New reliable measurements update the marker. GPS status distinguishes retained estimates from fresh matches. Cache is in memory only.
+
+### v0.69.73 — Named GPS stop estimates
+Expanded discovery boards display the actual GTFS boarding stop name instead of the generic Boarding stop label. GPS status includes the nearest or retained stop name. Existing GPS persistence and accuracy checks remain unchanged.
+
+### v0.69.74 — Current Journey automatic bookmark
+
+Automatically expands a candidate scheduled departure and bookmarks it when GPS matches a stop, only without a loaded or charted journey.
+
+
+### v0.69.75 — Current Journey direction selection
+When no journey is loaded, choose East, West, North or South before GPS discovery. Nearby scheduled departures and the initial board are filtered by the existing compass classification. Automatic bookmarking requires a directional filter.
+
+### v0.69.76 — Compass direction dialog
+Replaces the direction list with a two-column grid of rounded buttons and large gold arrows. Direction selection and cancellation behaviour are unchanged.
