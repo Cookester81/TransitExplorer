@@ -1,6 +1,6 @@
 plugins { id 'com.android.application' }
 android { namespace 'org.transitexplorer.veilocity'; compileSdk 35
- defaultConfig { applicationId 'org.transitexplorer.veilocity'; minSdk 33; targetSdk 35; versionCode 218; versionName '0.70.46' }
+ defaultConfig { applicationId 'org.transitexplorer.veilocity'; minSdk 33; targetSdk 35; versionCode 227; versionName '0.70.55' }
  // Temporary local-build workaround for release lint on JDK 25.
  lint { checkReleaseBuilds = false }
  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }

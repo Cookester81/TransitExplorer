@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="org.transitexplorer.veilocity"
-    android:versionCode="218"
-    android:versionName="0.70.46" >
+    android:versionCode="227"
+    android:versionName="0.70.55" >
 
     <uses-sdk
         android:minSdkVersion="33"
@@ -37,6 +37,7 @@
         android:theme="@style/TransitTheme" >
         <activity
             android:name="org.transitexplorer.veilocity.MainActivity"
+            android:enableOnBackInvokedCallback="false"
             android:exported="true" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

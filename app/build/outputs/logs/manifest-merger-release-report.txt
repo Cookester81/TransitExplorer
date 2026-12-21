@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:1-704
-INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:1-704
-INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:1-704
-INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:1-704
+ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:1-748
+INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:1-748
+INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:1-748
+INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:1-748
 MERGED from [org.maplibre.gl:android-sdk:11.8.0] /home/cloud/.gradle/caches/9.6.0/transforms/b9ac61f4b2fb011b3711b087c102fc7e/transformed/android-sdk-11.8.0/AndroidManifest.xml:2:1-19:12
 MERGED from [androidx.fragment:fragment:1.8.2] /home/cloud/.gradle/caches/9.6.0/transforms/c68622f03602b1ac8d4f20695a49a6c9/transformed/fragment-1.8.2/AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.activity:activity:1.8.1] /home/cloud/.gradle/caches/9.6.0/transforms/f6cb7f6e1064b5987bcba1890b5f371f/transformed/activity-1.8.1/AndroidManifest.xml:17:1-22:12
@@ -54,8 +54,8 @@ MERGED from [org.maplibre.gl:android-sdk:11.8.0] /home/cloud/.gradle/caches/9.6.
 	android:name
 		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:221-277
 application
-ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:279-693
-INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:279-693
+ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:279-737
+INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:279-737
 MERGED from [androidx.core:core:1.13.1] /home/cloud/.gradle/caches/9.6.0/transforms/37a27513433e6931b336ccafd2f97036/transformed/core-1.13.1/AndroidManifest.xml:28:5-89
 MERGED from [androidx.core:core:1.13.1] /home/cloud/.gradle/caches/9.6.0/transforms/37a27513433e6931b336ccafd2f97036/transformed/core-1.13.1/AndroidManifest.xml:28:5-89
 MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/cloud/.gradle/caches/9.6.0/transforms/4bea28cece74aeb88b523c97aa73abc1/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
@@ -81,21 +81,23 @@ MERGED from [com.jakewharton.timber:timber:5.0.1] /home/cloud/.gradle/caches/9.6
 	android:theme
 		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:367-402
 activity#org.transitexplorer.veilocity.MainActivity
-ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:464-679
+ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:464-723
 	android:exported
-		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:503-526
+		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:547-570
+	android:enableOnBackInvokedCallback
+		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:474-517
 	android:name
-		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:474-502
+		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:518-546
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:527-668
+ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:571-712
 action#android.intent.action.MAIN
-ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:542-593
+ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:586-637
 	android:name
-		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:550-591
+		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:594-635
 category#android.intent.category.LAUNCHER
-ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:593-652
+ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:637-696
 	android:name
-		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:603-650
+		ADDED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml:1:647-694
 uses-sdk
 INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from /mnt/VAULT/1_Testimony/1_Android_Wrapper/TransitExplorer/app/src/main/AndroidManifest.xml

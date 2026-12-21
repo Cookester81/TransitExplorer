@@ -1,4 +1,4 @@
-    `````# Transit Explorer
+# Transit Explorer
 
 <p align="center"><img src="docs/transit_explorer_icon.png" width="112" alt="Transit Explorer icon"></p>
 

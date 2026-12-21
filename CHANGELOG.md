@@ -1,3 +1,43 @@
+## v0.70.55 — Departure stop replacement
+- Suppress planner navigation when replacing a departure board from its map preview.
+- Preserve the original planner return context on the replacement board without auto-bookmarking.
+
+## v0.70.54 — Contextual Android Back and exit confirmation
+- Android Back uses the Explore toolbar return action, restoring departures when opened from a board.
+- Back from ordinary Explore returns to the main map; Back at the main map asks before exiting.
+- Use legacy Back dispatch for the activity on Android 13+ to support the contextual handler.
+
+## v0.70.53 — Consistent stop map navigation
+- Board Show on Map always opens the selected stop in Explore Area, including with a loaded journey.
+- Remove standalone journey map entry points; saved journeys open in My Journey.
+
+## v0.70.52 — Contextual board back navigation
+- Remove live journey exit confirmation and standardize board Back button.
+- Restore journey planner after leaving a direction-discovered or planner-selected board.
+
+## v0.70.51 — Compact journey diagnostics
+- Remove redundant legend and selected waypoint text from embedded journey map.
+- Compact GPS status with tap-to-view full diagnostics and natural wrapping.
+
+## v0.70.50 — Movable GPS control
+- Drag GPS crosshair within main and journey maps; retain tap to recenter and long-press settings.
+- Save normalized positions separately and adapt to map resizing.
+
+## v0.70.49 — Embedded journey map test
+- Embed map and draggable divider in My Journey; remove duplicate map controls.
+- Map waypoint selection highlights matching charted stop in bookmark list.
+
+## v0.70.48 — Journey map divider test
+
+- Add draggable golden map/timeline divider with tap collapse and restore.
+- Add Journey/Map navigation to My Journey, retaining the underlying journey dialog.
+- Use rounded floating map dialog when opened from My Journey.
+
+## v0.70.47 — Full-size journey planner
+
+- Match My Journey window dimensions and expand nearby stop results into available space.
+- Retain direction controls, endpoint search, close and clear actions.
+
 ## v0.70.46 — Consistent location follow label
 
 - Rename GPS Indicator to Follow current location in all departure board layouts, matching My Journey.
