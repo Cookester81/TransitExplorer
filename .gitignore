@@ -1,0 +1,23 @@
+# F-Droid source repository hygiene
+.gradle/
+**/.gradle/
+build/
+**/build/
+.idea/
+*.iml
+local.properties
+.kotlin/
+.cxx/
+*.apk
+*.aab
+*.dex
+*.class
+*.log
+*.tmp
+
+# Private signing credentials
+*.jks
+*.keystore
+keystore.properties
+
+/gradle/gradle-daemon-jvm.properties
