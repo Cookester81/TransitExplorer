@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="launcher_background">#18191C</color>
+    <style name="TransitAlertTheme" parent="android:style/Theme.Material.Dialog.Alert"><item name="android:colorAccent">#E5B52C</item><item name="android:windowBackground">@drawable/soft_dialog_background</item></style>
+    <style name="TransitJourneyDialogTheme" parent="android:style/Theme.Material.Dialog.NoActionBar"><item name="android:colorAccent">#E5B52C</item><item name="android:windowBackground">@drawable/soft_dialog_background</item><item name="android:windowIsFloating">true</item><item name="android:backgroundDimEnabled">true</item><item name="android:textColorPrimary">#FAFAFA</item><item name="android:textColorSecondary">#D1D5DB</item></style>
+    <style name="TransitTheme" parent="android:style/Theme.Material.NoActionBar"><item name="android:colorAccent">#E5B52C</item><item name="android:windowBackground">#15171A</item><item name="android:colorBackground">#15171A</item><item name="android:statusBarColor">#15171A</item><item name="android:navigationBarColor">#15171A</item><item name="android:colorButtonNormal">#30343A</item><item name="android:textColorPrimary">#FAFAFA</item><item name="android:textColorSecondary">#D1D5DB</item><item name="android:alertDialogTheme">@style/TransitAlertTheme</item></style>
+</resources>

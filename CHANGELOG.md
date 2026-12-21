@@ -1,0 +1,402 @@
+## v0.70.46 — Consistent location follow label
+
+- Rename GPS Indicator to Follow current location in all departure board layouts, matching My Journey.
+- Preserve existing monitoring and refresh behaviour.
+
+## v0.70.45 — Saved journey presentation
+
+- Wrap saved journey names naturally with left alignment and separate subdued leg/bookmark counts.
+- Add internal spacing while retaining rename, load and long-press actions.
+
+## v0.70.44 — Floating My Journey dialogue
+
+- Present unified My Journey in a near-full-size rounded floating window over the dimmed map.
+- Match the planner close icon and retain existing journey controls and GPS updates.
+
+## v0.70.43 — Extended map navigation touch zones
+
+- Enable full-height 56dp edge tap zones while keeping golden arrows centred.
+- Pass drags and multi-touch gestures through to the map; preserve floating GPS control.
+
+## v0.70.42 — Journey map navigation
+
+- Keep My Journey open beneath its map so Back restores the existing view.
+- Compact Back button and transparent golden edge arrows for stop navigation.
+
+## v0.70.41 — Unified journey interface
+
+- Combine journey management and expandable bookmarked stop lists in one screen.
+- Compact navigation and ordering controls; update GPS markers in place.
+
+## v0.70.40 — Bookmark-driven GPS monitoring
+
+- Restrict departure stop GPS matching and red indicators to bookmarked departures.
+- Stop unbookmarked row polling and restart monitoring on bookmark or row reattachment.
+- Remove GPS-triggered automatic bookmarking; retain explicit journey selection and chart tracking.
+
+## v0.70.39
+
+- Pin bookmarked departures above normal board groups; restore original group and chronological order when unbookmarked. Retain existing expanded row views.
+
+## v0.70.38
+
+- Refresh visible GPS stop indicators in place every 30 seconds when enabled, without reloading departure rows or resetting scroll position. Existing two-second GPS monitoring and manual timetable refresh remain unchanged.
+
+## v0.70.37
+
+- Open the direction and stop-search planner directly from New Journey, bypassing the active-journey GPS discovery shortcut without clearing the saved chart.
+
+## v0.70.36
+
+- Add opt-in GPS Indicator 30-second departure refresh, disabled on board focus loss or dismissal. Preserve expanded departure keys and restore scroll position on refresh.
+- Tint nearest-stop GPS bullets dark red when stationary or location is stale; bright red when motion is detected.
+
+## v0.70.35
+
+- Add a persistent Current Journey title and right-aligned New Journey button to the charted GPS journey view. Keep the changing leg label separate.
+- Open the existing journey planner directly without clearing the active chart or bookmarks; normal planner actions remain unchanged.
+
+## v0.70.34
+
+- Show GPS nearest-stop indicators on all expanded departure boards, including Explore Area. Only the focused visible board processes position matches; automatic journey bookmarking remains limited to live journey mode.
+- Enable shared departure bookmarks and highlight controls in Explore Area; refresh attached bookmark rows when shared preferences change.
+
+## v0.70.33
+
+- Refresh Explore Area after its overlay is laid out, so the enabled finder can populate without manual camera movement. Existing radius and cancellation rules retained.
+
+# Development history
+
+Historical notes describe earlier builds and may no longer apply.
+
+### v0.69.3 test build
+Stop search displays results first, then adds gold compass labels using a separate cancellable worker. Directions use explicit directional stop names or a bounded sample of scheduled next stops; they are indicative, not exhaustive. No schema change or reimport required.
+
+
+### Stop search direction indicators (v0.69.3)
+Gold compass labels indicate approximate outbound direction. MULTI means multiple directions or no single direction established, including while background calculation is pending. Search remains independent of direction enrichment.
+
+### v0.69.4 — Operator display names
+
+Stop search results show the full operator name and stop ID on a second line, alongside the existing compass indicator. Departure board route labels and journey timeline labels also use full operator names. Internal GTFS identifiers and direction calculations are unchanged.
+
+## v0.69.5 map experiment
+Major stations use locally drawn building icons. The station map offsets overlapping icons and draws thin leader lines to their original coordinates; layout refreshes when the camera settles. Dense or offscreen icons may be omitted until zooming in. Journey maps use building icons at actual waypoint coordinates to preserve GPS navigation. Classification uses stop names and operator heuristics.
+
+## v0.69.8
+Restores v0.69.5 map layout and station roofs with distinct front-facing rail, subway, airport rail and bus silhouettes. Existing station classification and leader lines unchanged.
+
+
+## v0.69.9
+- Blue hub markers now show a front-facing bus and silver/red subway train under a shared roof. Existing marker size, classification and leader-line placement are unchanged. The hub symbol is generic and does not verify the modes served at each station.
+
+## v0.69.10 — Voluntary support
+- Added a Donate button to the station map header and a PayPal donation link to this README. No transit functionality or GTFS schema changes.
+
+## v0.69.11 — Personal PayPal support
+- Replaced the donation checkout URL with a copyable recipient email and optional PayPal homepage link.
+
+## v0.69.13 — Redesigned support panel
+- Custom charcoal and gold support dialog with selectable PayPal email, dedicated copy button, optional PayPal homepage and close button. No Bitcoin option or donation checkout URL.
+
+## v0.69.14 — Charcoal and gold theme
+
+Unified dark surfaces, gold Android control accents, cream button labels, gold Donate button and recoloured launcher artwork. Transport category colours and GPS indicators are retained.
+
+## v0.69.15 — Bitcoin support
+
+Added a selectable Bitcoin mainnet address and independent copy button to the existing black and gold support panel, alongside PayPal. Updated the README support section.
+
+## v0.69.16 — Compact map header
+
+The gold gear opens Settings (Import GTFS, Networks and Diagnostics). The gold coffee cup opens the voluntary PayPal and Bitcoin support panel. Both icons have accessible labels and long-press tooltips.
+
+## v0.69.17 — GitHub screenshot gallery
+
+Added a documentation-only screenshot directory and ready-to-enable README gallery. No runtime functionality changed.
+
+## Backup & Restore (experimental)
+Open Settings → Backup & Restore. Complete ZIP backups contain imported transit rows and preferences; lightweight backups contain preferences only. Restore replaces preferences and, for complete backups, transit rows. Keep a separate backup before restoring. Backups are not encrypted and may contain personal journey locations.
+
+### Live backup progress (v0.69.21)
+Export reports actual transit rows processed and serialized bytes; restore reports extracted bytes and actual row-stream bytes consumed during database insertion. Percentages and ETA are stage-specific, with indeterminate progress for stages without a known total. Cancellation is available before final commit; incomplete exports are deleted where the document provider permits. Restore uses a temporary row file and a database transaction. Preferences and database commits are not jointly atomic. Keep a separate backup and enough free storage for the extracted rows and database transaction. ZIP format 1 remains compatible.
+
+## v0.69.23 — GTFS transfer progress
+Automatic, manual and local GTFS imports display per-network transfer bytes and archive-read progress. Known HTTP content lengths are checked; partial HTTP responses are rejected. Import results report archive size, source and stored row counts. Unknown totals remain indeterminate. Archive-read progress is not database commit progress. Existing feeds are retained on failed transactional imports.
+
+## v0.69.25 — Address lookup resilience
+Online address lookup uses a dedicated worker, bounded asynchronous Android geocoding and a Photon/OpenStreetMap fallback for explicit address searches. Search terms are sent to the external geocoding provider when needed. Results are geographically restricted to southern Ontario and require confirmation. Internet access and provider availability remain necessary; manual coordinates remain available. Photon public service is best-effort and intended for modest testing use.
+
+## v0.69.26 — Explore all street stops
+Explore Area defaults to all enabled-network street stops and stations, without the previous zoom gate or 600-stop limit. Street stops use a batched GeoJSON circle layer with tap selection; station icons remain unchanged. The main map remains station-focused. Counts reflect retrieved records and grouped station names, not necessarily unique physical locations. Large selections may still affect performance.
+
+## v0.69.27 — Explore Area stop filters
+Explore Area defaults to major stations plus GO Bus stops. Refresh stations offers stations only, GO Bus stops, all stops and GPS centring. The selected filter is remembered. GO Bus membership is derived from imported GO routes, trips and stop times, using numeric route names as a fallback for missing route types. Major station icons and other network searches remain unchanged.
+
+## v0.69.28 — Explore and endpoint fixes
+GO Bus classification uses a geographically bounded stop lookup on a separate worker. Clear start and destination removes endpoint preferences and markers immediately; saved journeys and bookmarks remain intact. A remaining endpoint is shown independently.
+
+## v0.69.29 — Explore recovery
+Stations render before GO bus classification. Indexed stop-time lookup and revision-scoped cache replace the correlated query. A 20-second cancellation deadline reports a timeout; stations already displayed remain visible.
+
+## v0.69.30 — GO Bus discovery recovery
+Explore Area offers stations only or stations plus GO Bus stops. A persistent derived stop-ID index is built on first use and invalidated transactionally on GO import or full backup restoration. The first lookup can take longer; subsequent lookups reuse the index. The derived index is not included in backups. Existing GTFS data can be used without reimporting. Android runtime stability requires testing.
+
+## v0.69.31 — GO Bus map interaction
+GO Bus pickup points use compact green circular bus symbols in a batched MapLibre symbol layer. Tap a symbol to open the existing departure board directly; dismiss the board to return to the existing exploration map. Enlarged touch radius selects the nearest rendered stop. GO classification is unchanged.
+
+
+## v0.69.32 - Context-sensitive map controls
+The existing Refresh stations button becomes Filters while Explore Area is active, and returns to Refresh stations when exiting. Filter selection and rectangle changes retain the existing automatic refresh behavior. No new button or database changes.
+
+## v0.69.33 - Interchange matching and board diagnostics
+
+Normalizes station and terminal names for exact shared hub matching within the existing 900 m limit. Keeps existing 400 m hub and 150 m roadside grouping. Departure boards show grouped platform and unfiltered scheduled departure counts by network, plus TTC disabled/not imported notices. Enable diagnostic logging for individual platform IDs. No database migration or GTFS reimport required for the code change. Walking transfer times are not calculated.
+
+
+### v0.69.34 test
+Default-enabled nearby subway checkbox (500 m), persisted preference and dimmed disabled label. Adds nearby TTC stop candidates and limits added departures to subway services. Existing native station services remain available. Timetable diagnostics retained; missing TTC departures may still require calendar/import investigation.
+
+### v0.69.35 — Future timetable preview
+Departure boards offer an opt-in, off-by-default future timetable estimate when the requested service date precedes the imported feed's first service date. Estimates use the first matching weekday, respect service exceptions, and are marked with ~. They are not confirmed departures and cannot be bookmarked or followed as journey legs. This does not yet retain multiple feed versions or recover archived feeds automatically.
+
+### v0.69.36 — Default-enabled future timetable preview
+Future timetable estimates are enabled by default and the checkbox preference persists across boards and sessions. Valid schedules still take priority; estimates retain their warnings and journey restrictions. No GTFS reimport required.
+
+### v0.69.37 - Compact departure board options
+
+Nearby subway and future timetable estimate checkboxes share one horizontal row with shorter labels. Existing preferences and timetable safeguards are unchanged.
+
+### v0.69.38 - Interactive estimated services
+
+Estimated departures can be bookmarked and used to open subsequent boards and chart journeys. Estimated legs retain their status in saved journeys and map timelines. Verify estimated times against official schedules before travel.
+
+
+### v0.69.40 — Departure board spacing
+
+- Move the two timetable checkboxes below Show on Map and Web Schedules.
+- Add 12dp horizontal board padding and 8dp additional vertical padding.
+- Refine main map outer spacing and journey map vertical spacing.
+- Preserve timetable logic and Material Design icon.
+
+### v0.69.39 — Material Design launcher icon
+
+Gold transit-network artwork on charcoal, updated launcher densities, adaptive and monochrome themed icon support. Application logic unchanged from v0.69.38.
+
+### v0.69.41 — Soft Material map
+
+- Soft Material map palette by default; Settings → Map appearance restores the original palette.
+- Rounded map frames and dialogs, increased screen padding and Android 15 system bar clearance.
+- Existing transit data and routing unchanged.
+
+### v0.69.42 — Experimental satellite map
+
+- Soft Material remains the default; Settings → Map appearance now offers experimental satellite imagery instead of the original palette.
+- Uses Esri World Imagery raster tiles with existing vector labels and transit overlays. Internet access is required; an initial availability check falls back to Soft Material on failure. Later individual tile failures may still occur. Provider terms and attribution requirements must be verified before public distribution.
+
+### v0.69.43 — Context-sensitive map navigation
+
+- Main Map replaces Station Map in the startup heading.
+- Journey maps distinguish entry from a departure board versus the main map or active Explore Area.
+- Departure board return labels identify the underlying screen. Existing dialog dismissal preserves the underlying view.
+
+
+### v0.69.44
+Fix departure board horizontal row sizing: wrap-content time navigation and clear-highlights buttons so weighted controls remain visible.
+
+
+### v0.69.45
+- Resizable departure board controls with gold drag handle, single/double tap collapse and restore, and persistent position.
+- Independent departure list scrolling; title, back and refresh remain visible.
+
+### v0.69.46
+
+- Include the return and refresh buttons in the collapsible departure-board controls. Station title, handle and departure list remain visible. Existing drag and restore preferences are retained.
+
+
+### v0.69.46 — Screenshot documentation update
+
+Added nine original screenshots and a clickable GitHub gallery. Application code and version remain unchanged. Preserve `docs/screenshots/` in future project archives.
+
+### v0.69.47 — Other projects
+
+Added an Arkhive link to the voluntary support panel and README.
+
+### v0.69.52 — Independent Development
+
+- Updated the GoFundMe supporting message to Empowering Ideas Through Independent Development.
+
+### v0.69.51 — Updated GoFundMe link
+
+- Updated the personal fundraiser URL.
+
+### v0.69.50 — Meaningful Innovation
+
+- Refined the personal fundraiser message in the donation panel and README.
+
+### v0.69.49 — Support My Path Forward
+
+Refined the personal fundraiser caption and supporting message.
+
+### v0.69.48 — GoFundMe support
+
+Added an optional personal fundraiser link to the support panel and README.
+
+### v0.69.53 — Automatic location
+
+- Request foreground location permission on startup; use GPS, network and native fused providers when available.
+- Restore location marker after station/exploration refreshes; reduce accuracy shading.
+- Floating location control replaces journey GPS row; long press opens Wi-Fi or location settings.
+
+### v0.69.54 — Independent location overlay
+
+Location rendering is independent of transit annotations. Explore Area pauses automatic camera following while continuing foreground location acquisition.
+
+### v0.69.55 — Independent Explore Area boards
+
+Tap a displayed station or GO bus stop to open its departure board without a journey. Browse directions and downstream stops, and return through the board stack to the unchanged exploration map. Explore boards do not modify journey legs or bookmarks.
+
+### v0.69.56 — Responsive departure boards
+
+Departure rows adapt to measured available width. Compact screens show the destination on a separate full-width line; wide screens retain the existing columns. Expanded stops, direction filters, bookmarks and direct-service highlighting are preserved.
+
+
+### v0.69.58 — Pinch-to-resize departure boards
+
+- Pinch the departure list to adjust text size (75–160%); preference persists.
+- Reset board text size from the expanded board controls. Larger text uses the compact destination layout.
+
+### v0.69.57 — Inline departure expansion
+
+Tap a departure row, destination or plus/minus control to expand or collapse its subsequent stops inline. The separate preview dialog is removed. Downstream stop navigation and independent bookmark controls are retained on compact and wide boards.
+
+### v0.69.59
+Strict Explore Area marker bounds, clear inactive transit overlays, current-location start selection, and optional local bus stops with interactive boards.
+
+### v0.69.60 — Bus Stop Finder (test)
+Explorer-only transit overlays; drag the translucent Finder target to reveal local bus stops within 50 metres and inside the Explorer rectangle. Local bus classification is queried per nearby stop, not across the entire network. Exit Explorer to clear all discovery overlays.
+
+### v0.69.61 — Crosshair Bus Stop Finder
+Four translucent triangular arms form a larger draggable X. Dragging preserves the finger offset from the target centre. Local bus stops are revealed within 500 metres of the centre and inside the Explorer rectangle. Queries remain asynchronous and cancellable, with refresh on release.
+
+### v0.69.62
+Finder crosshair software drawing, contrasting outline and redraw after marker updates.
+
+### v0.69.64 - Filled chevron Finder
+Restores the v0.69.62 filled-path rendering approach with two opposing chevrons. Detection radius and touch handling unchanged.
+
+### v0.69.65 - Translucent chevron Finder
+Halves the alpha of the chevron fill and outlines and increases the local bus stop search radius to 1,000 metres. Existing Explorer boundary filtering and cancellation are retained.
+
+### v0.69.66
+Curved inward-facing Finder brackets, with transparency halved relative to v0.69.65. The 1 km detection radius is unchanged.
+
+### v0.69.67 - Subtle tapered Finder
+
+Tapered crescent ends, faint gold fill (16%) and thin outline (25%). Existing touch area and 1 km detection radius unchanged.
+
+### v0.69.68 - Centred Finder
+
+Each activation resets the Finder to the centre of the visible map. Deactivation clears Finder results. The map camera, Explorer rectangle, tapered design and 1 km radius are unchanged. Results remain restricted to the Explorer boundary.
+
+### v0.69.69 — Current Journey (experimental)
+My Journey now offers a GPS-assisted charted stop board, nearest-leg selection, a red nearest-stop indicator and optional automatic scrolling. Uses saved stop coordinates and scheduled times as a tie-breaker; not live vehicle tracking. Requires a fresh accurate foreground location.
+
+### v0.69.70 — Current Journey discovery
+Current Journey is always available. Without charted stop paths it waits for GPS, ranks up to 12 nearby enabled stops using scheduled departures, bookmarks and direct destination relevance, and opens the existing interactive departure board. Charted journeys retain live follow mode. Discovery does not chart a journey or identify a vehicle.
+
+### v0.69.71
+GPS nearest-stop indicators in expanded Current Journey discovery boards, refreshed every two seconds with accuracy and freshness checks. Charted boards retain hollow stop indicators.
+
+### v0.69.72 — Persistent GPS stop indicators
+Retains the last reliable nearest-stop match during stale, inaccurate or unmatched GPS readings. Discovery boards cache matches per scheduled departure across redraws; charted follow mode retains its displayed stop while open. New reliable measurements update the marker. GPS status distinguishes retained estimates from fresh matches. Cache is in memory only.
+
+### v0.69.73 — Named GPS stop estimates
+Expanded discovery boards display the actual GTFS boarding stop name instead of the generic Boarding stop label. GPS status includes the nearest or retained stop name. Existing GPS persistence and accuracy checks remain unchanged.
+
+### v0.69.74 — Current Journey automatic bookmark
+
+Automatically expands a candidate scheduled departure and bookmarks it when GPS matches a stop, only without a loaded or charted journey.
+
+
+### v0.69.75 — Current Journey direction selection
+When no journey is loaded, choose East, West, North or South before GPS discovery. Nearby scheduled departures and the initial board are filtered by the existing compass classification. Automatic bookmarking requires a directional filter.
+
+### v0.69.76 — Compass direction dialog
+Replaces the direction list with a two-column grid of rounded buttons and large gold arrows. Direction selection and cancellation behaviour are unchanged.
+
+### v0.70.01
+- Enlarged draggable Material Finder to 84dp, centred bulb on the Explore Area top border, and added a translucent silver glow scaled to the existing 1 km detection radius.
+
+### v0.70.06 — My Journey controls
+Moved start, destination and clear-endpoint controls into My Journey to free main map space. Existing endpoint search and persistence retained.
+
+### v0.70.07 — Journey direction controls
+- Rename Current Journey to Journey.
+- Add Search address beneath the compass direction tiles, opening the existing start address/stop picker.
+
+### v0.70.08 — Journey endpoint controls
+Start, destination and clear endpoint controls now appear below the Journey compass buttons instead of in My Journey. Existing endpoint selection and persistence are retained.
+
+### v0.70.09 — Load Journey
+Tap a saved journey to load it, tap its yellow pencil to rename, or hold its name for additional actions.
+
+### v0.70.11
+Inline start suggestions show up to 20 nearby stops within 5 km, ordered by hybrid location distance. Typed search remains available.
+
+### v0.70.12 — Simplified endpoint search
+Removed manual coordinate and current-location buttons from endpoint pickers; automatic nearby suggestions and hybrid positioning remain.
+
+### v0.70.13 — Direct Journey Boards
+Selecting an inline start stop opens its departure board directly and bookmarks the earliest non-estimated departure at that exact stop once, if available. Existing bookmarks remain intact.
+
+### v0.70.14 — Movable map information panels
+Marker information windows on the main and journey maps support drag gestures without changing stop coordinates. Taps retain the existing info-window action.
+
+### v0.70.15
+Restore pointed white map bubbles with bold titles and a dynamic marker tether; retain drag interaction on both maps.
+
+### v0.70.16 — Persistent bubble placement
+Manually dragged map bubbles retain their map-relative screen position during camera movement and zoom while open. The tether continues tracking the geographic marker. Placement is clamped to the visible map; untouched bubbles retain default positioning.
+
+### v0.70.18
+Shared inline Search start / Search stop controls and online address results.
+
+### v0.70.19 — Shared Journey Results
+Inline online endpoint lookups now show loading, matches and empty results in the existing stop list without a modal progress dialog.
+
+### v0.70.20 — Journey dialog controls
+Dismiss with the top-right X without clearing endpoints. Clear Start and Stop is now a non-dismissing footer action with a broom icon. Search button labels use title case.
+
+### v0.70.21 — Active endpoint search
+Search Start and Search Stop retain a gold highlight until a result is selected, endpoints are cleared, or the other search mode is activated.
+
+### v0.70.23 — Journey auto-fit
+Closing the Journey dialog with X fits both endpoints and charted stop coordinates when outside the padded map viewport. GPS following pauses to preserve the overview; location tracking remains enabled.
+
+### v0.70.24 — Centred Journey close icon
+- Draw the close X at the exact centre of its existing rounded button, independent of font metrics.
+
+### v0.70.25 — Endpoint marker colours
+Start markers use green and final destination markers use red on the main map. Other marker colours remain unchanged.
+
+### v0.70.26 — Persistent Explore Endpoints
+Start and destination pins are restored during both immediate and asynchronous Explore Area refreshes.
+
+### v0.70.27 — Explore endpoint visibility
+Preserve endpoint annotations during exploration refreshes, draw their pins above the selection overlay, and retain the existing camera when entering Explore with selected endpoints.
+
+### v0.70.28 — Single Endpoint Markers
+Remove duplicate Explore overlay endpoint pin drawing; retain native persistent start and destination markers in both map modes.
+
+### v0.70.29
+Use a single GeoJSON endpoint layer across Explore and normal map modes instead of native endpoint annotations.
+
+### v0.70.30 — Expired timetable estimates
+Default-enabled independent departure board option uses the last matching weekday within feed coverage for expired schedules. Estimated times retain the ~ prefix; valid dates are unchanged.
+
+### v0.70.31 — Responsive timetable options
+All three departure board checkboxes share a width-aware layout: compact horizontal labels when space permits, full labels stacked otherwise. Existing preferences and timetable logic are unchanged.
+
+### v0.70.32
+Timetable checkbox labels retain normal text styling and colour regardless of checked state; responsive layout retained.
