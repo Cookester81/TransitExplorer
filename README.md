@@ -170,3 +170,12 @@ While no application can guarantee that public transportation services will oper
 **Support should enable autonomy, not compromise it. Requesting assistance in exceptional circumstances should never be mistaken for surrendering personal sovereignty. Concern for another person should not become a means of managing one's own anxiety at the expense of their independence.**
 
 **Accepting assistance is not surrendering autonomy. Experiencing a service failure is not a personal failure.**
+
+## License
+
+Copyright (C) 2026 Stephen Christopher Cooke
+
+TransitExplorer is licensed under the GNU General Public
+License version 3 (GPL-3.0-only).
+
+See [LICENSE](LICENSE) for the full licensing terms.
