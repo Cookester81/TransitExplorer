@@ -1,4 +1,4 @@
-## v0.70.59 test
+## v0.70.59
 Responsive transit data popup, provider-specific imports and optional raw realtime snapshot storage. Provider links are not verified; snapshots are not used in routing or included in backups.
 
 # Transit Explorer GTA
