@@ -1,3 +1,27 @@
+## v0.71.08
+- Apply the shared gold and charcoal theme to departure board exit confirmations, with responsive dialog width.
+
+## v0.71.07
+- Fixed Journey map controls: left up arrow retreats, right down arrow advances in waypoint order, independent of travel direction.
+
+## v0.71.06
+- Simplified direction-dependent map arrows.
+
+## v0.71.05
+- Standardize departure board header spacing and vertically center the close button; recover missing stop names or display the stop ID.
+
+## v0.71.04
+- Preserve departure board history for Back navigation; confirm session exit from the original board or any X button. Remove the gold perimeter in full-screen Journey maps and restore it on close.
+
+## v0.71.03
+- Add maximum Journey timeline expansion by hiding header details while retaining the title, map controls and footer. Preserve departure board return confirmation.
+
+## v0.71.02
+- Preserve the open Journey when visiting departure boards and confirm return through X, Back or Return to Journey.
+
+## v0.71.01
+- Add full-screen Journey map with close overlay and preserved map session.
+
 ## v0.71.00
 - Replace launcher, themed monochrome, header and listing icons with flat gold GTA artwork on transparent backgrounds.
 

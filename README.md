@@ -1,4 +1,4 @@
-## v0.70.59
+## v0.70.59 test
 Responsive transit data popup, provider-specific imports and optional raw realtime snapshot storage. Provider links are not verified; snapshots are not used in routing or included in backups.
 
 # Transit Explorer GTA
@@ -7,7 +7,7 @@ Responsive transit data popup, provider-specific imports and optional raw realti
 
 **Explore public transport. Understand your connections. Chart your own journey.**
 
-**v0.71.00 | Android 13+ | Experimental release**
+**v0.71.08 | Android 13+ | Experimental release**
 
 [Download the illustrated PDF user guide](docs/TransitExplorer_User_Guide.pdf) · [Development history](CHANGELOG.md)
 
@@ -304,3 +304,25 @@ White and near-white icon pixels are transparent across header, launcher and pub
 
 ### v0.71.00
 - Replace launcher, themed monochrome, header and listing icons with flat gold GTA artwork on transparent backgrounds.
+
+### v0.71.05
+- Standardize departure board header spacing and vertically center the close button; recover missing stop names or display the stop ID.
+
+### v0.71.04
+- Preserve departure board history for Back navigation; confirm session exit from the original board or any X button. Remove the gold perimeter in full-screen Journey maps and restore it on close.
+
+### v0.71.03
+
+Add maximum Journey timeline expansion by hiding header details while retaining the title, map controls and footer. Preserve departure board return confirmation.
+
+### v0.71.02
+- Preserve the open Journey when visiting departure boards and confirm return through X, Back or Return to Journey.
+
+### v0.71.06
+- Simplified map arrows: westbound advances left, eastbound advances right; north/south inherit the preceding horizontal direction, defaulting right.
+
+### v0.71.07
+- Fixed Journey map controls: left up arrow retreats, right down arrow advances in waypoint order, independent of travel direction.
+
+### v0.71.08
+- Match departure board exit confirmations to the gold and charcoal application theme.
