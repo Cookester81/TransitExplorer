@@ -1,0 +1,1 @@
+Standardize departure board header spacing and vertically center the close button; recover missing stop names or display the stop ID.

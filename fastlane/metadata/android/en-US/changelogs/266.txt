@@ -1,0 +1,1 @@
+Hide scroll indicators across application panels while preserving normal scrolling.
