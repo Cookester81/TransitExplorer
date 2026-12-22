@@ -1,30 +1,7 @@
-TransitExplorer is a free and independently developed Android application designed to help people navigate public transportation with greater independence, accessibility and flexibility.
+Transit Explorer GTA is a free Android application for independent public transit navigation using publicly available GTFS data, OpenStreetMap and MapLibre.
 
-The application uses publicly available General Transit Feed Specification (GTFS) data, OpenStreetMap and MapLibre without requiring Google Maps API registration or a Google account.
+Explore transit stops, search by direction, browse scheduled departures, bookmark services, save journeys and follow your location on an integrated map. Import transit data for offline timetable access. Estimated departures are marked and are not confirmed live services.
 
-Key features:
+The app focuses on the Greater Toronto Area, including TTC, GO Transit, York Region Transit, Durham Region Transit and UP Express. Internet access may be needed for maps, address searches and transit data downloads. No Google Maps API key or Google account is required.
 
-• Interactive public transportation maps.
-• GPS-assisted journey monitoring.
-• Direction-based departure discovery.
-• Scheduled departure boards.
-• Direct-route identification.
-• Station and transit stop exploration.
-• Saved journeys and bookmarked departures.
-• Integrated journey planning and map navigation.
-• GTFS data importing and downloading.
-• Offline timetable access following data import.
-• Expired timetable detection and estimated departure indicators.
-• Light and dark interface options.
-• Responsive layouts for conventional and foldable Android devices.
-
-TransitExplorer currently focuses on the Greater Toronto Area, supporting transit data from TTC, GO Transit, York Region Transit, Durham Region Transit and UP Express.
-
-Internet access may be required for map imagery, address searches and downloading updated transit data.
-
-TransitExplorer aims to make public transportation information freely accessible while reducing dependence on proprietary navigation platforms.
-
-Licensed under the GNU General Public License version 3.
-
-Source code:
-https://gitlab.com/veilocity717/TransitExplorer
+Licensed under GNU GPL v3.

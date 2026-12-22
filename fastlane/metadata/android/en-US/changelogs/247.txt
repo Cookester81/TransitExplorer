@@ -1,0 +1,1 @@
+Fit journey maps to resolved bookmarked and charted stops after layout; use a local camera fallback when coordinates are unavailable.

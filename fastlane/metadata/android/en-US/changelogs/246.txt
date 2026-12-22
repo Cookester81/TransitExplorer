@@ -1,0 +1,1 @@
+Board X confirms direct exit to direction selection. Back retains scoped confirmation.

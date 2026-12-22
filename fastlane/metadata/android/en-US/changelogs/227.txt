@@ -1,5 +1,1 @@
-Improved journey planning, embedded maps, GPS monitoring and departure board navigation.
-Added contextual Back navigation and departure stop replacement.
-Improved saved journeys and map controls.
-Cleaned the source repository for F-Droid.
-Added Gradle checksum verification and GNU GPL v3 licensing.
+Improved journey planning, embedded maps, GPS monitoring and departure board navigation. Added contextual Back navigation and departure stop replacement. Cleaned source repository, added Gradle checksum verification and GNU GPL v3 licensing.

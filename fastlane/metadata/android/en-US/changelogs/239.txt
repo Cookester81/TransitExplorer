@@ -1,0 +1,1 @@
+Vertically centred endpoint broom icons with consistent right padding.

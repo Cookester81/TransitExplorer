@@ -1,16 +1,19 @@
-# Transit Explorer
+## v0.70.59 test
+Responsive transit data popup, provider-specific imports and optional raw realtime snapshot storage. Provider links are not verified; snapshots are not used in routing or included in backups.
+
+# Transit Explorer GTA
 
 <p align="center"><img src="docs/transit_explorer_icon.png" width="112" alt="Transit Explorer icon"></p>
 
 **Explore public transport. Understand your connections. Chart your own journey.**
 
-**v0.70.32 | Android 13+ | Experimental release**
+**v0.71.00 | Android 13+ | Experimental release**
 
 [Download the illustrated PDF user guide](docs/TransitExplorer_User_Guide.pdf) · [Development history](CHANGELOG.md)
 
 ## Overview and feature inventory
 
-**Purpose.** Transit Explorer is a free, independent Android tool for exploring public transit schedules and manually charting multi-operator journeys. It was inspired by the need for dependable, independent travel across the Greater Toronto Area. No Google Maps API key or paid routing service is required.
+**Purpose.** Transit Explorer GTA is a free, independent Android tool for exploring public transit schedules and manually charting multi-operator journeys. It was inspired by the need for dependable, independent travel across the Greater Toronto Area. No Google Maps API key or paid routing service is required.
 
 **Map tools.** Soft Material street map; experimental satellite imagery; adjustable Explore Area rectangle; major station and GO Bus filters; movable local bus finder; persistent green start and red destination markers; draggable pointed information bubbles with marker tethers.
 
@@ -18,15 +21,21 @@
 
 **Data and accessibility.** Local GTFS database, multi-network downloads and manual imports, progress reporting, diagnostics, backup and restore, date/time and direction filters, expandable departure rows, future and expired estimates, responsive checkbox layouts, pinch-to-resize board text and reset control.
 
+Transit Explorer GTA is independent and is not affiliated with, endorsed by, or sponsored by any transit agency.
+
 ## Install and prepare transit data
 
 **Install.** Use a trusted APK from Releases if available, or open the source project in Android Studio. Android 13+ is required. Build with SDK 35, Java 17, Android Gradle Plugin 8.7.3 and a compatible Gradle installation (8.9 is a suitable starting point). Sync dependencies and run on a connected device. The source ZIP is not an APK.
 
-**Command line.** Run gradle assembleDebug, then adb install -r app/build/outputs/apk/debug/app-debug.apk with USB debugging enabled. Use an existing compatible Gradle wrapper if available; this ZIP does not include one. Updates retain data only when signing keys match.
+**Command line.** Run gradle assembleDebug, then adb install -r app/build/outputs/apk/debug/app-debug.apk with USB debugging enabled. The included Gradle wrapper can be used with ./gradlew assembleDebug. Updates retain data only when signing keys match.
 
 **First launch.** Grant location permission if desired. Open Settings > Transit Data & Backup. Download or update public feeds, or select Import GTFS from File and choose an operator ZIP. Accept applicable licence notices. Wait for import results and enable the networks you need.
 
-**Coverage.** GO Transit (bus and rail), TTC (bus, subway, streetcar), York Region Transit, Durham Region Transit and UP Express. Coverage depends on installed feeds. Refresh regularly; automatic download failures can be addressed by importing an official ZIP manually.
+**Coverage.** GO Transit (bus and rail), TTC (bus, subway, streetcar), York Region Transit, Durham Region Transit and UP Express. Coverage depends on installed feeds. Refresh individual providers manually; download failures can be addressed by importing an official ZIP manually.
+
+**Transit data setup (v0.70.58).** On startup, if any supported scheduled feed is missing, a dismissible status dialog lists installed and missing providers and links directly to Transit Data & Backup. No bulk or unattended downloads. Individual downloads, manual imports and backup restoration remain available.
+
+**YRT access.** Select YRT in Transit Data & Backup. Open the official registration website, accept its licence there, download the scheduled GTFS ZIP, return to the app and select Import YRT ZIP. No registration details are stored by the app.
 
 ## Explore the map
 
@@ -40,7 +49,7 @@
 
 ## Choose a journey
 
-**Open Journey.** Tap My Journey > Journey. Select North, South, West or East for directional discovery. Nearby stop suggestions are ordered by distance from device location when available. Direction indicators are approximate.
+**Open Journey.** Tap Journey > New Journey. Select North, South, West or East for directional discovery. Nearby stop suggestions are ordered by distance from device location when available. Direction indicators are approximate.
 
 **Set endpoints.** Use the shared search field and Search Start or Search Stop to look up a transit stop or online address. Results appear in the same list. Select the intended result; the active search button stays highlighted until selection or mode change. Selected endpoint names appear on their buttons.
 
@@ -62,7 +71,7 @@
 
 **Chart legs.** Open a starting board, expand a suitable departure, bookmark it, then tap the intended alighting or transfer stop to chart a leg. Open the onward board and repeat. Orange highlights indicate potential direct destination services; yellow identifies selected or charted elements. Allow sufficient transfer time.
 
-**Save and load.** My Journey > Save journey stores a local snapshot. Load Journey opens saved snapshots; tap a name to load it, or its yellow pencil to rename. Clear Current clears the active journey; save first if you want to retain it.
+**Save and load.** Journey > Save journey stores a local snapshot. Load Journey opens saved snapshots; tap a name to load it, or its yellow pencil to rename. Clear Current clears the active journey; save first if you want to retain it.
 
 **Show on map.** Use Show on map to review charted legs, stop timeline and waypoints. Yellow lines represent charted routes; orange lines represent potential routes. Red waypoint pins indicate recognised hubs, orange ordinary stops. Step through waypoints using the arrows; tap a waypoint to inspect it.
 
@@ -88,28 +97,28 @@
 
 ## Application screenshots
 
-Android screenshots captured December 20, 2026. Select any image to view the full-resolution original. Timetable estimates are not confirmed services.
+Ten screenshots supplied December 22, 2026. Select an image to view the full-resolution original.
 
 <table>
   <tr>
-    <td width="50%" align="center"><a href="docs/screenshots/01_main_map.png"><img src="docs/screenshots/01_main_map.png" width="360" alt="Main map — current location"></a><br><b>Main map — current location</b></td>
-    <td width="50%" align="center"><a href="docs/screenshots/02_explore_area.png"><img src="docs/screenshots/02_explore_area.png" width="360" alt="Explore Area — movable stop finder"></a><br><b>Explore Area — movable stop finder</b></td>
+    <td width="50%" align="center"><a href="docs/screenshots/01_explore_area.png"><img src="docs/screenshots/01_explore_area.png" width="360" alt="Explore area and bus stop finder"></a><br><b>Explore area and bus stop finder</b></td>
+    <td width="50%" align="center"><a href="docs/screenshots/02_journey_direction.png"><img src="docs/screenshots/02_journey_direction.png" width="360" alt="Journey direction and endpoint search"></a><br><b>Journey direction and endpoint search</b></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><a href="docs/screenshots/03_satellite_map.png"><img src="docs/screenshots/03_satellite_map.png" width="360" alt="Satellite map — Explore Area"></a><br><b>Satellite map — Explore Area</b></td>
-    <td width="50%" align="center"><a href="docs/screenshots/04_explore_filters.png"><img src="docs/screenshots/04_explore_filters.png" width="360" alt="Explore Area filters"></a><br><b>Explore Area filters</b></td>
+    <td width="50%" align="center"><a href="docs/screenshots/03_departure_board.png"><img src="docs/screenshots/03_departure_board.png" width="360" alt="Digital departure board and filters"></a><br><b>Digital departure board and filters</b></td>
+    <td width="50%" align="center"><a href="docs/screenshots/04_expanded_departure.png"><img src="docs/screenshots/04_expanded_departure.png" width="360" alt="Expanded departure and subsequent stops"></a><br><b>Expanded departure and subsequent stops</b></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><a href="docs/screenshots/05_my_journey.png"><img src="docs/screenshots/05_my_journey.png" width="360" alt="My Journey controls"></a><br><b>My Journey controls</b></td>
-    <td width="50%" align="center"><a href="docs/screenshots/06_journey_search.png"><img src="docs/screenshots/06_journey_search.png" width="360" alt="Journey direction and endpoint search"></a><br><b>Journey direction and endpoint search</b></td>
+    <td width="50%" align="center"><a href="docs/screenshots/05_bookmarked_departure.png"><img src="docs/screenshots/05_bookmarked_departure.png" width="360" alt="Bookmarked departure and GPS stop estimate"></a><br><b>Bookmarked departure and GPS stop estimate</b></td>
+    <td width="50%" align="center"><a href="docs/screenshots/06_journey_overview.png"><img src="docs/screenshots/06_journey_overview.png" width="360" alt="Journey map and saved legs"></a><br><b>Journey map and saved legs</b></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><a href="docs/screenshots/07_expanded_departure.png"><img src="docs/screenshots/07_expanded_departure.png" width="360" alt="Departure board — expanded service"></a><br><b>Departure board — expanded service</b></td>
-    <td width="50%" align="center"><a href="docs/screenshots/08_expired_timetable.png"><img src="docs/screenshots/08_expired_timetable.png" width="360" alt="Departure board — expired timetable estimates"></a><br><b>Departure board — expired timetable estimates</b></td>
+    <td width="50%" align="center"><a href="docs/screenshots/07_journey_waypoint.png"><img src="docs/screenshots/07_journey_waypoint.png" width="360" alt="Journey waypoint navigation"></a><br><b>Journey waypoint navigation</b></td>
+    <td width="50%" align="center"><a href="docs/screenshots/08_settings.png"><img src="docs/screenshots/08_settings.png" width="360" alt="Settings menu"></a><br><b>Settings menu</b></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><a href="docs/screenshots/09_support_development.png"><img src="docs/screenshots/09_support_development.png" width="360" alt="Buy me a coffee"></a><br><b>Buy me a coffee</b></td>
-    <td width="50%"></td>
+    <td width="50%" align="center"><a href="docs/screenshots/09_transit_data.png"><img src="docs/screenshots/09_transit_data.png" width="360" alt="Transit data, validity dates and backup"></a><br><b>Transit data, validity dates and backup</b></td>
+    <td width="50%" align="center"><a href="docs/screenshots/10_support.png"><img src="docs/screenshots/10_support.png" width="360" alt="Support independent development"></a><br><b>Support independent development</b></td>
   </tr>
 </table>
 
@@ -179,3 +188,119 @@ TransitExplorer is licensed under the GNU General Public
 License version 3 (GPL-3.0-only).
 
 See [LICENSE](LICENSE) for the full licensing terms.
+
+## v0.70.60
+Added persistent 2dp golden-yellow outlines to all transit provider cards in compact and expanded states.
+
+## v0.70.61
+Extended the shared 2dp golden-yellow panel outline to settings, support panels, journey leg headers, legacy board cards and rounded dialogs. Preserved button styling, map overlays and transit data behavior.
+
+## v0.70.62
+Extended golden-yellow borders to departure board controls and results, direction selection popup and compass tiles, and Journey popup and content area.
+
+## v0.70.63
+Moved the journey direction outline to the outer dialog window, including header and footer; restored neutral compass tile borders.
+
+## v0.70.64
+Outer-only gold borders for journey and departure screens, main map perimeter, and journey-inspired departure board contrast. Provider cards retain gold outlines.
+
+## v0.70.65
+Added a fixed top-right departure board close button returning to direction selection. Existing Back behavior retained.
+
+## v0.70.66
+Integrated permanent, independently tappable endpoint broom icons into shared search button outlines.
+
+## v0.70.70
+Added departure board exit confirmation for the X, Back button and Android back navigation. Existing return paths and journey selections are retained.
+
+## v0.70.72
+
+- Simplified departure board exit confirmation to a single question with Cancel and Exit actions.
+
+## v0.70.71
+
+Show last successful download/import date, scheduled service date range and validity status on each transit provider card. Unknown dates are explicitly labelled.
+
+## v0.70.73
+
+Confirm board exit only when returning to direction selection. Intermediate boards close directly.
+
+## v0.70.74
+The board X always confirms exit and returns directly to direction selection; Back retains scoped confirmation.
+
+
+### v0.70.75
+Fit journey maps to resolved bookmarked and charted stops after layout; use a local camera fallback when coordinates are unavailable.
+
+### v0.70.81
+
+- Hide the Transit Data & Backup scrollbar while retaining touch scrolling.
+
+### v0.70.80
+
+- Digital dot-matrix board headings and compass lettering.
+
+### v0.70.79
+- Digital dot-matrix journey map chevrons.
+
+### v0.70.78
+- Direction-relative journey map arrows based on initial and remaining waypoint bearings.
+
+### v0.70.77
+- Confirmed departure board exits return to Journey.
+
+### v0.70.76
+Added a persistent Start Journey button to departure boards, opening Journey directly without exit confirmation.
+
+### v0.70.83
+- Uppercase golden dot-matrix destination names on departure rows; stop numbers and times retain regular text.
+
+### v0.70.82
+- Added a digital dot-matrix @ glyph to board headings.
+
+### v0.70.84
+- Added display-only spacing at numeric and letter boundaries in departure destinations.
+
+### v0.70.85
+- Extend dot-matrix lettering to digits 0–9 and departure stop labels; preserve timetable and journey data.
+
+### v0.70.86
+- Use the original launcher icon and a responsive single-line italic gold wordmark with speed-line cutouts on the main map.
+
+
+## v0.70.87 — Horizontal journey arrows
+Journey map navigation uses left and right only; north/south and tied horizontal votes retain the previous orientation. Initial ambiguous direction defaults to right advancing.
+
+## v0.70.88 — Simplified branding
+Remove the Main Map suffix from the speedline wordmark.
+
+## v0.70.89 — Header spacing
+Add 6 dp of space beneath the main header toolbar.
+
+## v0.70.90 — Return to Journey
+Rename the departure board Start Journey button to Return to Journey. Existing navigation behavior is unchanged.
+
+
+### v0.70.91
+- Rename My Journey to Journey throughout the app interface.
+
+
+### v0.70.94 — Hidden scroll indicators
+
+- Hide native scrollbars across application panels while retaining scrolling.
+
+### v0.70.93 — Fixed journey order
+
+Removed manual leg reordering controls from Journey. Existing leg order, bookmarks and navigation remain unchanged.
+
+### v0.70.92 — Screenshot refresh
+- Replace all repository screenshots with ten current captures and refresh six Fastlane store screenshots. No runtime changes.
+
+### v0.70.95 — GTA branding
+- Rename app and header to Transit Explorer GTA; refresh launcher and listing artwork. Existing package ID and themed monochrome icon retained.
+
+### v0.70.99
+White and near-white icon pixels are transparent across header, launcher and published icon assets.
+
+### v0.71.00
+- Replace launcher, themed monochrome, header and listing icons with flat gold GTA artwork on transparent backgrounds.

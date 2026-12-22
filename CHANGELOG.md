@@ -1,3 +1,106 @@
+## v0.71.00
+- Replace launcher, themed monochrome, header and listing icons with flat gold GTA artwork on transparent backgrounds.
+
+## v0.70.99
+- Make white and near-white icon pixels transparent.
+
+## v0.70.98
+
+Enlarge the main header icon from 38 to 53 dp and make its outer rounded corners transparent. Retain launcher artwork and journey functionality.
+
+## v0.70.97
+
+Replace full-colour launcher, header and listing artwork with the Material-style GTA icon without official transit agency emblems. Retain themed monochrome icon.
+
+## v0.70.96
+
+Use the full-colour GTA artwork for launcher and main header, with adaptive icon safe-zone padding and the single-line GTA speedline title.
+
+## v0.70.95
+- Rename to Transit Explorer GTA and refresh launcher, header and listing branding.
+- Retain package ID and existing journey functionality.
+
+## v0.70.91
+- Rename My Journey to Journey throughout the app interface.
+
+## v0.70.89
+- Add 6 dp of spacing below the main header toolbar.
+
+## v0.70.88
+- Remove Main Map from the header wordmark; retain the original icon and speedline styling.
+
+## v0.70.86
+- Use the original launcher icon and a responsive single-line italic gold wordmark with speed-line cutouts on the main map.
+
+## v0.70.85
+- Extend dot-matrix lettering to digits 0–9 and departure stop labels; preserve timetable and journey data.
+
+## v0.70.82
+- Render @ in the existing digital dot-matrix lettering.
+
+## v0.70.81
+- Hide the Transit Data & Backup scrollbar while retaining touch scrolling.
+
+## v0.70.80
+- Digital dot-matrix board headings and compass lettering.
+
+## v0.70.79
+- Digital dot-matrix journey map chevrons.
+
+## v0.70.78
+- Direction-relative journey map arrows.
+
+## v0.70.75
+
+- Fit journey maps to resolved bookmarked and charted stops after layout; use a local camera fallback when coordinates are unavailable.
+
+## v0.70.74
+
+- Board X confirms direct exit to direction selection from any board. Back retains scoped confirmation.
+
+## v0.70.73
+
+- Scope exit confirmation to boards returning to direction selection.
+
+## v0.70.71
+
+- Show last successful download/import date, scheduled service date range and validity status on each transit provider card. Unknown dates are explicitly labelled.
+
+## v0.70.70
+
+- Added departure board exit confirmation for the X, Back button and Android back navigation. Existing return paths and journey selections are retained.
+
+## v0.70.69
+
+- Added a fixed 12dp gap below the Transit Data & Backup header.
+
+## v0.70.68
+
+Moved the Main Map golden border to the outer screen perimeter, enclosing all controls and removing the internal map outline.
+
+## v0.70.67
+- Vertically centred integrated endpoint broom icons with consistent right padding.
+
+## v0.70.63
+Moved the journey direction outline to the outer dialog window, including header and footer; restored neutral compass tile borders.
+
+## v0.70.62
+Extended golden-yellow borders to departure board controls and results, direction selection popup and compass tiles, and Journey popup and content area.
+
+## v0.70.61
+Extended the shared 2dp golden-yellow panel outline to settings, support panels, journey leg headers, legacy board cards and rounded dialogs. Preserved button styling, map overlays and transit data behavior.
+
+## v0.70.60
+- Added 2dp golden-yellow borders to all transit provider cards.
+
+## v0.70.58 — Manual transit data setup
+- Remove bulk and unattended downloads; show installed and missing scheduled feeds on startup with direct access to individual provider settings and backup restoration.
+
+## v0.70.56 — YRT official website access
+- Guide users through official registration and manual ZIP import with a dedicated YRT picker.
+- Continue other downloads independently; exclude YRT from unattended refresh.
+- Remove obsolete YRT download URLs; keep existing data on failed validation.
+
 ## v0.70.55 — Departure stop replacement
 - Suppress planner navigation when replacing a departure board from its map preview.
 - Preserve the original planner return context on the replacement board without auto-bookmarking.
@@ -9,7 +112,7 @@
 
 ## v0.70.53 — Consistent stop map navigation
 - Board Show on Map always opens the selected stop in Explore Area, including with a loaded journey.
-- Remove standalone journey map entry points; saved journeys open in My Journey.
+- Remove standalone journey map entry points; saved journeys open in Journey.
 
 ## v0.70.52 — Contextual board back navigation
 - Remove live journey exit confirmation and standardize board Back button.
@@ -24,23 +127,23 @@
 - Save normalized positions separately and adapt to map resizing.
 
 ## v0.70.49 — Embedded journey map test
-- Embed map and draggable divider in My Journey; remove duplicate map controls.
+- Embed map and draggable divider in Journey; remove duplicate map controls.
 - Map waypoint selection highlights matching charted stop in bookmark list.
 
 ## v0.70.48 — Journey map divider test
 
 - Add draggable golden map/timeline divider with tap collapse and restore.
-- Add Journey/Map navigation to My Journey, retaining the underlying journey dialog.
-- Use rounded floating map dialog when opened from My Journey.
+- Add Journey/Map navigation to Journey, retaining the underlying journey dialog.
+- Use rounded floating map dialog when opened from Journey.
 
 ## v0.70.47 — Full-size journey planner
 
-- Match My Journey window dimensions and expand nearby stop results into available space.
+- Match Journey window dimensions and expand nearby stop results into available space.
 - Retain direction controls, endpoint search, close and clear actions.
 
 ## v0.70.46 — Consistent location follow label
 
-- Rename GPS Indicator to Follow current location in all departure board layouts, matching My Journey.
+- Rename GPS Indicator to Follow current location in all departure board layouts, matching Journey.
 - Preserve existing monitoring and refresh behaviour.
 
 ## v0.70.45 — Saved journey presentation
@@ -48,9 +151,9 @@
 - Wrap saved journey names naturally with left alignment and separate subdued leg/bookmark counts.
 - Add internal spacing while retaining rename, load and long-press actions.
 
-## v0.70.44 — Floating My Journey dialogue
+## v0.70.44 — Floating Journey dialogue
 
-- Present unified My Journey in a near-full-size rounded floating window over the dimmed map.
+- Present unified Journey in a near-full-size rounded floating window over the dimmed map.
 - Match the planner close icon and retain existing journey controls and GPS updates.
 
 ## v0.70.43 — Extended map navigation touch zones
@@ -60,7 +163,7 @@
 
 ## v0.70.42 — Journey map navigation
 
-- Keep My Journey open beneath its map so Back restores the existing view.
+- Keep Journey open beneath its map so Back restores the existing view.
 - Compact Back button and transparent golden edge arrows for stop navigation.
 
 ## v0.70.41 — Unified journey interface
@@ -340,7 +443,7 @@ Tapered crescent ends, faint gold fill (16%) and thin outline (25%). Existing to
 Each activation resets the Finder to the centre of the visible map. Deactivation clears Finder results. The map camera, Explorer rectangle, tapered design and 1 km radius are unchanged. Results remain restricted to the Explorer boundary.
 
 ### v0.69.69 — Current Journey (experimental)
-My Journey now offers a GPS-assisted charted stop board, nearest-leg selection, a red nearest-stop indicator and optional automatic scrolling. Uses saved stop coordinates and scheduled times as a tie-breaker; not live vehicle tracking. Requires a fresh accurate foreground location.
+Journey now offers a GPS-assisted charted stop board, nearest-leg selection, a red nearest-stop indicator and optional automatic scrolling. Uses saved stop coordinates and scheduled times as a tie-breaker; not live vehicle tracking. Requires a fresh accurate foreground location.
 
 ### v0.69.70 — Current Journey discovery
 Current Journey is always available. Without charted stop paths it waits for GPS, ranks up to 12 nearby enabled stops using scheduled departures, bookmarks and direct destination relevance, and opens the existing interactive departure board. Charted journeys retain live follow mode. Discovery does not chart a journey or identify a vehicle.
@@ -368,15 +471,15 @@ Replaces the direction list with a two-column grid of rounded buttons and large 
 ### v0.70.01
 - Enlarged draggable Material Finder to 84dp, centred bulb on the Explore Area top border, and added a translucent silver glow scaled to the existing 1 km detection radius.
 
-### v0.70.06 — My Journey controls
-Moved start, destination and clear-endpoint controls into My Journey to free main map space. Existing endpoint search and persistence retained.
+### v0.70.06 — Journey controls
+Moved start, destination and clear-endpoint controls into Journey to free main map space. Existing endpoint search and persistence retained.
 
 ### v0.70.07 — Journey direction controls
 - Rename Current Journey to Journey.
 - Add Search address beneath the compass direction tiles, opening the existing start address/stop picker.
 
 ### v0.70.08 — Journey endpoint controls
-Start, destination and clear endpoint controls now appear below the Journey compass buttons instead of in My Journey. Existing endpoint selection and persistence are retained.
+Start, destination and clear endpoint controls now appear below the Journey compass buttons instead of in Journey. Existing endpoint selection and persistence are retained.
 
 ### v0.70.09 — Load Journey
 Tap a saved journey to load it, tap its yellow pencil to rename, or hold its name for additional actions.
@@ -440,3 +543,16 @@ All three departure board checkboxes share a width-aware layout: compact horizon
 
 ### v0.70.32
 Timetable checkbox labels retain normal text styling and colour regardless of checked state; responsive layout retained.
+
+## v0.70.65
+Added a fixed top-right departure board close button returning to direction selection. Existing Back behavior retained.
+
+## v0.70.84
+- Improved destination lettering spacing without changing route data.
+
+
+## v0.70.87 — Horizontal journey arrows
+Journey map navigation uses left and right only; north/south and tied horizontal votes retain the previous orientation. Initial ambiguous direction defaults to right advancing.
+
+## v0.70.90 — Return to Journey
+Rename the departure board Start Journey button to Return to Journey. Existing navigation behavior is unchanged.
