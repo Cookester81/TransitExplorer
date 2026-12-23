@@ -1,0 +1,1 @@
+Consolidate departure board filters in a themed dialog with transport type checkboxes, direction selection and timetable options.

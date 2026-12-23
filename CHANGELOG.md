@@ -1,3 +1,39 @@
+## v0.71.22
+- Enforce equal-width Filters/Refresh and Explore toolbar controls, including the nested plus button.
+
+## v0.71.21
+- Equalize map toolbar controls and separate departure-map return into a conditional header close button; retain nested Explore plus and discovery logic.
+
+## v0.71.20
+- Group Explore and the independent local bus finder in a single gold-bordered control with a wide inset plus button; preserve existing discovery logic.
+
+## v0.71.19
+- Restore original Explore Area station and GO bus discovery and movable local bus finder; remove per-stop transport classification queries from map exploration. Retain articulated bus icon for local bus discovery and existing departure board filters.
+
+## v0.71.18
+- Resolve station transport modes from GTFS child platforms and prevent general station discovery from overriding subway and rail filters.
+
+## v0.71.17
+- Bottom-align the gold Transit Explorer GTA title with the branding icon while retaining the existing header height and styling.
+
+## v0.71.16
+- Consolidate discovery into Stations, GO Bus / Rail, Subway and Bus / Streetcar; enable all four on startup and group departure filters consistently.
+
+## v0.71.15
+- Temporarily remove ferry discovery and departure filter controls; retain GTFS route classification and the remaining transport options.
+
+## v0.71.14
+- Replace the ferry discovery wave symbol with a gold side-profile passenger boat icon, retaining existing filter behavior.
+
+## v0.71.13
+- Unified transport discovery icons and direct departure mode filters; automatic exploration rectangle visibility.
+
+## v0.71.12
+- Consolidate departure board filters in a themed dialog with transport type checkboxes, direction selection and timetable options.
+
+## v0.71.11
+- Replace bulb with articulated bus finder; keep toolbar control visible and default finder off. Tapping finder from main map enters Explore Area.
+
 ## v0.71.10
 - Place the transparent gold full-screen Journey close control beside the compass, retaining a 48dp touch target.
 

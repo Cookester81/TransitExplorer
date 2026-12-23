@@ -1,0 +1,1 @@
+Resolve station transport modes from GTFS child platforms and prevent general station discovery from overriding subway and rail filters.

@@ -1,0 +1,1 @@
+Consolidate discovery into Stations, GO Bus / Rail, Subway and Bus / Streetcar; enable all four on startup and group departure filters consistently.

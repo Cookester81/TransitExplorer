@@ -1,0 +1,1 @@
+Replace the ferry discovery wave symbol with a gold side-profile passenger boat icon, retaining existing filter behavior.
