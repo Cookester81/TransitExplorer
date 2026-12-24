@@ -1,6 +1,3 @@
-## v0.70.59 test
-Responsive transit data popup, provider-specific imports and optional raw realtime snapshot storage. Provider links are not verified; snapshots are not used in routing or included in backups.
-
 # Transit Explorer GTA
 
 <p align="center"><img src="docs/transit_explorer_icon.png" width="112" alt="Transit Explorer icon"></p>
@@ -19,15 +16,15 @@ Responsive transit data popup, provider-specific imports and optional raw realti
 
 **Journey tools.** Compass-based discovery, proximity-ranked stops, shared online address and stop search, direct departure boards, automatic candidate bookmarking, manual leg charting, direct-destination highlighting, saved journeys, map and stop timeline, waypoint navigation and location-assisted progress.
 
-**Data and accessibility.** Local GTFS database, multi-network downloads and manual imports, progress reporting, diagnostics, backup and restore, date/time and direction filters, expandable departure rows, future and expired estimates, responsive checkbox layouts, pinch-to-resize board text and reset control.
+**Data and accessibility.** Local GTFS database, multi-network downloads and manual imports, progress reporting, diagnostics, backup and restore, date/time and direction filters, expandable departure rows, future and expired estimates, responsive checkbox layouts, pinch-to-resize board text and collapsible controls.
 
 Transit Explorer GTA is independent and is not affiliated with, endorsed by, or sponsored by any transit agency.
 
 ## Install and prepare transit data
 
-**Install.** Use a trusted APK from Releases if available, or open the source project in Android Studio. Android 13+ is required. Build with SDK 35, Java 17, Android Gradle Plugin 8.7.3 and a compatible Gradle installation (8.9 is a suitable starting point). Sync dependencies and run on a connected device. The source ZIP is not an APK.
+**Install.** Use a trusted APK from Releases if available, or open the source project in Android Studio. Android 13+ is required. The source specifies SDK 35, Java 17 source compatibility, Android Gradle Plugin 8.7.3 and the included Gradle wrapper (9.6.0). Use a compatible Android Studio/Java runtime; see the build verification guide. Sync dependencies and run on a connected device. The source ZIP is not an APK.
 
-**Command line.** Run gradle assembleDebug, then adb install -r app/build/outputs/apk/debug/app-debug.apk with USB debugging enabled. The included Gradle wrapper can be used with ./gradlew assembleDebug. Updates retain data only when signing keys match.
+**Command line.** Run `./gradlew assembleDebug`, then `adb install -r app/build/outputs/apk/debug/app-debug.apk` with USB debugging enabled if the installed app uses the same signing key. Updates retain data only when signing keys match.
 
 **First launch.** Grant location permission if desired. Open Settings > Transit Data & Backup. Download or update public feeds, or select Import GTFS from File and choose an operator ZIP. Accept applicable licence notices. Wait for import results and enable the networks you need.
 
@@ -51,25 +48,25 @@ Transit Explorer GTA is independent and is not affiliated with, endorsed by, or 
 
 **Open Journey.** Tap Journey > New Journey. Select North, South, West or East for directional discovery. Nearby stop suggestions are ordered by distance from device location when available. Direction indicators are approximate.
 
-**Set endpoints.** Use the shared search field and Search Start or Search Stop to look up a transit stop or online address. Results appear in the same list. Select the intended result; the active search button stays highlighted until selection or mode change. Selected endpoint names appear on their buttons.
+**Set endpoints.** Select the green Start or red Stop flag, then search for a stop, station or address in the single search field. Typing searches imported stops; use the magnifying glass or keyboard Search for online address lookup. Tap a matching bookmark, or drag a flag onto an appropriate result. Green and red identify the endpoints; gold is for individual departures.
 
-**Clear or dismiss.** Use the individual broom to clear one endpoint or Clear Start and Stop to clear both. The top-right X dismisses without clearing selected data and fits the map to endpoints and charted stops when needed.
+**Clear or dismiss.** Tap an already assigned endpoint bookmark to toggle it off. The crossed-bookmark control clears bookmarks with confirmation; save a journey first if needed. The top-right X closes the board without clearing the journey.
 
-**Direct discovery.** Selecting a nearby start stop can open its departure board directly and automatically bookmark the earliest eligible non-estimated departure if available. A bookmark is not a completed journey leg; inspect the service before relying on it.
+**Explore connections.** Expand a nearby stop with + to reveal its departures, and expand a service to see subsequent stops. Tap a subsequent stop to inspect onward connections; use its map icon to inspect the location. A bookmark alone is not a verified end-to-end itinerary.
 
 ## Read departure boards
 
 **Date and time.** Choose a date and time interval, or use -2h / +2h to move the two-hour window. Refresh reloads the board. Use the folded-map icon beside a result bookmark to inspect its specific stop on the map.
 
-**Find a service.** Search by route, destination or stop; filter with All, W, E, N or S. Compass arrows describe overall service direction, not every turn. Route labels identify operators and transport icons distinguish modes. Expand a row with + to inspect subsequent stops and arrival/departure times.
+**Find a service.** Tap North, South, West or East to filter by approximate direction; tap the selected direction again to remove that filter. The transport icons toggle GO bus/rail, subway, and bus/streetcar services. Gold indicates enabled controls. Expand a stop with + to see the departures beneath it, and expand a departure to view subsequent stops. Bookmarked departures are grouped above other departures.
 
-**Display controls.** Nearby subway (500 m) includes nearby subway services where supported. Future estimates and Expired estimates independently control timetable fallback. All three options adapt to screen width and retain plain text whether checked or unchecked. Pinch board text to resize; use Reset board text size to restore it.
+**Display controls.** The single resizable panel contains compass, date/time, transport, filters and stop/station/address search. Drag the gold handle to resize the panel or tap to collapse/restore it. Pinch board text to resize. In Filters, use Nearby subway (500 m), Future timetable estimates, Expired timetable estimates, Highlighted departures only, Follow current location and All Transport. Apply to update results. All Transport retains the former Unknown transport category (unclassified services); the transport icons still independently control the other modes. Clear highlights removes the highlighted departures after confirmation.
 
 **Timetable estimates.** Valid schedules take priority. Future estimates can preview comparable service days beyond feed coverage; expired estimates use a recent matching weekday within coverage. Orange times prefixed with ~ are estimates, not confirmed services. A warning identifies expired feeds. Update the feed and verify with the operator, especially on holidays.
 
 ## Chart, save and follow a journey
 
-**Chart legs.** Open a starting board, expand a suitable departure, bookmark it, then tap the intended alighting or transfer stop to chart a leg. Open the onward board and repeat. Orange highlights indicate potential direct destination services; yellow identifies selected or charted elements. Allow sufficient transfer time.
+**Chart legs.** Open a starting board, expand a suitable departure, and select the gold departure bookmark (or drag the gold flag onto the service). Inspect its subsequent stops and onward boards; review the resulting legs and endpoints in Journey. Bookmarked departures are highlighted and grouped at the top of the applicable departure list. Allow sufficient transfer time and confirm the intended alighting stop.
 
 **Save and load.** Journey > Save journey stores a local snapshot. Load Journey opens saved snapshots; tap a name to load it, or its yellow pencil to rename. Clear Current clears the active journey; save first if you want to retain it.
 
@@ -79,7 +76,11 @@ Transit Explorer GTA is independent and is not affiliated with, endorsed by, or 
 
 ## Manage data and troubleshoot
 
-**Backup and restore.** Open Settings > Transit Data & Backup > Backup & Restore. Create a complete backup ZIP and save it somewhere safe. Restore from Backup replaces applicable local data and preferences; keep a separate backup first. Progress is stage-specific. Allow sufficient storage and do not interrupt final commit. Backups are not encrypted and may contain private locations.
+**Installed version.** Open Settings to see the actual installed APK version below the heading. Diagnostics also reports it. Version 0.71.69 uses version code 341.
+
+**Backup and restore.** Open Settings > Transit Data & Backup. Create a complete backup ZIP and save it somewhere safe. Restore from Backup replaces applicable local data and preferences; keep a separate backup first. Progress is stage-specific. Allow sufficient storage and do not interrupt final commit. Backups are not encrypted and may contain private locations.
+
+**Real-time data.** Provider-specific download/import options can store raw real-time snapshots where available. They do not currently power live vehicle tracking or routing and are not included in backups.
 
 **No departures.** Check network enablement, imported feed coverage, selected date/time, direction and search filters. Enable expired estimates if a feed has ended; then download a fresh feed. Use Diagnostics and official provider websites in Transit Data & Backup to cross-check. A stop may genuinely have no scheduled service.
 
@@ -97,28 +98,32 @@ Transit Explorer GTA is independent and is not affiliated with, endorsed by, or 
 
 ## Application screenshots
 
-Ten screenshots supplied December 22, 2026. Select an image to view the full-resolution original.
+Twelve screenshots supplied December 24, 2026. Select any image to view the full-resolution original.
 
 <table>
   <tr>
-    <td width="50%" align="center"><a href="docs/screenshots/01_explore_area.png"><img src="docs/screenshots/01_explore_area.png" width="360" alt="Explore area and bus stop finder"></a><br><b>Explore area and bus stop finder</b></td>
-    <td width="50%" align="center"><a href="docs/screenshots/02_journey_direction.png"><img src="docs/screenshots/02_journey_direction.png" width="360" alt="Journey direction and endpoint search"></a><br><b>Journey direction and endpoint search</b></td>
+    <td width="50%" align="center"><a href="docs/screenshots/01_explore_area.png"><img src="docs/screenshots/01_explore_area.png" width="360" alt="Explore area and Bus Stop Finder"></a><br><b>Explore area and Bus Stop Finder</b></td>
+    <td width="50%" align="center"><a href="docs/screenshots/02_station_selection.png"><img src="docs/screenshots/02_station_selection.png" width="360" alt="Map station selection"></a><br><b>Map station selection</b></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><a href="docs/screenshots/03_departure_board.png"><img src="docs/screenshots/03_departure_board.png" width="360" alt="Digital departure board and filters"></a><br><b>Digital departure board and filters</b></td>
-    <td width="50%" align="center"><a href="docs/screenshots/04_expanded_departure.png"><img src="docs/screenshots/04_expanded_departure.png" width="360" alt="Expanded departure and subsequent stops"></a><br><b>Expanded departure and subsequent stops</b></td>
+    <td width="50%" align="center"><a href="docs/screenshots/03_departure_board.png"><img src="docs/screenshots/03_departure_board.png" width="360" alt="Nearby stops and bookmarked departures"></a><br><b>Nearby stops and bookmarked departures</b></td>
+    <td width="50%" align="center"><a href="docs/screenshots/04_directional_departures.png"><img src="docs/screenshots/04_directional_departures.png" width="360" alt="Directional filtering and expanded departures"></a><br><b>Directional filtering and expanded departures</b></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><a href="docs/screenshots/05_bookmarked_departure.png"><img src="docs/screenshots/05_bookmarked_departure.png" width="360" alt="Bookmarked departure and GPS stop estimate"></a><br><b>Bookmarked departure and GPS stop estimate</b></td>
-    <td width="50%" align="center"><a href="docs/screenshots/06_journey_overview.png"><img src="docs/screenshots/06_journey_overview.png" width="360" alt="Journey map and saved legs"></a><br><b>Journey map and saved legs</b></td>
+    <td width="50%" align="center"><a href="docs/screenshots/05_departure_filters.png"><img src="docs/screenshots/05_departure_filters.png" width="360" alt="Departure board filters"></a><br><b>Departure board filters</b></td>
+    <td width="50%" align="center"><a href="docs/screenshots/06_journey_overview.png"><img src="docs/screenshots/06_journey_overview.png" width="360" alt="Current Journey and route overview"></a><br><b>Current Journey and route overview</b></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><a href="docs/screenshots/07_journey_waypoint.png"><img src="docs/screenshots/07_journey_waypoint.png" width="360" alt="Journey waypoint navigation"></a><br><b>Journey waypoint navigation</b></td>
-    <td width="50%" align="center"><a href="docs/screenshots/08_settings.png"><img src="docs/screenshots/08_settings.png" width="360" alt="Settings menu"></a><br><b>Settings menu</b></td>
+    <td width="50%" align="center"><a href="docs/screenshots/07_journey_expanded.png"><img src="docs/screenshots/07_journey_expanded.png" width="360" alt="Expanded journey legs and scheduled stops"></a><br><b>Expanded journey legs and scheduled stops</b></td>
+    <td width="50%" align="center"><a href="docs/screenshots/08_waypoint_map.png"><img src="docs/screenshots/08_waypoint_map.png" width="360" alt="Waypoint map detail"></a><br><b>Waypoint map detail</b></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><a href="docs/screenshots/09_transit_data.png"><img src="docs/screenshots/09_transit_data.png" width="360" alt="Transit data, validity dates and backup"></a><br><b>Transit data, validity dates and backup</b></td>
-    <td width="50%" align="center"><a href="docs/screenshots/10_support.png"><img src="docs/screenshots/10_support.png" width="360" alt="Support independent development"></a><br><b>Support independent development</b></td>
+    <td width="50%" align="center"><a href="docs/screenshots/09_map_appearance.png"><img src="docs/screenshots/09_map_appearance.png" width="360" alt="Map appearance and satellite option"></a><br><b>Map appearance and satellite option</b></td>
+    <td width="50%" align="center"><a href="docs/screenshots/10_transit_data_backup.png"><img src="docs/screenshots/10_transit_data_backup.png" width="360" alt="Transit data and backup controls"></a><br><b>Transit data and backup controls</b></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="docs/screenshots/11_realtime_data.png"><img src="docs/screenshots/11_realtime_data.png" width="360" alt="Provider-specific real-time data options"></a><br><b>Provider-specific real-time data options</b></td>
+    <td width="50%" align="center"><a href="docs/screenshots/12_support.png"><img src="docs/screenshots/12_support.png" width="360" alt="Support independent development"></a><br><b>Support independent development</b></td>
   </tr>
 </table>
 

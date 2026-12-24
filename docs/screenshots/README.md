@@ -1,26 +1,30 @@
 # Transit Explorer screenshot gallery
 
-Ten screenshots supplied December 22, 2026. Select an image to view the full-resolution original.
+Twelve screenshots supplied December 24, 2026. Select any image to view the full-resolution original.
 
 <table>
   <tr>
-    <td width="50%" align="center"><a href="01_explore_area.png"><img src="01_explore_area.png" width="360" alt="Explore area and bus stop finder"></a><br><b>Explore area and bus stop finder</b></td>
-    <td width="50%" align="center"><a href="02_journey_direction.png"><img src="02_journey_direction.png" width="360" alt="Journey direction and endpoint search"></a><br><b>Journey direction and endpoint search</b></td>
+    <td width="50%" align="center"><a href="01_explore_area.png"><img src="01_explore_area.png" width="360" alt="Explore area and Bus Stop Finder"></a><br><b>Explore area and Bus Stop Finder</b></td>
+    <td width="50%" align="center"><a href="02_station_selection.png"><img src="02_station_selection.png" width="360" alt="Map station selection"></a><br><b>Map station selection</b></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><a href="03_departure_board.png"><img src="03_departure_board.png" width="360" alt="Digital departure board and filters"></a><br><b>Digital departure board and filters</b></td>
-    <td width="50%" align="center"><a href="04_expanded_departure.png"><img src="04_expanded_departure.png" width="360" alt="Expanded departure and subsequent stops"></a><br><b>Expanded departure and subsequent stops</b></td>
+    <td width="50%" align="center"><a href="03_departure_board.png"><img src="03_departure_board.png" width="360" alt="Nearby stops and bookmarked departures"></a><br><b>Nearby stops and bookmarked departures</b></td>
+    <td width="50%" align="center"><a href="04_directional_departures.png"><img src="04_directional_departures.png" width="360" alt="Directional filtering and expanded departures"></a><br><b>Directional filtering and expanded departures</b></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><a href="05_bookmarked_departure.png"><img src="05_bookmarked_departure.png" width="360" alt="Bookmarked departure and GPS stop estimate"></a><br><b>Bookmarked departure and GPS stop estimate</b></td>
-    <td width="50%" align="center"><a href="06_journey_overview.png"><img src="06_journey_overview.png" width="360" alt="Journey map and saved legs"></a><br><b>Journey map and saved legs</b></td>
+    <td width="50%" align="center"><a href="05_departure_filters.png"><img src="05_departure_filters.png" width="360" alt="Departure board filters"></a><br><b>Departure board filters</b></td>
+    <td width="50%" align="center"><a href="06_journey_overview.png"><img src="06_journey_overview.png" width="360" alt="Current Journey and route overview"></a><br><b>Current Journey and route overview</b></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><a href="07_journey_waypoint.png"><img src="07_journey_waypoint.png" width="360" alt="Journey waypoint navigation"></a><br><b>Journey waypoint navigation</b></td>
-    <td width="50%" align="center"><a href="08_settings.png"><img src="08_settings.png" width="360" alt="Settings menu"></a><br><b>Settings menu</b></td>
+    <td width="50%" align="center"><a href="07_journey_expanded.png"><img src="07_journey_expanded.png" width="360" alt="Expanded journey legs and scheduled stops"></a><br><b>Expanded journey legs and scheduled stops</b></td>
+    <td width="50%" align="center"><a href="08_waypoint_map.png"><img src="08_waypoint_map.png" width="360" alt="Waypoint map detail"></a><br><b>Waypoint map detail</b></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><a href="09_transit_data.png"><img src="09_transit_data.png" width="360" alt="Transit data, validity dates and backup"></a><br><b>Transit data, validity dates and backup</b></td>
-    <td width="50%" align="center"><a href="10_support.png"><img src="10_support.png" width="360" alt="Support independent development"></a><br><b>Support independent development</b></td>
+    <td width="50%" align="center"><a href="09_map_appearance.png"><img src="09_map_appearance.png" width="360" alt="Map appearance and satellite option"></a><br><b>Map appearance and satellite option</b></td>
+    <td width="50%" align="center"><a href="10_transit_data_backup.png"><img src="10_transit_data_backup.png" width="360" alt="Transit data and backup controls"></a><br><b>Transit data and backup controls</b></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="11_realtime_data.png"><img src="11_realtime_data.png" width="360" alt="Provider-specific real-time data options"></a><br><b>Provider-specific real-time data options</b></td>
+    <td width="50%" align="center"><a href="12_support.png"><img src="12_support.png" width="360" alt="Support independent development"></a><br><b>Support independent development</b></td>
   </tr>
 </table>

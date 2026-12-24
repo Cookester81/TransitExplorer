@@ -1,3 +1,8 @@
+## v0.71.69 — Documentation and screenshot refresh
+- Refresh the README and screenshot gallery with twelve captures, including bookmarked departures and the filter menu.
+- Update the illustrated PDF user guide and build verification instructions for the current release.
+- Refresh eight Fastlane store screenshots. Documentation only; version and application code unchanged.
+
 ## v0.71.69 — Departure Board Header Spacing
 - Add an 8 dp gap between the Departure Board header and compass controls, matching the Journey screen.
 
