@@ -1,3 +1,202 @@
+## v0.71.69 — Departure Board Header Spacing
+- Add an 8 dp gap between the Departure Board header and compass controls, matching the Journey screen.
+
+## v0.71.68 — Journey Header Spacing
+- Remove the installed version from the Journey header; retain it in Settings and Diagnostics.
+- Add consistent 8 dp vertical spacing around the journey subtitle and action buttons.
+
+## v0.71.67 — Transport Filter and Settings Version
+- Rename the visible Unknown transport filter to All Transport, retaining its existing filtering behaviour.
+- Display the actual installed APK version beneath the Settings heading using Android package metadata.
+
+## v0.71.66 — Single Search Field
+- Remove the separate route, destination or subsequent-stop text filter from the unified Departure Board control panel, including its unused text watcher and delayed reload callback.
+- Retain the polished stop, station and address search, with live transit-stop matching, endpoint-aware hints, magnifying glass, keyboard Search/Enter and actionable address-search retry.
+- Preserve compass controls, date/time, refresh, transport and board filters, station context toggle, collapse/resize handle, bookmarks and journey actions. The shorter control panel leaves more space for results.
+
+## v0.71.65 — Signed APK Verification
+- Remove stale Android Studio release-export metadata and generated baseline profile artifacts from the source package; ignore future generated APK export folders.
+- Add a pre-install APK verification helper that reads the actual APK manifest using the installed Android SDK aapt/aapt2 and compares the package ID, version name and version code to the current source. Reject mismatches, including an older exported APK.
+- Optionally copy an already-verified APK to a version-numbered filename, preserving its exact bytes and refusing to overwrite a different file.
+- Keep the v0.71.64 single control panel and all journey/bookmark functionality unchanged. The source ZIP contains no compiled APK.
+
+## v0.71.64 — Single Control Panel
+- Bring Journey and Board controls into one compact, vertically resizable panel with no horizontal pages or slide/swipe requirement.
+- Put the four direction buttons on one row: full names on wide screens and abbreviated compass labels on narrow screens, with the same toggle and gold selection behaviour.
+- Keep date/refresh, time window and two-hour navigation, and put Filters beside the three transport icons. Preserve the station-only Board stop/Nearby stops toggle.
+- Remove the Reset board text size button. Move both separate search fields to the bottom of the panel: route/destination/subsequent-stop search first, then stop/station/address search with its magnifier. Retain local stop matches, the actionable address-search prompt and keyboard Search/Enter.
+- Preserve the collapse/resize handle, five bookmark/Journey controls, shared result rows, existing filter behaviour, saved journeys and pinch-to-scale. Standard vertical scrolling remains available when screen space is limited.
+
+## v0.71.63 — Installed Build Verification
+- Add the actual installed APK version to the Journey header and Diagnostics so an older installation can be distinguished from the updated source.
+- Keep the refined two-line green/red endpoint cards and current-endpoint subtitle from v0.71.62. No journey data, rendering behaviour or bookmarks are changed in this diagnostic release.
+- Include clean-build and installation verification instructions; avoid uninstalling or clearing app data when investigating an outdated APK.
+
+## v0.71.62 — Refined Journey Cards and Subtitle
+- Make Current Journey endpoint cards more distinct with subtle green/red tinted backgrounds, generous inset padding, rounded borders, clear role labels, and a visible gap between cards.
+- Keep the matching green/red bookmark icons and the existing map and endpoint actions.
+- Correct the journey subtitle when the current Start or Stop differs from the saved snapshot. Use the current endpoints rather than a stale saved journey description; retain the saved name when its endpoints still match. This is a display-only change: saved journey IDs, names and contents are not modified.
+
+## v0.71.61 — Journey Endpoint Styling
+- Refine the Start and Stop cards in Current Journey with comfortable inner padding, a small gap between cards and adjacent legs, and separate coloured role labels above the location names.
+- Use matching green Start and red Stop bookmark artwork and borders; retain the gold scheduled-departure bookmarks.
+- Keep map and clear-bookmark actions aligned in compact 48 dp touch targets. Long stops and addresses can wrap on narrow screens without overlapping the icons. Existing endpoint navigation and journey behaviour are unchanged.
+
+## v0.71.60 — Address Search Prompt
+- Show “No matching transit stops found. Try search” followed by the existing magnifying-glass icon when a non-empty typed transit-stop search has no local matches.
+- Make the entire prompt, including its inline icon, a clickable address-search action; the field magnifier and Search/Enter key still work.
+- Hide the prompt when text changes, a lookup starts, or a station departure board is restored. An empty nearby-stop search remains quiet; address results and genuine address-search feedback are unchanged.
+
+## v0.71.59 — Quiet Search Results
+- Suppress the premature no-matching-transit-stops message when the automatic local stop lookup returns an empty list. Hide the empty search heading too, while retaining any bookmarked endpoints.
+- Keep instant transit-stop matching, explicit address lookup via the magnifying glass or keyboard Search/Enter, genuine address-result feedback and station departure headings.
+- Remove the equivalent placeholder from the legacy inline stop picker.
+
+## v0.71.58 — Three-Flag Bookmark Repair
+- Correct the shared departure renderer: in green Start or red Stop mode the row bookmark assigns/removes the actual boarding-stop endpoint; in yellow mode it toggles only the scheduled departure bookmark.
+- Add mode-aware endpoint bookmark buttons to expanded subsequent stops. In green/red modes select the precise stop; in yellow mode keep the existing departure-only bookmarking and stop navigation.
+- Keep previously saved gold departures and charted legs independent of endpoint changes. Refresh bookmark indicators immediately when selecting a flag or changing an endpoint, without re-querying departures just to switch flags.
+- Accept all three flag drops on both wide and compact departure rows, assigning endpoints rather than accidentally toggling gold bookmarks. Preserve individual map icons and the new inline address search.
+- Allow assigning the other endpoint to a stop/address already marked with Start or Stop, while retaining the filled endpoint icons for removal.
+
+## v0.71.57 — Inline Address Search
+- Replace the standalone Search address button with a compact magnifying-glass icon at the right end of the Journey search field.
+- Tapping the icon, pressing the keyboard Search action, or pressing physical Enter/number-pad Enter launches the existing address lookup. Typing still searches imported transit stops automatically.
+- Keep the station Board stop/Nearby stops toggle unchanged, allowing it to occupy the available row width. Preserve compass filters, swipe controls and the bookmark toolbar.
+
+## v0.71.56 — Simplified Board Controls
+- Remove the redundant Direction menu and make the Filters control full-width on the Board controls page.
+- Use the four toggleable compass buttons on the Journey controls page as the single direction selector. The active direction remains shared across the results, station departures, and both swipeable control pages.
+- Preserve gold active-direction highlighting, tap-again clearing/collapse, other board filters, and the compact bookmark/Journey toolbar.
+
+## v0.71.55 — Compact Journey Route Icon
+- Move the Journey action from the upper Journey controls onto the shared bookmark toolbar, immediately after Clear All Bookmarks.
+- Replace the large Journey text button with a compact folded-map icon featuring a gold zigzag route, green Start waypoint, and red Stop waypoint.
+- Retain the same Journey navigation and leave-board confirmation. The icon is available on both swipeable control layouts and all shared board contexts.
+- Keep the original per-result map icons separate; retain the Search address and station Nearby stops/Board stop actions.
+
+## v0.71.54 — Clear All Bookmarks
+- Add a visible crossed-bookmark icon immediately after the red Stop flag. It uses the same compact 48 dp touch target as the three flags and replaces the previous endpoint-only clear control.
+- Confirm before clearing the current Start, Stop, all gold departure bookmarks and the associated charted journey legs. Saved named journeys and imported transit data are not deleted or overwritten.
+- Reset the endpoint selection to Start, remove current map endpoint/waypoint markers, refresh bookmark grouping and stacked indicators, and suppress pending automatic bookmark assignments on the open board stack.
+- Retain direction, time, search and other filters, along with the existing single-bookmark actions and separate Clear highlights option.
+
+## v0.71.53 — Nested Departure Bookmark Indicators
+- In yellow departure-bookmark mode, replace the inactive endpoint bookmark on parent transit-stop results with a compact stacked-bookmark icon.
+- Grey indicates a stop whose departures can be opened for bookmarking. Gold indicates one or more saved departure bookmarks associated with its board. Tap the stacked icon to expand departures, without bookmarking the parent stop.
+- Update the icon when departure marks change. Resolve stored boarding-platform marks in the background so collapsed or newly opened stop results can also show gold; grouped platforms and nearby-subway settings are respected. Saved marks can be outside the current date, time or route filter.
+- Keep actual green/red endpoint bookmarks, map icons and single gold scheduled-departure bookmarks. Restore the ordinary endpoint selection icon when green or red is selected. Hide the inactive endpoint icon on address/PDF-only results and station titles in yellow mode.
+- Preserve swipe controls, compass filtering, expanded rows and the existing departure-bookmark and charting workflows.
+
+## v0.71.52 — Three Bookmark Flags
+- Place the existing gold departure bookmark between the green Start and red Stop flags on the shared Board, using the same compact 48 dp touch targets and bookmark artwork.
+- Tap the gold flag to enter departure-bookmark mode, then tap a departure row or its existing bookmark to toggle the scheduled departure. The plus button still expands subsequent stops.
+- Drag the gold flag onto a departure header to bookmark it directly, including the second line of narrow-screen departure rows. Repeated drops on an already bookmarked departure leave it bookmarked.
+- Keep departure bookmarks separate from Start/Stop assignments. In gold mode, an unassigned stop bookmark expands its departures rather than assigning a journey endpoint. Select green or red to bookmark an address or assign an endpoint.
+- Preserve the compass filters, smooth swipe controls, shared board navigation, map icons and existing departure bookmarking/leg charting behavior.
+
+## v0.71.51 — Compass Highlight and Collapse
+- Use an explicit selected-state gold background and dark digital text on compass buttons, removing inherited Android button tint so the active filter is clearly visible.
+- Tap the active compass again (or choose All in Board controls) to remove the highlight, restore all directions, and collapse all expanded stop and departure results, including nested subsequent stops.
+- Switching directly between cardinal directions preserves expansion state; clearing to All resets it. Bookmarks, endpoints, query, time window and other filters remain unchanged.
+- Keep the smooth swipe controls and shared Board architecture.
+
+## v0.71.50 — Toggleable Compass Filters
+- Turn the four compass buttons into exclusive direction filters. Select North, South, East or West; tap the active gold button again to restore all directions, or tap another direction to switch.
+- Filter existing nearby and typed transit-stop results in place, including multi-direction stops with the matching direction. Do not jump to, add or automatically expand a GPS-selected result.
+- Preserve the underlying stop rows, saved endpoints and departure bookmarks. Nonmatching transit rows are temporarily hidden, including bookmarked rows; endpoint-only address results remain available.
+- Use the existing bounded GTFS stop-direction classification; unclassified stops remain hidden while a cardinal direction is selected. The same direction selection filters station and expanded departure boards and stays synchronized with the Board controls.
+- Retain the smooth swipe controls and the Android Back gesture.
+
+## v0.71.49 — Smooth Swipe Controls
+- Remove the top-left Back arrow and the Journey/Board tab buttons from the shared Board; retain Android Back navigation and the upper-right close button.
+- Slide both control layouts continuously with horizontal finger movement; release to settle into the adjacent page with a decelerating 240–500 ms animation (subject to Android animation settings).
+- Cancel short or interrupted swipes smoothly and allow a moving page to be caught and reversed. Keep vertical scrolling and the time-window vertical gesture.
+- Keep results, endpoint flags, filters, expanded rows, and the resizable handle independent of control-page motion. Provide accessibility scroll actions for page switching.
+
+## v0.71.48 — Unified Board Screen
+- New Journey opens the same Board screen used by map-selected stations and onward connections. There is no separate Journey planner dialog.
+- Swipe across the control area or tap the Journey / Board tabs to switch controls without rebuilding results, clearing filters, or resetting expanded rows.
+- Nearby discovery starts on Journey controls; station departure boards start on Board controls. Station boards gain compass filters, stop/address search, and draggable Start/Stop endpoint flags.
+- Search within a station board and return to its departures with Back or Board stop. The time window and scroll position are retained by context.
+- Retain shared departure expansion, gold departure bookmarks, compact map icons, filters, time-window controls, GPS follow, and onward-stop navigation. Endpoint flags can also be dropped on boarding and subsequent stop rows.
+- Back restores the previous board; a map preview returns to the same board stack. Journey returns to the current journey summary.
+
+## v0.71.47 — Journey Timeline Map Icon Fix
+- Repair the v0.71.46 compilation regression: remove the two obsolete openSchedule() references in the Journey map timeline.
+- Use the shared folded-map icon for timeline boarding, intermediate and alighting stops, centering the existing Journey map on the corresponding marker.
+- Keep web schedule actions removed from results; provider links in Transit Data & Backup remain unchanged.
+
+## v0.71.46 — Inline Result Map Icons
+- Remove the full-width Show on Map and Web Schedules actions from search results and departure board controls.
+- Add a shared compact folded-map icon immediately left of result bookmarks throughout Journey stop/address results, departure boards and bookmarked Journey rows.
+- Show the exact boarding platform for a departure result; subsequent-stop map icons show their individual stops.
+- Preserve the existing map preview and return-to-board navigation, including the current Journey dialog and Explore/Finder state.
+- On compact screens, keep map and bookmark actions together in the destination row to preserve readable route, time and direction information.
+
+## v0.71.45 — Unified Board Architecture
+- Replace the separate Journey search presentation with expandable stop rows that call the existing departure-board renderer.
+- Swipe left/right or tap Journey / Board to change controls without recreating the result list; keep the resizable handle and compact Start/Stop flags accessible.
+- Expand a stop for its scheduled departures; expand a departure for subsequent stops; tap a subsequent stop to open its departure board and use Back to return to the retained results.
+- Retain endpoint drag-and-drop, tap bookmarks, gold departure bookmarks, shared filters, timetable estimates, GPS rows and map/web schedule actions.
+
+## v0.71.44
+- Enable direct movement-based dragging of compact endpoint flags while retaining long-press and tap actions.
+
+## v0.71.43
+- Reuse board bookmark dimensions and padding; compact icon-only draggable endpoint selectors.
+
+## v0.71.42
+- Tap right-aligned endpoint bookmarks independently of opening departure boards; tap assigned bookmarks to clear.
+
+## v0.71.41
+- Mirror departure board styling in journey results with dot-matrix stop names, gold pinned rows and right-aligned coloured bookmark icons.
+
+## v0.71.40
+- Pin selected Start and Stop results at the top with coloured board bookmarks and gold highlighting; remove duplicate endpoint labels.
+
+## v0.71.39
+- Move draggable Start and Stop bookmarks above results and reuse board icon.
+
+## v0.71.38
+- Reverse endpoint drag and drop: drag Start or End bookmarks onto results.
+
+## v0.71.37
+- Unified journey search and nearby departures; bottom endpoint drop zones.
+
+## v0.71.36
+- Display the embedded Journey map for selected endpoints even without transit legs, with green Start and red Stop markers and existing map framing and controls. No automatic routing.
+
+## v0.71.35
+- Automatically display saved Start and Stop endpoints as Journey bookmarks, separately from timed departure bookmarks.
+
+## v0.71.34 — Typed endpoints
+Plan Journey first and default for new preferences; active endpoint includes a typed search field with keyboard Search for online address lookup. Drag and drop retained.
+
+## v0.71.30 — Journey endpoint filters
+Independent active tab styling; Start and Stop filters show nearby transit stops around the selected endpoint, with typed search and online address lookup retained.
+
+## v0.71.29
+- Separate GPS nearby departures from endpoint planning with remembered tabs and independent results.
+
+## v0.71.28
+- Add Show on Map to Journey endpoint search, preserving selected locations and framing the journey.
+
+## v0.71.27
+- Restore nearby stop results for both endpoint modes and keep the results area visible with empty-state feedback.
+
+## v0.71.26
+- Keep endpoint search controls visible independently of the resizable direction panel during keyboard resizing.
+
+## v0.71.25
+- Increase the gold speedline title height by 30% without changing its width or vertical alignment.
+
+## v0.71.24
+- Vertically center the gold speedline title beside the logo and increase its nominal size to 26dp, retaining responsive width scaling.
+
+## v0.71.23
+- Add a draggable, collapsible Journey direction/search controls handle with independent saved sizing; remove the redundant disabled start summary while retaining endpoint search.
+
 ## v0.71.22
 - Enforce equal-width Filters/Refresh and Explore toolbar controls, including the nested plus button.
 

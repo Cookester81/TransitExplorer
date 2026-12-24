@@ -1,0 +1,1 @@
+Added the gold scheduled-departure bookmark between Start and Stop flags. Select it and tap a departure, or drag it directly onto a departure to mark it. Existing departure bookmarks, endpoint flags, map icons and plus expansion remain available.

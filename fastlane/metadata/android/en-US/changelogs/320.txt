@@ -1,0 +1,1 @@
+New Journey now opens the shared Board screen. Swipe or tap between Journey and Board controls without resetting results. Search stops or addresses and drag Start/Stop flags in station and onward boards. Retains shared departure expansion, bookmarks, maps, filters, time windows and Back navigation. Experimental source release.

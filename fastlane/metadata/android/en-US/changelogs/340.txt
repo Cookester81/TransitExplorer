@@ -1,0 +1,1 @@
+Remove the version label from Journey and improve spacing below its close button. Installed version remains available in Settings.

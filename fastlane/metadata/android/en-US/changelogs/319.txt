@@ -1,0 +1,1 @@
+Fix obsolete web-schedule method references in the Journey timeline. Its boarding, intermediate and alighting stops now use the shared map icon to focus their marker.

@@ -1,0 +1,1 @@
+Added a clear-all bookmark icon after the red flag. Confirm to clear the current Start, Stop, gold departure bookmarks and charted legs. Saved named journeys and imported transit data remain intact.

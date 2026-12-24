@@ -1,0 +1,1 @@
+Add Show on Map to Journey endpoint search, preserving selected locations and framing the journey.

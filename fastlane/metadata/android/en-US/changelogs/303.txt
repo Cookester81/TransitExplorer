@@ -1,0 +1,1 @@
+Restore the compass and collapsible handle in Plan Journey while preserving endpoint search controls.

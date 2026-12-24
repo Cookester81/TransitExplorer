@@ -1,0 +1,1 @@
+Unified Journey stop results and departure boards. Expand stops and departures inline, swipe between Journey and Board controls, retain compact draggable endpoint flags and navigate onward boards without losing results.

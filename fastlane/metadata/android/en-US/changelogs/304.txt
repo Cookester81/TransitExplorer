@@ -1,0 +1,1 @@
+Open Journey management directly from Plan Journey while preserving selected endpoints.

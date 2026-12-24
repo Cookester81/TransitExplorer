@@ -1,0 +1,1 @@
+Increase the gold speedline title height by 30% without changing its width or vertical alignment.

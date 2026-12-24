@@ -1,0 +1,1 @@
+Resizable Journey direction and search controls. Removed redundant disabled start summary.

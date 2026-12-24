@@ -1,0 +1,1 @@
+Improved compass button highlighting. Tap a selected direction again to return to all directions and collapse expanded stop and departure results. Bookmarks, endpoints, time and search filters remain intact.

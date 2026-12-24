@@ -1,0 +1,1 @@
+When typed text does not match local transit stops, a Try search prompt with a magnifying glass offers direct address lookup. Tap the prompt, field magnifier or keyboard Search.

@@ -1,0 +1,1 @@
+Moved Journey to a compact route-map icon immediately after Clear All Bookmarks. The icon shows a gold zigzag route with green Start and red Stop waypoints and is available from either control page. Existing Journey navigation is retained.

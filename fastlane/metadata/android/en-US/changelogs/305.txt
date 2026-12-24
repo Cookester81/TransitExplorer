@@ -1,0 +1,1 @@
+Drag Plan Journey suggestions onto Start or Stop; retain tap selection.
