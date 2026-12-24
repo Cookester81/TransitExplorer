@@ -4,7 +4,7 @@
 
 **Explore public transport. Understand your connections. Chart your own journey.**
 
-**v0.71.69 | Android 13+ | Experimental release**
+**v0.71.74 | Android 13+ | Experimental release**
 
 [Download the illustrated PDF user guide](docs/TransitExplorer_User_Guide.pdf) · [Development history](CHANGELOG.md)
 
@@ -76,7 +76,7 @@ Transit Explorer GTA is independent and is not affiliated with, endorsed by, or 
 
 ## Manage data and troubleshoot
 
-**Installed version.** Open Settings to see the actual installed APK version below the heading. Diagnostics also reports it. Version 0.71.69 uses version code 341.
+**Installed version.** Open Settings to see the actual installed APK version below the heading. Diagnostics also reports it. Version 0.71.74 uses version code 346.
 
 **Backup and restore.** Open Settings > Transit Data & Backup. Create a complete backup ZIP and save it somewhere safe. Restore from Backup replaces applicable local data and preferences; keep a separate backup first. Progress is stage-specific. Allow sufficient storage and do not interrupt final commit. Backups are not encrypted and may contain private locations.
 
@@ -554,6 +554,34 @@ See [the device test checklist](docs/UNIFIED_BOARD_TEST_PLAN.md) for experimenta
 - Keep date/refresh, time window and two-hour navigation, and put Filters beside the three transport icons. Preserve the station-only Board stop/Nearby stops toggle.
 - Remove the Reset board text size button. Move both separate search fields to the bottom of the panel: route/destination/subsequent-stop search first, then stop/station/address search with its magnifier. Retain local stop matches, the actionable address-search prompt and keyboard Search/Enter.
 - Preserve the collapse/resize handle, five bookmark/Journey controls, shared result rows, existing filter behaviour, saved journeys and pinch-to-scale. Standard vertical scrolling remains available when screen space is limited.
+
+### v0.71.74 — Centred Departure Transport Icons
+- Add a dedicated centred vehicle-icon column between the departure time and operator/route block, with equal horizontal spacing on both sides.
+- Right-align departure times towards the icon column for balanced spacing. Keep the existing 30 dp wide-screen and 26 dp compact icon artwork, within 44 dp and 34 dp slots respectively.
+- Use the same sizing for all shared board rows and when switching between compact and wide layouts. Filtering, bookmarks, route typography and actions remain unchanged.
+
+### v0.71.73 — Consistent Transport Icons
+- Reuse the transport-filter artwork for scheduled departure rows, expanded stop boards and bookmarked departures, including narrow and wide layouts.
+- Display the same filter-category symbol in Current Journey leg summaries and the journey-map timeline instead of inconsistent generic drawings or emoji.
+- GO buses and rail use the GO Bus / Rail glyph; subway uses the tunnel glyph; local buses and streetcars use the articulated bus glyph. Keep actual vehicle type in accessibility descriptions and use the question-mark glyph for unclassified/unsupported modes.
+- Retain existing filter membership, operator labels, routes, expansion state, bookmarking and map actions. Map marker artwork and finder icons are unchanged.
+
+### v0.71.72 — Compact Return Dialogue
+- Reduce the normal Return confirmation width from 460 dp to a content-aware 256 dp target, with symmetric padding, centred title and balanced, equally sized Cancel / Return buttons.
+- Allow expansion for larger measured button text and stack actions on especially narrow screens; maintain the existing minimum 48 dp touch height.
+- Preserve the gold outline, centring, dimming, navigation and cancellation behaviour. Other dialogues and transport filters are unchanged.
+
+### v0.71.71 — Consistent Return Confirmation
+- Standardize the shared Departure Board return confirmation title to "Return" and the actions to Cancel / Return, whether returning to Journey or the map.
+- Preserve the existing navigation destinations, dialog styling and cancellation behaviour. Keep the separate actual app-exit confirmation and destructive-action warnings explicit.
+- Retain all v0.71.70 transport-mode filtering, bookmarks and existing documentation assets.
+
+### v0.71.70 — Consistent Transport Mode Filtering
+- Apply the existing GO bus/rail, subway, local bus/streetcar and unknown-transport category rules to nearby and typed transit-stop results before the result limits, as well as to departure rows.
+- Classify stops from their actual GTFS trips and route types (including child platforms of parent stations). Hide stops that have no enabled service category; keep addresses usable and saved endpoint/departure bookmarks intact. The existing All Transport checkbox continues to control otherwise unknown route types, not bypass the three icons.
+- Refresh filtered stop results when transport selection changes, cancel superseded searches, and invalidate stale expanded departures. Keep mixed-mode stops when any of their services is enabled.
+- Count only matching scheduled departures and their boarding platforms, rather than reporting unfiltered counts. A stop can still have no services in a particular date/time window.
+- Retain v0.71.69 screenshots, updated user guide and layout refinements.
 
 ### v0.71.69 — Departure Board Header Spacing
 - Add an 8 dp gap between the Departure Board header and compass controls, matching the Journey screen.

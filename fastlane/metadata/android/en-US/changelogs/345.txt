@@ -1,0 +1,1 @@
+Use the same GO bus/rail, subway and local bus/streetcar artwork in filters, departure rows and journey summaries. Transport filtering is unchanged.

@@ -6,6 +6,42 @@ class Feed extends SQLiteOpenHelper {
  public void onUpgrade(SQLiteDatabase d,int a,int b){routingIndex(d);}
  void routingIndex(SQLiteDatabase d){d.execSQL("CREATE INDEX IF NOT EXISTS routing_order ON data(kind,feed,a,CAST(e AS INTEGER),b,c)");}
  volatile long revision=0;
+ // Cache only derived GTFS categories; imports and restores increment revision.
+ private final LinkedHashMap<String,Integer> stopTransportCache=new LinkedHashMap<>(64,.75f,true){
+  @Override protected boolean removeEldestEntry(Map.Entry<String,Integer> entry){return size()>4096;}
+ };
+ private long stopTransportRevision=-1;
+ int stopTransportMask(String net,String id,android.os.CancellationSignal cancel){
+  String key=net+"|"+id;long rev=revision;
+  synchronized(stopTransportCache){
+   if(stopTransportRevision!=rev){stopTransportCache.clear();stopTransportRevision=rev;}
+   Integer cached=stopTransportCache.get(key);if(cached!=null)return cached;
+  }
+  SQLiteDatabase db=getReadableDatabase();
+  int mask=directStopTransportMask(db,net,id,cancel);
+  for(String[] child:stationChildStops(net,id,cancel))mask|=directStopTransportMask(db,net,child[1],cancel);
+  synchronized(stopTransportCache){if(revision==rev&&stopTransportRevision==rev)stopTransportCache.put(key,mask);}
+  return mask;
+ }
+ ArrayList<String[]> stationChildStops(String net,String id,android.os.CancellationSignal cancel){
+  ArrayList<String[]> children=new ArrayList<>();
+  SQLiteDatabase db=getReadableDatabase();
+  try(Cursor c=db.rawQuery("SELECT f FROM data WHERE kind='stops' AND feed=? AND a=?",new String[]{net,id},cancel)){
+   if(!c.moveToFirst()||!"1".equals(c.getString(0)))return children;
+  }
+  try(Cursor c=db.rawQuery(BoardTransportMode.CHILD_STOPS_SQL,new String[]{net,id},cancel)){
+   while(c.moveToNext())children.add(new String[]{net,c.getString(0),c.getString(1)});
+  }
+  return children;
+ }
+ private int directStopTransportMask(SQLiteDatabase db,String net,String id,android.os.CancellationSignal cancel){
+  int mask=0;
+  try(Cursor c=db.rawQuery(BoardTransportMode.STOP_ROUTES_SQL,new String[]{net,id},cancel)){
+   while(c.moveToNext())mask|=BoardTransportMode.routeBit(c.getString(0),net,c.getString(1));
+  }
+  return mask;
+ }
+
  static final String BUS_INDEX_SQL="INSERT OR IGNORE INTO go_bus_stops SELECT s.b FROM data r INDEXED BY lookup CROSS JOIN data t INDEXED BY stoplookup CROSS JOIN data s INDEXED BY lookup WHERE r.kind='routes' AND r.feed='GO' AND (TRIM(r.e)='3' OR CAST(r.e AS INTEGER) BETWEEN 200 AND 299 OR CAST(r.e AS INTEGER) BETWEEN 700 AND 899 OR (COALESCE(TRIM(r.e),'')='' AND r.b GLOB '[0-9]*')) AND t.kind='trips' AND t.feed='GO' AND t.b=r.a AND s.kind='stop_times' AND s.feed='GO' AND s.a=t.a";
  void invalidateBusIndex(SQLiteDatabase d){d.execSQL("CREATE TABLE IF NOT EXISTS go_bus_stops(stop_id TEXT PRIMARY KEY)");d.execSQL("CREATE TABLE IF NOT EXISTS go_bus_index_state(ready INTEGER)");d.delete("go_bus_index_state",null,null);}
  Set<String> goBusIds(){SQLiteDatabase d=getWritableDatabase();d.beginTransaction();try{d.execSQL("CREATE TABLE IF NOT EXISTS go_bus_stops(stop_id TEXT PRIMARY KEY)");d.execSQL("CREATE TABLE IF NOT EXISTS go_bus_index_state(ready INTEGER)");boolean ready;try(Cursor c=d.rawQuery("SELECT ready FROM go_bus_index_state LIMIT 1",null)){ready=c.moveToFirst();}if(!ready){d.delete("go_bus_stops",null,null);d.execSQL(BUS_INDEX_SQL);d.execSQL("INSERT INTO go_bus_index_state VALUES(1)");}Set<String> ids=new HashSet<>();try(Cursor c=d.rawQuery("SELECT stop_id FROM go_bus_stops",null)){while(c.moveToNext())ids.add(c.getString(0));}d.setTransactionSuccessful();return ids;}finally{d.endTransaction();}}

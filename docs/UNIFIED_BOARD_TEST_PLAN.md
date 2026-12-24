@@ -537,3 +537,76 @@ This supersedes the two-search-field check in v0.71.64 above.
    Verify signed APK metadata: version 0.71.66, version code 338.
 
 Android compilation and visual/touchscreen testing remain outstanding.
+
+## v0.71.70 — Transport mode consistency
+
+1. Near a GO and DRT corridor, disable local bus/streetcar. GO bus/rail
+   results remain only when the GO/rail icon is enabled; DRT-only results
+   disappear. Re-enable local bus/streetcar and verify they return.
+2. Repeat with typed stop search, with subway-only and with all three
+   main icons off. The All Transport checkbox retains its existing
+   unknown-mode setting; known services must not leak through.
+3. Test a mixed-mode GTFS stop and parent station with rail or subway
+   and bus child platforms. Any enabled actual service is sufficient.
+   An unrelated nearby stop does not confer its mode on a local stop.
+4. Confirm filtering occurs before the 20-nearby/100-typed limits so
+   excluded stops do not block eligible stops. Toggle rapidly while a
+   search is in progress and confirm stale results cannot return.
+5. Expand stops and departures, switch transport modes and verify
+   incompatible results and stale departure rows disappear. Verify
+   matching departure/platform counts, direction and time filters.
+6. Save green/red endpoints and gold departures, then hide their
+   service mode. Verify all bookmarks are retained and reappear when
+   their mode is enabled. Explicit addresses remain selectable.
+7. Verify Android Settings reports v0.71.70, version code 342.
+
+The new JVM policy and synthetic SQLite query tests do not substitute for
+Android compilation or on-device GTFS filtering/performance checks.
+
+## v0.71.71 — Return confirmation
+1. Open Departure Board from Journey. Close using X (and separately the
+   Android back gesture from the root board). Confirm the title is Return,
+   with CANCEL and RETURN actions. Cancel must leave the board untouched;
+   Return must restore Journey.
+2. Open Departure Board from the map. Repeat: the same Return confirmation
+   must appear, but Return must restore the map, not Journey.
+3. The Journey toolbar action should continue to return to Journey.
+   Subsequent-stop back navigation and search restoration remain unchanged.
+4. Confirm the actual exit-app and clear-bookmarks confirmations still
+   identify their distinct actions. Verify Settings reports 0.71.71 (343).
+
+## v0.71.72 — Compact Return dialogue
+1. Open a Return confirmation on a phone and unfolded tablet. At normal
+   font size, the panel should be approximately 256 dp wide with a centred
+   title and matching button widths, without the previous empty space.
+2. Test increased system font size and narrower windows. The dialogue must
+   stay within screen margins and expand or stack buttons where needed.
+3. Confirm the gold outline, dimming, Cancel and Return destinations are
+   unchanged. Other confirmations must retain their previous presentation.
+4. Verify Settings reports 0.71.72 (344).
+
+## v0.71.73 — Shared transport artwork
+1. Compare GO rail and GO bus departures with the GO Bus / Rail button;
+   both use its glyph. Compare subway and local bus/streetcar departures
+   with their corresponding buttons. The row artwork is scaled for its
+   available space; labels, actual-mode accessibility and colors remain clear.
+2. Repeat across nearby stop expansions, standalone and subsequent-stop
+   boards, and gold bookmarked departures in both portrait and unfolded
+   layouts. The unknown route glyph is a question mark.
+3. Compare Current Journey leg headings and the journey-map timeline.
+   Expanding/collapsing a leg must preserve its inline glyph; map and
+   bookmark actions must continue working.
+4. Toggle all transport categories and verify the same stops/departures as
+   before. Map marker and finder artwork remains untouched. Settings must
+   report v0.71.73 (345).
+
+## v0.71.74 — Centred board transport icons
+1. On a wide board, compare local bus, subway and GO bus/rail rows. Each
+   vehicle glyph should be centred between the right-aligned departure
+   time and the green operator/route badge, with neither side touching.
+2. Repeat in the compact board, including resizing/rotation and pinched
+   text size. Icon artwork must remain intact and spacing symmetric.
+3. Check nearby-stop expansions, bookmarked departures and subsequent
+   station boards; all use the shared renderer. Verify estimated times,
+   expansions, route text, filters, map and bookmark actions still work.
+4. Settings must report 0.71.74 (346).

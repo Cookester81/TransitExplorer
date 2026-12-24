@@ -64,7 +64,7 @@ final class UnifiedBoard extends Dialog {
     };
     private int endpoint = 9, generation = 0;
     private boolean disposed, onlineResults, followLocation;
-    private CancellationSignal directionSignal;
+    private CancellationSignal directionSignal, stopSearchSignal;
     private final Runnable lookup = this::searchStops;
     private final Runnable gpsTick = new Runnable() {
         @Override public void run() {
@@ -225,7 +225,7 @@ final class UnifiedBoard extends Dialog {
         setContentView(panel);
         setOnDismissListener(d -> {
             disposed = true; generation++;
-            cancelDirections();
+            cancelStopSearch();cancelDirections();
             bookmarkGeneration++;
             a.handler.removeCallbacks(lookupParentBookmarks);
             prefs.unregisterOnSharedPreferenceChangeListener(departureMarkListener);
@@ -260,7 +260,7 @@ final class UnifiedBoard extends Dialog {
         leaveBoards(journeyOrigin);
     }
     private void leaveBoards(boolean toJourney){
-        a.confirmBoardLeave(this,confirmingLeave,()->a.exitDepartureBoards(toJourney),toJourney);
+        a.confirmBoardLeave(this,confirmingLeave,()->a.exitDepartureBoards(toJourney));
     }
     void pauseFollow(){
         followLocation=false;a.handler.removeCallbacks(gpsTick);
@@ -308,7 +308,7 @@ final class UnifiedBoard extends Dialog {
             public void beforeTextChanged(CharSequence s,int start,int count,int after) {}
             public void onTextChanged(CharSequence s,int start,int before,int count) {
                 if(suppressQuery)return;
-                generation++; cancelDirections();
+                generation++; cancelStopSearch();cancelDirections();
                 a.handler.removeCallbacks(lookup);
                 if(stationStop!=null&&s.toString().trim().isEmpty()&&!forceNearbySearch){restoreStation();return;}
                 if(!s.toString().trim().isEmpty())forceNearbySearch=false;
@@ -393,7 +393,7 @@ final class UnifiedBoard extends Dialog {
             a.paintTransport(b,mode,settings.modes.contains(mode));
             b.setOnClickListener(v->{
                 if(!settings.modes.add(mode))settings.modes.remove(mode);
-                a.paintTransport(b,mode,settings.modes.contains(mode));reloadOpenBoards();
+                a.paintTransport(b,mode,settings.modes.contains(mode));transportModesChanged();
             });
         }
         Button filters=weighted(modes,"☷ Filters",this::filterDialog);
@@ -419,11 +419,12 @@ final class UnifiedBoard extends Dialog {
             .setPositiveButton("Apply",(d,w)->{
                 settings.nearbySubway=values[0];settings.futureFallback=values[1];settings.expiredFallback=values[2];
                 settings.only=values[3];followLocation=values[4];
+                boolean transportChanged=values[5]!=settings.modes.contains("Unknown transport");
                 if(values[5])settings.modes.add("Unknown transport");else settings.modes.remove("Unknown transport");
                 prefs.edit().putBoolean("nearbySubway",values[0]).putBoolean("futureFallback",values[1])
                         .putBoolean("expiredFallback",values[2]).apply();
                 a.handler.removeCallbacks(gpsTick);if(followLocation)a.handler.post(gpsTick);
-                reloadOpenBoards();requestParentBookmarks();
+                if(transportChanged)transportModesChanged();else reloadOpenBoards();requestParentBookmarks();
             })
             .setNeutralButton("Clear highlights",(d,w)->new AlertDialog.Builder(a)
                 .setTitle("Clear all highlighted departures?")
@@ -495,7 +496,7 @@ final class UnifiedBoard extends Dialog {
     private void restoreStation(){
         if(stationStop==null)return;
         forceNearbySearch=false;
-        generation++;cancelDirections();a.handler.removeCallbacks(lookup);
+        generation++;cancelStopSearch();cancelDirections();a.handler.removeCallbacks(lookup);
         suppressQuery=true;query.setText("");suppressQuery=false;
         hideKeyboard();setSearchMode(false);
     }
@@ -708,8 +709,13 @@ final class UnifiedBoard extends Dialog {
     private static final class Result {
         final String[] stop;
         final double distance;
+        int transportMask=BoardTransportMode.PENDING;
         Result(String[] stop,double distance){this.stop=stop;this.distance=distance;}
         String key(){return stop[0]+"|"+stop[1];}
+    }
+    private void cancelStopSearch(){
+        if(stopSearchSignal!=null)stopSearchSignal.cancel();
+        stopSearchSignal=null;
     }
     private void cancelDirections() {
         if(directionSignal!=null)directionSignal.cancel();
@@ -722,11 +728,12 @@ final class UnifiedBoard extends Dialog {
     private void searchStops() {
         a.handler.removeCallbacks(lookup);
         if(disposed||!isShowing()||!searchMode)return;
-        cancelDirections();
+        cancelStopSearch();cancelDirections();
         onlineResults=false;
         final int token=++generation;
         final String term=query.getText().toString().trim();
         final boolean nearby=term.isEmpty();
+        final int selectedModes=BoardTransportMode.selectedMask(settings.modes);
         final double[] location=here();
         if(nearby&&location==null){
             setSearchStatus(a.locationGranted()?"Waiting for current location…":"Enable location or search for a stop");
@@ -734,9 +741,11 @@ final class UnifiedBoard extends Dialog {
             a.handler.postDelayed(lookup,2000);return;
         }
         setSearchStatus(nearby?"Searching nearby stops…":"Searching transit stops…");
+        final CancellationSignal searchSignal=new CancellationSignal();stopSearchSignal=searchSignal;
         a.worker.execute(()->{
             ArrayList<Result> rows=new ArrayList<>();
             String error=null;
+            boolean modeExcluded=false;
             try{
                 String geo="";
                 String[] args=new String[0];
@@ -745,8 +754,9 @@ final class UnifiedBoard extends Dialog {
                     geo=" AND CAST(c AS REAL) BETWEEN ? AND ? AND CAST(e AS REAL) BETWEEN ? AND ?";
                     args=new String[]{""+(location[0]-pad),""+(location[0]+pad),""+(location[1]-lonPad),""+(location[1]+lonPad)};
                 }
-                try(Cursor c=a.feed.getReadableDatabase().rawQuery("SELECT feed,a,b,c,e FROM data WHERE kind='stops'"+geo,args)){
+                try(Cursor c=a.feed.getReadableDatabase().rawQuery("SELECT feed,a,b,c,e FROM data WHERE kind='stops'"+geo,args,searchSignal)){
                     while(c.moveToNext()){
+                        searchSignal.throwIfCanceled();
                         String net=c.getString(0),id=c.getString(1),name=c.getString(2);
                         if(!a.enabled(net)||!Arrays.asList(MainActivity.NETWORKS).contains(net)||!MainActivity.stopMatches(name,id,term))continue;
                         double distance=Double.POSITIVE_INFINITY;
@@ -756,15 +766,25 @@ final class UnifiedBoard extends Dialog {
                         rows.add(new Result(new String[]{net,id,name},distance));
                     }
                 }
-                if(nearby){
-                    rows.sort(Comparator.comparingDouble(x->x.distance));
-                    if(rows.size()>20)rows.subList(20,rows.size()).clear();
-                    rows.sort(Comparator.comparing(x->x.stop[2],String.CASE_INSENSITIVE_ORDER));
-                }else{
-                    rows.sort(Comparator.<Result>comparingInt(x->MainActivity.journeyMatchRank(x.stop[2],x.stop[1],term))
-                        .thenComparingDouble(x->x.distance).thenComparing(x->x.stop[2],String.CASE_INSENSITIVE_ORDER));
-                    if(rows.size()>100)rows.subList(100,rows.size()).clear();
-                    if(a.enabled("GO")&&a.feed.count("GO")==0){
+                if(nearby)rows.sort(Comparator.comparingDouble(x->x.distance));
+                else rows.sort(Comparator.<Result>comparingInt(x->MainActivity.journeyMatchRank(x.stop[2],x.stop[1],term))
+                    .thenComparingDouble(x->x.distance).thenComparing(x->x.stop[2],String.CASE_INSENSITIVE_ORDER));
+                // Apply service eligibility before the result cap, so nearby
+                // disabled local bus stops cannot crowd out GO/rail stops.
+                ArrayList<Result> eligible=new ArrayList<>();
+                int limit=nearby?20:100;
+                for(Result result:rows){
+                    searchSignal.throwIfCanceled();
+                    if(eligible.size()>=limit)break;
+                    if(selectedModes==0){modeExcluded=true;break;}
+                    result.transportMask=a.feed.stopTransportMask(result.stop[0],result.stop[1],searchSignal);
+                    if(BoardTransportMode.visible(result.stop[0],selectedModes,result.transportMask))eligible.add(result);
+                    else modeExcluded=true;
+                }
+                rows.clear();rows.addAll(eligible);
+                if(nearby)rows.sort(Comparator.comparing(x->x.stop[2],String.CASE_INSENSITIVE_ORDER));
+                else{
+                    if(BoardTransportMode.matches(selectedModes,BoardTransportMode.RAIL)&&a.enabled("GO")&&a.feed.count("GO")==0){
                         Set<String> names=new TreeSet<>();
                         for(int k=0;k<a.trips.length();k++){
                             org.json.JSONObject trip=a.trips.optJSONObject(k);
@@ -776,11 +796,14 @@ final class UnifiedBoard extends Dialog {
                     }
                 }
             }catch(Exception e){error=e.getMessage();}
+            if(searchSignal.isCanceled())return;
             final String failure=error;
+            final boolean excluded=modeExcluded;
             a.runOnUiThread(()->{
-                if(disposed||token!=generation||!searchMode)return;
+                if(disposed||token!=generation||!searchMode||searchSignal.isCanceled())return;
+                if(stopSearchSignal==searchSignal)stopSearchSignal=null;
                 matches.clear();matches.addAll(rows);
-                setSearchStatus(failure!=null?"Stop search failed":rows.isEmpty()?(nearby?"":LOCAL_SEARCH_RETRY):
+                setSearchStatus(failure!=null?"Stop search failed":rows.isEmpty()?(nearby?(excluded?"No nearby stops match the selected transport modes":""):LOCAL_SEARCH_RETRY):
                         nearby?"Nearby stops":"Stop search results");
                 renderMatches();
             });
@@ -790,7 +813,7 @@ final class UnifiedBoard extends Dialog {
         String term=query.getText().toString().trim();
         if(term.isEmpty()){if(stationStop!=null)enterNearbySearch();else searchStops();return;}
         setSearchMode(true);
-        hideKeyboard();cancelDirections();a.handler.removeCallbacks(lookup);
+        hideKeyboard();cancelStopSearch();cancelDirections();a.handler.removeCallbacks(lookup);
         final int token=++generation;
         onlineResults=true;
         setSearchStatus("Looking up address…");
@@ -802,6 +825,19 @@ final class UnifiedBoard extends Dialog {
             renderMatches();
         });
     }
+    private void transportModesChanged(){
+        if(disposed)return;
+        // Do not leave results from a previous mode visible while a new lookup runs.
+        for(StopEntry entry:entries.values()){
+            if(!entry.matchesTransport())entry.resetExpansion();
+            else entry.invalidateDepartureContent();
+        }
+        if(stationStop!=null)stationLoaded=false;
+        applyDirectionVisibility();
+        if(searchMode&&!onlineResults)searchStops();
+        reloadOpenBoards();
+    }
+
     private void setDirection(String direction){
         if(disposed||Objects.equals(settings.direction,direction))return;
         boolean clearing=CompassFilter.cleared(settings.direction,direction);
@@ -860,7 +896,7 @@ final class UnifiedBoard extends Dialog {
         cancelDirections();
         ArrayList<StopEntry> snapshot=new ArrayList<>();
         for(StopEntry entry:entries.values())
-            if(entry.isTransit()&&entry.directionMask==CompassFilter.PENDING)snapshot.add(entry);
+            if(entry.isTransit()&&(entry.directionMask==CompassFilter.PENDING||entry.data.transportMask==BoardTransportMode.PENDING))snapshot.add(entry);
         if(snapshot.isEmpty()||disposed||!searchMode)return;
         CancellationSignal signal=new CancellationSignal();directionSignal=signal;
         a.stopDirectionWorker.execute(()->{
@@ -868,10 +904,18 @@ final class UnifiedBoard extends Dialog {
                 if(signal.isCanceled())break;
                 String[] stop=entry.data.stop.clone();
                 String key=stop[0]+"|"+stop[1];
-                int mask=a.stopDirectionMask(stop,signal);
+                int modes=entry.data.transportMask;
+                if(modes==BoardTransportMode.PENDING){
+                    try{modes=a.feed.stopTransportMask(stop[0],stop[1],signal);}
+                    catch(Exception ignored){modes=0;}
+                }
+                if(signal.isCanceled())break;
+                final int modeMask=modes;
+                int mask=entry.directionMask==CompassFilter.PENDING?a.stopDirectionMask(stop,signal):entry.directionMask;
                 if(signal.isCanceled())break;
                 a.runOnUiThread(()->{
                     if(disposed||signal.isCanceled()||entries.get(key)!=entry)return;
+                    entry.data.transportMask=modeMask;
                     entry.setDirectionMask(mask);
                     applyDirectionVisibility();
                 });
@@ -881,21 +925,23 @@ final class UnifiedBoard extends Dialog {
     }
 
     private void applyDirectionVisibility(){
-        boolean pinnedVisible=false,regularVisible=false,pending=false;
+        boolean pinnedVisible=false,regularVisible=false,pending=false,transportVisible=false;
         for(StopEntry entry:entries.values()){
             // Addresses are endpoints rather than transit departures. Keep
             // them usable even if a compass direction is selected.
-            boolean visible=entry.isAddress()||CompassFilter.matches(settings.direction,entry.directionMask);
+            boolean modeMatch=entry.matchesTransport();
+            transportVisible|=modeMatch;
+            boolean visible=entry.isAddress()||(modeMatch&&CompassFilter.matches(settings.direction,entry.directionMask));
             int visibility=visible?View.VISIBLE:View.GONE;
             if(entry.entry.getVisibility()!=visibility)entry.entry.setVisibility(visibility);
             boolean pinned=a.pickerSame(entry.data.stop,a.start)||a.pickerSame(entry.data.stop,a.destination);
             if(visible){if(pinned)pinnedVisible=true;else regularVisible=true;}
-            if(entry.directionMask==CompassFilter.PENDING)pending=true;
+            if(entry.directionMask==CompassFilter.PENDING&&entry.matchesTransport())pending=true;
         }
         if(pinnedResultsHeading!=null)pinnedResultsHeading.setVisibility(pinnedVisible?View.VISIBLE:View.GONE);
         if(regularResultsHeading!=null)regularResultsHeading.setVisibility(regularVisible?View.VISIBLE:View.GONE);
         if(directionNotice!=null){
-            boolean empty=!CompassFilter.ALL.equals(settings.direction)&&!entries.isEmpty()&&!pinnedVisible&&!regularVisible;
+            boolean empty=!CompassFilter.ALL.equals(settings.direction)&&transportVisible&&!pinnedVisible&&!regularVisible;
             directionNotice.setVisibility(empty?View.VISIBLE:View.GONE);
             if(empty)directionNotice.setText(pending?"Checking stop directions…":"No stops match "+settings.direction+" in these results");
         }
@@ -944,8 +990,8 @@ final class UnifiedBoard extends Dialog {
     }
     private void refreshSearchBoards(){
         for(StopEntry entry:entries.values()){
-            if(entry.expanded)entry.load();
-            else {entry.loaded=false;entry.body.setTag(null);entry.body.removeAllViews();entry.filter.collapseRows.clear();entry.filter.bookmarkRows.clear();}
+            if(entry.expanded&&entry.matchesTransport())entry.load();
+            else entry.invalidateDepartureContent();
         }
     }
 
@@ -1016,7 +1062,12 @@ final class UnifiedBoard extends Dialog {
             compass.setText(a.digitalText(label));
             compass.setContentDescription(mask==CompassFilter.PENDING?"Checking stop direction":label);
         }
+        boolean matchesTransport(){
+            return BoardTransportMode.visible(data.stop[0],BoardTransportMode.selectedMask(settings.modes),data.transportMask);
+        }
         void updateData(Result result){
+            if(data!=null&&data.key().equals(result.key())&&result.transportMask==BoardTransportMode.PENDING)
+                result.transportMask=data.transportMask;
             data=result;
             String detail="ADDRESS".equals(data.stop[0])?"Address · endpoint only":
                 "PDF".equals(data.stop[0])?"PDF timetable · import GO GTFS for departures":
@@ -1059,7 +1110,7 @@ final class UnifiedBoard extends Dialog {
             }
         }
         void expand(boolean open){
-            if(!isTransit())return;
+            if(!isTransit()||(open&&!matchesTransport()))return;
             expanded=open;details.setVisibility(open?View.VISIBLE:View.GONE);
             a.setBoardExpansion(plus,open,"departures");
             if(open&&!loaded)load();
@@ -1081,6 +1132,10 @@ final class UnifiedBoard extends Dialog {
             // Reuse the full departure renderer, including expandable trip rows,
             // GPS estimates, gold bookmarks and followStop() navigation.
             a.explorerDepartures(data.stop,body,window,7200,filter);
+        }
+        void invalidateDepartureContent(){
+            loaded=false;body.setTag(null);body.removeAllViews();
+            filter.collapseRows.clear();filter.bookmarkRows.clear();
         }
         void resetExpansion(){
             filter.collapseExpanded();
