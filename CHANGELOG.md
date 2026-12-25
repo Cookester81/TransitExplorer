@@ -1,6 +1,7 @@
 ## v0.71.87 — Combined GO Train and Bus Filter Icon
 - Show the existing train and double-decker bus symbols side by side, separated by a vertical divider, on the combined GO Bus / Rail filter button.
 - Preserve its single-toggle behaviour and selected/unselected palette. Reuse the existing bitmap cache and centre the compound symbol, scaling it down if the button becomes unusually narrow. Individual vehicle icons in departures and Journey remain unchanged; no additional sorting, filtering or database queries.
+- Documentation refresh (2026-12-25): replace the screenshot gallery with actual Galaxy S25 and unfolded Galaxy Z Fold captures, and refresh the eight phone store screenshots. No APK or version change.
 
 ## v0.71.86 — GO Double-Decker Bus Icon
 - Render GO bus departures using a right-facing, side-on double-decker coach symbol in the shared cream-gold vehicle-icon column and Journey summaries. GO rail, subway and local bus/streetcar glyphs remain unchanged.
