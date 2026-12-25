@@ -1,0 +1,1 @@
+Green Start and red Stop board-style draggable bookmarks above search results.

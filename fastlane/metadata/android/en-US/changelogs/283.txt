@@ -1,0 +1,1 @@
+Replace bulb with articulated bus finder; keep toolbar control visible and default finder off. Tapping finder from main map enters Explore Area.

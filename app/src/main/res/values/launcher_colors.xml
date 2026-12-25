@@ -1,0 +1,5 @@
+<resources>
+    <color name="launcher_background">#18191C</color>
+    <!-- Cream-gold colour used by screen headings and the two-colour artwork. -->
+    <color name="screen_title_color">#E6DDA3</color>
+</resources>

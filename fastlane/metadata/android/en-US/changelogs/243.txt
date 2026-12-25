@@ -1,0 +1,1 @@
+Show last successful download/import date, scheduled service date range and validity status on each transit provider card. Unknown dates are explicitly labelled.

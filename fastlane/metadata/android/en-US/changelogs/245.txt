@@ -1,0 +1,1 @@
+Only confirm departure board exit when returning to direction selection. Intermediate boards close directly.

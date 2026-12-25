@@ -1,0 +1,1 @@
+Simplify the main header to TRANSIT EXPLORER, retaining the original icon and speedline styling.

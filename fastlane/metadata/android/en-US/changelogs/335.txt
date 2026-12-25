@@ -1,0 +1,1 @@
+Journey and Diagnostics now show the running APK version. Retains the refined Start and Stop cards and corrected journey subtitle. Added clean-build verification instructions.

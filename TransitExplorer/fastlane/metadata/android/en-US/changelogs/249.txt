@@ -1,0 +1,1 @@
+Confirmed departure board exits return directly to My Journey.

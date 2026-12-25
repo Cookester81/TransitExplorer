@@ -1,0 +1,1 @@
+Refined green Start and red Stop cards with breathing room and subtle tinted backgrounds. The Journey subtitle now reflects changed endpoints instead of an outdated saved journey description. Saved journeys are unchanged.

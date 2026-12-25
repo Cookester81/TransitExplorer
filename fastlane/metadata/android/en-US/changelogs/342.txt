@@ -1,0 +1,1 @@
+Transport icons now filter nearby and searched stops as well as scheduled departures. GO bus/rail stays separate from local bus/streetcar. Matching counts respect active filters; addresses and bookmarks remain intact.

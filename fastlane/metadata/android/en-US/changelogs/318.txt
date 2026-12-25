@@ -1,0 +1,1 @@
+Replace full-width map and web-schedule buttons with a compact map icon just left of result bookmarks. Map exact stops, boarding platforms and subsequent stops, including in the Journey view and departure boards.

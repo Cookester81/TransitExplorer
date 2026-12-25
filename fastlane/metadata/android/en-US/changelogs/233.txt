@@ -1,0 +1,1 @@
+Extended the shared 2dp golden-yellow panel outline to settings, support panels, journey leg headers, legacy board cards and rounded dialogs. Preserved button styling, map overlays and transit data behavior.

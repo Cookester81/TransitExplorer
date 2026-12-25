@@ -1,0 +1,1 @@
+Removed the redundant Direction menu from the Board controls. Filters is now full-width. The shared direction setting is controlled by the compass buttons on the Journey control page.

@@ -1,0 +1,1 @@
+Simplified journey map arrow direction. Westbound advances left, eastbound advances right; north/south default right or retain the preceding horizontal direction.

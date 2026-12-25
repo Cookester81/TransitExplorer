@@ -1,0 +1,1 @@
+Enlarge the main header icon from 38 to 53 dp and make its outer rounded corners transparent. Retain launcher artwork and journey functionality.

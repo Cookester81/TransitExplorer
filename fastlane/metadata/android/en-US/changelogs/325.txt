@@ -1,0 +1,1 @@
+Added grey/gold stacked bookmark indicators to parent stop results in yellow mode. Tap to reveal departures; gold identifies saved bookmarks inside. Individual departure bookmarks, green/red endpoint icons, compass filters and swipe controls remain unchanged.

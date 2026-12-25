@@ -1,0 +1,28 @@
+# F-Droid source repository hygiene
+.gradle/
+**/.gradle/
+build/
+**/build/
+.idea/
+*.iml
+local.properties
+.kotlin/
+.cxx/
+*.apk
+*.aab
+*.dex
+*.class
+*.log
+*.tmp
+
+# Private signing credentials
+*.jks
+*.keystore
+keystore.properties
+
+/gradle/gradle-daemon-jvm.properties
+
+# Android Studio signed APK export directories (generated, not source).
+/app/release/
+/app/debug/
+*.dm

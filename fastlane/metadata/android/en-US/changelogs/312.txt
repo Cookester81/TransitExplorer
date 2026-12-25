@@ -1,0 +1,1 @@
+Pin selected Start and Stop results at the top with coloured board bookmarks and gold highlighting; remove duplicate endpoint labels.

@@ -1,0 +1,1 @@
+Compass buttons now toggle direction filters rather than jumping to a nearby stop. Tap a selected direction again to restore all results; choose another direction to switch. Matching multi-direction stops and filtered station departures share the same selection. Bookmarks and expanded stop state are retained.

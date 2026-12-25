@@ -1,0 +1,1 @@
+Compact centred Return confirmation with balanced buttons, adaptive width and large-text/narrow-screen support. Navigation remains unchanged.
