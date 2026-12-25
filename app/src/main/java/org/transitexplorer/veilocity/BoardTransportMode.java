@@ -30,10 +30,12 @@ final class BoardTransportMode {
     static String routeCategory(String type,String network,String route){
         return discoveryCategory(modeName(type,network,route),network);
     }
-    // A board glyph identifies the same category as the transport filter.
-    // Unsupported route modes have no selectable icon; show the unknown glyph.
+    // Vehicle artwork is independent of filter membership. GO bus and rail
+    // still share the Train filter bit, but must display different vehicle icons.
     static String routeGlyphCategory(String type,String network,String route){
-        String category=routeCategory(type,network,route);
+        String mode=modeName(type,network,route);
+        if("GO".equals(network)&&"Bus".equals(mode))return "GO Bus";
+        String category=discoveryCategory(mode,network);
         return categoryBit(category)==0?"Unknown transport":category;
     }
     static String categoryLabel(String category){

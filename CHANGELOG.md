@@ -1,3 +1,46 @@
+## v0.71.86 — GO Double-Decker Bus Icon
+- Render GO bus departures using a right-facing, side-on double-decker coach symbol in the shared cream-gold vehicle-icon column and Journey summaries. GO rail, subway and local bus/streetcar glyphs remain unchanged.
+- Select the display glyph from the existing GTFS mode classification, independently of filter membership. GO Bus / Rail remains one filter; no new filtering, sorting, database queries or network requests. The coach symbol is cached like the other vehicle icons and denotes GO bus service, not the guaranteed physical vehicle assigned to a trip.
+
+## v0.71.85 — Original Compass Order
+- Restore the original compass control order: North, South, West, East. Keep all other recent branding, map caption and Journey refinements intact.
+
+## v0.71.84 — Compass Control Order
+- Reorder the four compass controls left-to-right as West, North, South, East, consistently for both compact and wide departure boards. Direction filtering, selected highlights and tap-again clearing remain unchanged.
+
+## v0.71.83 — Aligned Map Captions
+- Inset the main map’s Explore hint and Location/GPS status by the shared 20 dp map corner radius, aligning their starts with the straight map edge and preserving vertical spacing and all status updates.
+
+## v0.71.82 — Red Maple Leaf
+- Colour only the maple leaf in the header and launcher logos red (#E53935). Retain cream-gold (#E6DDA3) lettering, skyline, trains, original opacity and logo geometry at every density.
+- Use the two-colour artwork directly instead of a single-colour tint. The normal adaptive background and Android-themed monochrome icon remain unchanged.
+
+## v0.71.81 — Dot-Matrix Board Heading
+- Render the uppercase DEPARTURE BOARD heading using the same existing dot-matrix renderer, size and cream-gold colour as station-specific board titles. Keep the handwritten JOURNEY heading and remaining presentation unchanged.
+
+## v0.71.80 — Clean Journey Heading
+- Remove the redundant CURRENT JOURNEY subheading entirely, freeing vertical space while retaining the main JOURNEY title, route map, status, controls and timeline.
+
+## v0.71.79 — Matching Map Controls
+- Match the coffee, settings, map-return and inactive Explore/Finder plus icons and Explore text to the same cream-gold (#E6DDA3) title colour resource.
+- Preserve the selected Explore/Finder contrast, gold outlines, original icon artwork, existing map controls and functionality.
+
+## v0.71.78 — Expressive Headings and Matching App Icon
+- Use uppercase Oxanium SemiBold for DEPARTURE BOARD and uppercase Caveat Bold handwritten lettering for JOURNEY. Keep the Current Journey subheading in uppercase and retain the existing station/service dot-matrix typography.
+- Match the adaptive and legacy launcher icon foreground to the same #E6DDA3 cream-gold colour resource as the header title and emblem. Preserve the original icon artwork, transparency, adaptive background and system-themed monochrome layer.
+- Bundle both unmodified fonts and their SIL Open Font License notices for offline use. See docs/FONT_SOURCES.md.
+
+## v0.71.77 — Compact Journey Actions
+- Simplify the three Journey header action buttons to New, Save and Load. Keep their existing behaviour, accessibility descriptions and contextual dialog headings; retain Clear in the footer.
+
+## v0.71.76 — Clear Journey Label
+- Rename the Journey footer button from Clear Current to Clear; preserve its existing confirmation and clear-active-journey action.
+
+## v0.71.75 — Unified Screen Colours
+- Reuse Journey’s cream-gold title colour (#E6DDA3) for the main map’s branded title and header emblem, the Departure Board title and station-specific digital headings.
+- Share the existing Journey gold frame colour (#E5B52C) across the three screens through the same screen palette; retain existing outline widths, corner radii, dark backgrounds and title typography.
+- Preserve transport filter colours, bookmark flags, status messages, map graphics and navigation behaviour.
+
 ## v0.71.74 — Centred Departure Transport Icons
 - Add a dedicated centred vehicle-icon column between the departure time and operator/route block, with equal horizontal spacing on both sides.
 - Right-align departure times towards the icon column for balanced spacing. Keep the existing 30 dp wide-screen and 26 dp compact icon artwork, within 44 dp and 34 dp slots respectively.

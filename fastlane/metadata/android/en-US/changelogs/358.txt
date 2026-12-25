@@ -1,0 +1,1 @@
+Distinguish GO buses with a side-on double-decker icon. GO trains and existing filters remain unchanged.

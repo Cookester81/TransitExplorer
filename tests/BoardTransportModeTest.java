@@ -15,11 +15,11 @@ public final class BoardTransportModeTest {
         String[] categories={"Train","Subway","Bus","Unknown transport"};
         int[] bits={rail,subway,bus,unknown};
         Object[][] routes={
-            {"3","GO","94",rail},{"2","GO","LE",rail},{"700","GO","94",rail},
+            {"3","GO","92",rail},{"3","GO","94",rail},{"2","GO","LE",rail},{"700","GO","94",rail},{"200","GO","41",rail},
             {"2","UP","UP",rail},{"1","TTC","1",subway},{"402","TTC","2",subway},
             {"3","DRT","900",bus},{"3","YRT","165",bus},{"3","TTC","112",bus},
             {"0","TTC","504",bus},{"900","TTC","504",bus},{"702","YRT","165",bus},
-            {"","GO","94",rail},{"","GO","LE",rail},{"","DRT","121",bus},
+            {"","GO","94",rail},{"","GO","92A",rail},{"","GO","LE",rail},{"","DRT","121",bus},
             {"","TTC","1",subway},{"","TTC","504",bus},
             {null,"OTHER",null,unknown},{"4","OTHER","F",0}
         };
@@ -29,9 +29,12 @@ public final class BoardTransportModeTest {
             String type=(String)r[0],network=(String)r[1],route=(String)r[2];
             int expected=(int)r[3];
             String expectedGlyph=expected==rail?"Train":expected==subway?"Subway":expected==bus?"Bus":"Unknown transport";
+            if("GO".equals(network)&&("92".equals(route)||"94".equals(route)||"41".equals(route)||"92A".equals(route)))expectedGlyph="GO Bus";
             check(BoardTransportMode.routeGlyphCategory(type,network,route).equals(expectedGlyph),
-                  "glyph agrees with filter "+Arrays.toString(r));
+                  "correct vehicle glyph, independent of filter "+Arrays.toString(r));
         }
+        check(BoardTransportMode.routeGlyphCategory("2","GO","94").equals("Train"),"explicit rail type takes precedence over route name");
+        check(BoardTransportMode.routeGlyphCategory("3","GO","LE").equals("GO Bus"),"explicit bus type takes precedence over route name");
         check(BoardTransportMode.categoryLabel("Train").equals("GO Bus / Rail"),"rail filter label");
         check(BoardTransportMode.categoryLabel("Bus").equals("Bus / Streetcar"),"bus filter label");
         check(BoardTransportMode.categoryLabel("Subway").equals("Subway"),"subway filter label");

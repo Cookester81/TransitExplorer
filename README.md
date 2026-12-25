@@ -4,7 +4,7 @@
 
 **Explore public transport. Understand your connections. Chart your own journey.**
 
-**v0.71.74 | Android 13+ | Experimental release**
+**v0.71.86 | Android 13+ | Experimental release**
 
 [Download the illustrated PDF user guide](docs/TransitExplorer_User_Guide.pdf) · [Development history](CHANGELOG.md)
 
@@ -46,7 +46,7 @@ Transit Explorer GTA is independent and is not affiliated with, endorsed by, or 
 
 ## Choose a journey
 
-**Open Journey.** Tap Journey > New Journey. Select North, South, West or East for directional discovery. Nearby stop suggestions are ordered by distance from device location when available. Direction indicators are approximate.
+**Open Journey.** Tap Journey > New. Select North, South, West or East for directional discovery. Nearby stop suggestions are ordered by distance from device location when available. Direction indicators are approximate.
 
 **Set endpoints.** Select the green Start or red Stop flag, then search for a stop, station or address in the single search field. Typing searches imported stops; use the magnifying glass or keyboard Search for online address lookup. Tap a matching bookmark, or drag a flag onto an appropriate result. Green and red identify the endpoints; gold is for individual departures.
 
@@ -58,7 +58,7 @@ Transit Explorer GTA is independent and is not affiliated with, endorsed by, or 
 
 **Date and time.** Choose a date and time interval, or use -2h / +2h to move the two-hour window. Refresh reloads the board. Use the folded-map icon beside a result bookmark to inspect its specific stop on the map.
 
-**Find a service.** Tap North, South, West or East to filter by approximate direction; tap the selected direction again to remove that filter. The transport icons toggle GO bus/rail, subway, and bus/streetcar services. Gold indicates enabled controls. Expand a stop with + to see the departures beneath it, and expand a departure to view subsequent stops. Bookmarked departures are grouped above other departures.
+**Find a service.** Tap North, South, West or East to filter by approximate direction; tap the selected direction again to remove that filter. The transport icons toggle GO bus/rail, subway, and bus/streetcar services. Gold indicates enabled controls. GO bus departures show a side-on double-decker coach symbol; GO rail departures show a train symbol. The coach symbol identifies the service category, not the assigned vehicle. Expand a stop with + to see the departures beneath it, and expand a departure to view subsequent stops. Bookmarked departures are grouped above other departures.
 
 **Display controls.** The single resizable panel contains compass, date/time, transport, filters and stop/station/address search. Drag the gold handle to resize the panel or tap to collapse/restore it. Pinch board text to resize. In Filters, use Nearby subway (500 m), Future timetable estimates, Expired timetable estimates, Highlighted departures only, Follow current location and All Transport. Apply to update results. All Transport retains the former Unknown transport category (unclassified services); the transport icons still independently control the other modes. Clear highlights removes the highlighted departures after confirmation.
 
@@ -68,7 +68,7 @@ Transit Explorer GTA is independent and is not affiliated with, endorsed by, or 
 
 **Chart legs.** Open a starting board, expand a suitable departure, and select the gold departure bookmark (or drag the gold flag onto the service). Inspect its subsequent stops and onward boards; review the resulting legs and endpoints in Journey. Bookmarked departures are highlighted and grouped at the top of the applicable departure list. Allow sufficient transfer time and confirm the intended alighting stop.
 
-**Save and load.** Journey > Save journey stores a local snapshot. Load Journey opens saved snapshots; tap a name to load it, or its yellow pencil to rename. Clear Current clears the active journey; save first if you want to retain it.
+**Save and load.** Journey > Save stores a local snapshot. Load opens saved snapshots; tap a name to load it, or its yellow pencil to rename. Clear clears the active journey; save first if you want to retain it.
 
 **Map access.** Tap the folded-map icon directly to the left of a result bookmark to inspect its stop or boarding platform; on subsequent stops, tap the map icon beside the onward navigation. The Journey map also shows charted legs, stop timeline and waypoints. Yellow lines represent charted routes; orange lines represent potential routes. Red waypoint pins indicate recognised hubs, orange ordinary stops. Step through waypoints using the arrows; tap a waypoint to inspect it.
 
@@ -76,7 +76,7 @@ Transit Explorer GTA is independent and is not affiliated with, endorsed by, or 
 
 ## Manage data and troubleshoot
 
-**Installed version.** Open Settings to see the actual installed APK version below the heading. Diagnostics also reports it. Version 0.71.74 uses version code 346.
+**Installed version.** Open Settings to see the actual installed APK version below the heading. Diagnostics also reports it. Version 0.71.86 uses version code 358.
 
 **Backup and restore.** Open Settings > Transit Data & Backup. Create a complete backup ZIP and save it somewhere safe. Restore from Backup replaces applicable local data and preferences; keep a separate backup first. Progress is stage-specific. Allow sufficient storage and do not interrupt final commit. Backups are not encrypted and may contain private locations.
 
@@ -554,6 +554,49 @@ See [the device test checklist](docs/UNIFIED_BOARD_TEST_PLAN.md) for experimenta
 - Keep date/refresh, time window and two-hour navigation, and put Filters beside the three transport icons. Preserve the station-only Board stop/Nearby stops toggle.
 - Remove the Reset board text size button. Move both separate search fields to the bottom of the panel: route/destination/subsequent-stop search first, then stop/station/address search with its magnifier. Retain local stop matches, the actionable address-search prompt and keyboard Search/Enter.
 - Preserve the collapse/resize handle, five bookmark/Journey controls, shared result rows, existing filter behaviour, saved journeys and pinch-to-scale. Standard vertical scrolling remains available when screen space is limited.
+
+### v0.71.86 — GO Double-Decker Bus Icon
+- Render GO bus departures using a right-facing, side-on double-decker coach symbol in the shared cream-gold vehicle-icon column and Journey summaries. GO rail, subway and local bus/streetcar glyphs remain unchanged.
+- Select the display glyph from the existing GTFS mode classification, independently of filter membership. GO Bus / Rail remains one filter; no new filtering, sorting, database queries or network requests. The coach symbol is cached like the other vehicle icons and denotes GO bus service, not the guaranteed physical vehicle assigned to a trip.
+
+### v0.71.85 — Original Compass Order
+- Restore the original compass control order: North, South, West, East. Keep all other recent branding, map caption and Journey refinements intact.
+
+### v0.71.84 — Compass Control Order
+- Reorder the four compass controls left-to-right as West, North, South, East, consistently for both compact and wide departure boards. Direction filtering, selected highlights and tap-again clearing remain unchanged.
+
+### v0.71.83 — Aligned Map Captions
+- Inset the main map’s Explore hint and Location/GPS status by the shared 20 dp map corner radius, aligning their starts with the straight map edge and preserving vertical spacing and all status updates.
+
+### v0.71.82 — Red Maple Leaf
+- Colour only the maple leaf in the header and launcher logos red (#E53935). Retain cream-gold (#E6DDA3) lettering, skyline, trains, original opacity and logo geometry at every density.
+- Use the two-colour artwork directly instead of a single-colour tint. The normal adaptive background and Android-themed monochrome icon remain unchanged.
+
+### v0.71.81 — Dot-Matrix Board Heading
+- Render the uppercase DEPARTURE BOARD heading using the same existing dot-matrix renderer, size and cream-gold colour as station-specific board titles. Keep the handwritten JOURNEY heading and remaining presentation unchanged.
+
+### v0.71.80 — Clean Journey Heading
+- Remove the redundant CURRENT JOURNEY subheading entirely, freeing vertical space while retaining the main JOURNEY title, route map, status, controls and timeline.
+
+### v0.71.79 — Matching Map Controls
+- Match the coffee, settings, map-return and inactive Explore/Finder plus icons and Explore text to the same cream-gold (#E6DDA3) title colour resource.
+- Preserve the selected Explore/Finder contrast, gold outlines, original icon artwork, existing map controls and functionality.
+
+### v0.71.78 — Expressive Headings and Matching App Icon
+- Use uppercase Oxanium SemiBold for DEPARTURE BOARD and uppercase Caveat Bold handwritten lettering for JOURNEY. Keep the Current Journey subheading in uppercase and retain the existing station/service dot-matrix typography.
+- Match the adaptive and legacy launcher icon foreground to the same #E6DDA3 cream-gold colour resource as the header title and emblem. Preserve the original icon artwork, transparency, adaptive background and system-themed monochrome layer.
+- Bundle both unmodified fonts and their SIL Open Font License notices for offline use. See [font provenance](docs/FONT_SOURCES.md).
+
+### v0.71.77 — Compact Journey Actions
+- Simplify the three Journey header action buttons to New, Save and Load. Keep their existing behaviour, accessibility descriptions and contextual dialog headings; retain Clear in the footer.
+
+### v0.71.76 — Clear Journey Label
+- Rename the Journey footer button from Clear Current to Clear; preserve its existing confirmation and clear-active-journey action.
+
+### v0.71.75 — Unified Screen Colours
+- Reuse Journey’s cream-gold title colour (#E6DDA3) for the main map’s branded title and header emblem, the Departure Board title and station-specific digital headings.
+- Share the existing Journey gold frame colour (#E5B52C) across the three screens through the same screen palette; retain existing outline widths, corner radii, dark backgrounds and title typography.
+- Preserve transport filter colours, bookmark flags, status messages, map graphics and navigation behaviour.
 
 ### v0.71.74 — Centred Departure Transport Icons
 - Add a dedicated centred vehicle-icon column between the departure time and operator/route block, with equal horizontal spacing on both sides.

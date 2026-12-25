@@ -1,0 +1,1 @@
+Match the coffee, settings and inactive Explore/Finder controls to the cream-gold title colour; preserve active-state contrast and existing functionality.

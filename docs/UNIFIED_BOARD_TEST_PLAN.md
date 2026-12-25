@@ -610,3 +610,85 @@ Android compilation or on-device GTFS filtering/performance checks.
    station boards; all use the shared renderer. Verify estimated times,
    expansions, route text, filters, map and bookmark actions still work.
 4. Settings must report 0.71.74 (346).
+
+
+## v0.71.75 — Unified screen colours
+1. Compare the map title and emblem, Departure Board title, station-specific
+   digital heading and Journey title: all use #E6DDA3. The typography and
+   original emblem artwork remain intact.
+2. Check the main map, board, and Journey outer borders. All retain the
+   existing #E5B52C gold colour and their existing widths and corner radii.
+3. Check selected filters, green/yellow/red flags, GPS indicators, digital
+   result rows, and map pins: these functional colours must not change.
+4. Repeat with the phone folded and unfolded. Settings reports 0.71.75 (347).
+
+## v0.71.76 — Clear Journey label
+1. Open Journey. The footer button is labelled Clear.
+2. Tap Clear and verify the existing confirmation and cancel/clear paths.
+   Saved journeys remain accessible. Settings reports 0.71.76 (348).
+
+## v0.71.77 — Compact Journey actions
+1. Journey shows New, Save, Load and Clear without redundant wording.
+2. New opens the unified departure board, Save opens journey naming, and Load opens saved journeys. Their existing dismissal and cancellation paths remain unchanged.
+3. Settings reports 0.71.77 (349).
+
+## v0.71.78 — Expressive headings and matching launcher icon
+1. Journey uses uppercase handwritten JOURNEY, and the nearby/search board
+   uses uppercase DEPARTURE BOARD in Oxanium SemiBold. CURRENT JOURNEY retains
+   the previous readable subheading typeface.
+2. Open a station board and inspect expanded results; stop headings and
+   departure typography retain the existing digital presentation. Repeat in
+   narrow and unfolded layouts; long headings may wrap without clipping.
+3. Install the signed APK and inspect the ordinary launcher icon, app drawer
+   and app details. The existing logo should use #E6DDA3, matching the
+   header emblem. The adaptive background and original silhouette remain
+   unchanged. Android themed icons still use the system-selected colour.
+4. Verify the icon after a launcher cache refresh if the old icon persists.
+   Settings reports 0.71.78 (350).
+
+## v0.71.79 — Matching map control colours
+1. On the main map, compare coffee, settings, Explore and the inactive plus
+   with the title and app emblem; their foregrounds use #E6DDA3.
+2. Open the map from a board; its map-return glyph uses the same colour.
+3. Toggle Explore and Finder; the existing selected treatments and original
+   gold outlines remain intact, and inactive controls return to cream.
+4. Verify the ordinary launcher icon and screen headings are unchanged.
+   Settings reports 0.71.79 (351).
+
+## v0.71.80 — Clean Journey heading
+1. Open Journey with and without active endpoints/legs. The CURRENT JOURNEY subheading is absent, with no empty placeholder.
+2. Confirm map resizing, fullscreen, GPS status, journey list and controls remain intact. Settings reports 0.71.80 (352).
+
+## v0.71.81 — Dot-matrix board heading
+1. Open the nearby departure board. DEPARTURE BOARD uses the same cream-gold dot-matrix lettering and size as the station-specific board title.
+2. Check narrow and unfolded layouts, wrapping if necessary; confirm JOURNEY retains its handwritten heading and controls/results remain unchanged. Settings reports 0.71.81 (353).
+
+## v0.71.82 — Red maple leaf logo
+1. The main header emblem has a red maple leaf and otherwise retains the
+   same cream-gold lettering, trains, skyline and silhouette.
+2. Install the signed APK and inspect its ordinary adaptive and app-info
+   icons. The leaf is red, the artwork is cream-gold, and the dark background
+   is unchanged. System-themed launcher icons remain monochrome.
+3. Confirm the titles, borders, navigation, filters and result icons are
+   unchanged. Settings reports 0.71.82 (354).
+
+## v0.71.83 — Aligned main map captions
+1. Above and below the main map, the hint and GPS status start at the tangent of the rounded corner; both use the same 20 dp inset.
+2. Enter Explore and toggle GPS, checking long status messages wrap within the available width. Vertical padding and the map itself are unchanged.
+3. Repeat folded/unfolded. Settings reports 0.71.83 (355).
+
+## v0.71.84 — Compass control order
+1. Open the unified board on folded and unfolded displays. From left to right, buttons show West, North, South, East (or W, N, S, E).
+2. Tap each direction and verify the corresponding subset and selected highlight; tap it again to restore all directions and collapse expanded rows.
+3. Repeat on a station board. Settings reports 0.71.84 (356).
+
+## v0.71.85 — Original compass order
+1. On both compact and wide boards verify North, South, West, East, in that order.
+2. Confirm direction filters, selection highlights and clearing behave as before; other recent refinements remain present. Settings reports 0.71.85 (357).
+
+## v0.71.86 — GO double-decker bus artwork
+1. Open the GO departures at Kingston Rd. @ Fairport Rd. Routes 92 and 94 show the new right-facing double-decker bus icon in cream-gold, centred in the existing icon column. Confirm both folded and unfolded layouts.
+2. Open GO rail departures and compare: train glyph unchanged. Subway and local bus/streetcar glyphs remain unchanged.
+3. Toggle the first transport selector independently: GO bus and GO rail still appear together; local-only and subway-only results are excluded unless enabled. With all three selectors off, known GO service is excluded.
+4. Expand nearby stops and bookmark a GO bus departure; check the board row, Journey leg label and journey-map timeline share the new icon.
+5. Confirm refreshed rows and reopened boards retain the same icons and existing data/filter behaviour. Settings reports 0.71.86 (358).

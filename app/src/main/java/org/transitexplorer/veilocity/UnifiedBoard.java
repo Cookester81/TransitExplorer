@@ -142,8 +142,9 @@ final class UnifiedBoard extends Dialog {
 
         LinearLayout title = row(panel);
         LinearLayout titles=column();
-        titles.addView(stationStop==null?a.boardLabel("Departure Board",0xffe5b52c,22)
-                :a.digitalBoardLabel(stationStop[2],0xffe5b52c,23));
+        TextView boardHeading=a.digitalBoardLabel(stationStop==null?"DEPARTURE BOARD":stationStop[2],a.screenTitleColor(),23);
+        boardHeading.setAccessibilityHeading(true);
+        titles.addView(boardHeading);
         if(stationStop!=null)titles.addView(a.boardLabel(settings.browsing?"Explore Area • Scheduled departures":"Scheduled departures",0xffcccccc,13));
         title.addView(titles,new LinearLayout.LayoutParams(0,-2,1));
         if(stationStop!=null){
