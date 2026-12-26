@@ -1,0 +1,1 @@
+Fix a Java variable-name collision in the experimental Connected Journey implementation. Retain validation, bookmark handling, saved journeys and presentation.

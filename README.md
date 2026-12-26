@@ -4,17 +4,17 @@
 
 **Explore public transport. Understand your connections. Chart your own journey.**
 
-**v0.71.87 | Android 13+ | Experimental release**
+**v0.71.94 | Android 13+ | Experimental release**
 
 [Download the illustrated PDF user guide](docs/TransitExplorer_User_Guide.pdf) · [Development history](CHANGELOG.md)
 
 ## Overview and feature inventory
 
-**Purpose.** Transit Explorer GTA is a free, independent Android tool for exploring public transit schedules and manually charting multi-operator journeys. It was inspired by the need for dependable, independent travel across the Greater Toronto Area. No Google Maps API key or paid routing service is required.
+**Purpose.** Transit Explorer GTA is a free, independent Android tool for exploring public transit schedules and manually or automatically charting multi-operator journeys. It was inspired by the need for dependable, independent travel across the Greater Toronto Area. No Google Maps API key or paid routing service is required.
 
 **Map tools.** Soft Material street map; experimental satellite imagery; adjustable Explore Area rectangle; major station and GO Bus filters; movable local bus finder; persistent green start and red destination markers; draggable pointed information bubbles with marker tethers.
 
-**Journey tools.** Compass-based discovery, proximity-ranked stops, shared online address and stop search, direct departure boards, automatic candidate bookmarking, manual leg charting, direct-destination highlighting, saved journeys, map and stop timeline, waypoint navigation and location-assisted progress.
+**Journey tools.** Compass-based discovery, proximity-ranked stops, shared online address and stop search, direct departure boards, automatic candidate bookmarking, manual leg charting, experimental on-demand journey charting, direct-destination highlighting, saved journeys, map and stop timeline, waypoint navigation and location-assisted progress.
 
 **Data and accessibility.** Local GTFS database, multi-network downloads and manual imports, progress reporting, diagnostics, backup and restore, date/time and direction filters, expandable departure rows, future and expired estimates, responsive checkbox layouts, pinch-to-resize board text and collapsible controls.
 
@@ -48,7 +48,7 @@ Transit Explorer GTA is independent and is not affiliated with, endorsed by, or 
 
 **Open Journey.** Tap Journey > New. Select North, South, West or East for directional discovery. Nearby stop suggestions are ordered by distance from device location when available. Direction indicators are approximate.
 
-**Set endpoints.** Select the green Start or red Stop flag, then search for a stop, station or address in the single search field. Typing searches imported stops; use the magnifying glass or keyboard Search for online address lookup. Tap a matching bookmark, or drag a flag onto an appropriate result. Green and red identify the endpoints; gold is for individual departures.
+**Set endpoints.** Select the green Start or red Stop flag, then search for a stop, station or address in the single search field. Typing searches imported stops; use the magnifying glass or keyboard Search for online address lookup. Tap a matching bookmark, or drag a flag onto an appropriate result. Green and red identify the endpoints; gold is for individual departures. Once Start is assigned, gold becomes the default on the current and subsequent boards. Select red whenever you want to place or change Stop, or green to change Start; after placing an endpoint the board returns to its default. Clearing Start restores the green default.
 
 **Clear or dismiss.** Tap an already assigned endpoint bookmark to toggle it off. The crossed-bookmark control clears bookmarks with confirmation; save a journey first if needed. The top-right X closes the board without clearing the journey.
 
@@ -60,13 +60,19 @@ Transit Explorer GTA is independent and is not affiliated with, endorsed by, or 
 
 **Find a service.** Tap North, South, West or East to filter by approximate direction; tap the selected direction again to remove that filter. The transport icons toggle GO bus/rail, subway, and bus/streetcar services. The train and double-decker symbols appear together on the first button, which toggles both GO modes at once. Gold indicates enabled controls. GO bus departures show a side-on double-decker coach symbol; GO rail departures show a train symbol. The coach symbol identifies the service category, not the assigned vehicle. Expand a stop with + to see the departures beneath it, and expand a departure to view subsequent stops. Bookmarked departures are grouped above other departures.
 
+**Guided Exploration (experimental).** With both Start and Stop selected in the ordinary Departure Board, a compact endpoint summary stays visible. The board groups unbookmarked departures into Direct to Destination, Towards Destination and Other Departures; bookmarked services remain first. Blue accents identify a later eligible alighting stop meaningfully closer to the selected Stop, with approximate straight-line distance remaining. Expand a suggested departure to see at most three highlighted options (the closest eligible stop and up to two distinct recognised potential interchange stops). A direct service highlights its selected destination-area alighting stop instead. Tap a stop to explore its board; use the existing gold bookmarks and alighting selection to chart legs. Suggestions are geographic only, not verified transfers, fastest routes or walking directions. Departures travelling away remain available. Ordinary Explore Area browsing does not apply journey suggestions. Existing compass/time/transport filters, bookmarks, map icons and optional automatic Chart are unchanged. Guidance uses coordinates from the existing direct-stop pass and expanded stop query, reuses boarding coordinates, and groups the already time-ordered rows without additional sorting or GPS polling.
+
 **Display controls.** The single resizable panel contains compass, date/time, transport, filters and stop/station/address search. Drag the gold handle to resize the panel or tap to collapse/restore it. Pinch board text to resize. In Filters, use Nearby subway (500 m), Future timetable estimates, Expired timetable estimates, Highlighted departures only, Follow current location and All Transport. Apply to update results. All Transport retains the former Unknown transport category (unclassified services); the transport icons still independently control the other modes. Clear highlights removes the highlighted departures after confirmation.
 
 **Timetable estimates.** Valid schedules take priority. Future estimates can preview comparable service days beyond feed coverage; expired estimates use a recent matching weekday within coverage. Orange times prefixed with ~ are estimates, not confirmed services. A warning identifies expired feeds. Update the feed and verify with the operator, especially on holidays.
 
 ## Chart, save and follow a journey
 
-**Chart legs.** Open a starting board, expand a suitable departure, and select the gold departure bookmark (or drag the gold flag onto the service). Inspect its subsequent stops and onward boards; review the resulting legs and endpoints in Journey. Bookmarked departures are highlighted and grouped at the top of the applicable departure list. Allow sufficient transfer time and confirm the intended alighting stop.
+**Automatic Chart (experimental).** In Journey, select the green Start and red Stop, then tap Chart. Choose a departure date and time (Toronto time). Chart reads enabled, locally imported GTFS schedules once on request and searches up to six hours and six vehicle legs. The existing search boundary sets corridor padding with a 10 km minimum for Chart; map exploration itself is unchanged. A route may board or alight at a nearby stop within 500 m. Transfers use straight-line distances, a five-minute minimum, and additional walking time where needed. Valid timetables take priority; future/expired estimates require the separate opt-in checkbox and are flagged. A successful result fills the active Journey with connected, editable charted legs and the map. Previous departure bookmarks and named saved journeys remain, but the current leg selections are replaced. Save the old journey first if needed. Cancel, timeout or no route leaves the active chart unchanged. No recurring routing, new GPS polling, online route API or live arrival prediction. The bounded search may miss routes; verify timetables and walking connections with operators.
+
+**Chart legs.** Open a starting board, expand a suitable departure, and select the gold departure bookmark (or drag the gold flag onto the service). Tap its intended alighting stop to chart that leg and open the next board. Marking a direct departure also charts its eligible alighting stop. Bookmarked departures remain highlighted at the top of the applicable departure list.
+
+**Connected Journey (experimental).** Journey orders explicitly charted services by absolute departure time, then checks their connection to the Start and previous leg. A transfer must be within 500 m straight-line distance, with at least five minutes (longer for longer walking gaps); continuation on the same dated trip at the same stop needs no transfer margin. A chart reaching the red destination's stop or its 500 m area displays its remaining straight-line distance. Uncharted, disconnected and overlapping bookmarks remain under Other Bookmarks; only the connected sequence is numbered and followed on the Journey map. This validates manually and automatically charted services; it is not confirmation of pedestrian paths or actual vehicle service. Date/estimated-service warnings remain visible. Existing saved journeys and bookmarks are not deleted.
 
 **Save and load.** Journey > Save stores a local snapshot. Load opens saved snapshots; tap a name to load it, or its yellow pencil to rename. Clear clears the active journey; save first if you want to retain it.
 
@@ -76,7 +82,7 @@ Transit Explorer GTA is independent and is not affiliated with, endorsed by, or 
 
 ## Manage data and troubleshoot
 
-**Installed version.** Open Settings to see the actual installed APK version below the heading. Diagnostics also reports it. Version 0.71.87 uses version code 359.
+**Installed version.** Open Settings to see the actual installed APK version below the heading. Diagnostics also reports it. Version 0.71.94 uses version code 366.
 
 **Backup and restore.** Open Settings > Transit Data & Backup. Create a complete backup ZIP and save it somewhere safe. Restore from Backup replaces applicable local data and preferences; keep a separate backup first. Progress is stage-specific. Allow sufficient storage and do not interrupt final commit. Backups are not encrypted and may contain private locations.
 
@@ -573,6 +579,42 @@ See [the device test checklist](docs/UNIFIED_BOARD_TEST_PLAN.md) for experimenta
 - Keep date/refresh, time window and two-hour navigation, and put Filters beside the three transport icons. Preserve the station-only Board stop/Nearby stops toggle.
 - Remove the Reset board text size button. Move both separate search fields to the bottom of the panel: route/destination/subsequent-stop search first, then stop/station/address search with its magnifier. Retain local stop matches, the actionable address-search prompt and keyboard Search/Enter.
 - Preserve the collapse/resize handle, five bookmark/Journey controls, shared result rows, existing filter behaviour, saved journeys and pinch-to-scale. Standard vertical scrolling remains available when screen space is limited.
+
+### v0.71.94 — Automatic Bookmark Mode
+- Default the unified Departure Board to green Start when no origin exists, and to gold departure bookmarks once Start is assigned, including when opening a nested board or returning after an endpoint change.
+- Keep green and red flags manually selectable and draggable. Once an endpoint is placed, return to the default; clearing Start or clearing all bookmarks restores green. No departure is automatically bookmarked merely by switching modes.
+- Preserve existing guided exploration, optional Chart, bookmark storage, and saved journeys. No new routing or GPS polling.
+
+### v0.71.93 — Guided Exploration (experimental)
+- Show a compact Start → Stop summary and a blue Towards Destination departure group when both endpoints are selected.
+- Highlight meaningful geographic progress and at most three promising later alighting options, including up to two recognised potential interchanges. Direct services retain orange destination-area guidance; gold bookmarks retain priority.
+- Use the existing direct-stop and expanded stop queries to read coordinates, reuse boarding positions, and group already time-ordered results without extra sorting. No new routing, background work, or GPS polling.
+- Retain all other departures, manual charting, automatic Chart, saved journeys, and estimate warnings. Geographic hints are not verified transit transfers; Android APK compilation and device presentation still need validation.
+
+### v0.71.92 — On-Demand Chart (experimental)
+- Add a highlighted Chart action alongside New, Save and Load. Ask for a departure date/time and optional timetable estimates.
+- Search enabled imported GTFS schedules only on request, honoring service calendars, overnight times, pickup/drop-off restrictions and approximate walking/transfer allowances.
+- Populate the existing Journey stop list and map with connected charted legs; retain existing departure bookmarks and named snapshots. Cancellation, timeout or no route leaves the active chart unchanged.
+- Bound searches to six hours, six vehicle legs, corridor padding (minimum 10 km), and a 60-second cancellation deadline. No added GPS polling or background routing; real-device performance and Android APK compilation still need verification.
+
+### v0.71.91 — Manual Location Compilation Fix
+- Rename the parsed coordinate array in the manual-location dialog to avoid shadowing its outer callback parameter.
+- Preserve coordinate validation, the toast-free inline error, and all Connected Journey behaviour.
+
+### v0.71.90 — Connected Journey Compilation Fix
+- Give the alternatives list and nested map-selection callback distinct variable names, resolving the Java local-variable collision.
+- No change to connection validation, bookmarks, saved journeys or presentation.
+
+### v0.71.89 — Connected Journey (experimental)
+- Populate Journey with chronologically connected charted legs; preserve alternative and uncharted bookmarks in a separate section.
+- Use absolute GTFS service-date times, 500 m proximity and a five-minute minimum transfer allowance (longer for longer walking gaps).
+- Prefer exact destination stops; cache nearby destination stop IDs by endpoint and feed revision, and exclude unavailable or conditional alighting stops from automatic charting.
+- Show estimated timetable warnings and straight-line destination distance; monitor only connected legs in the Journey map. No background route solver or periodic connection validation.
+
+### v0.71.88 — Toast-Free Feedback
+- Remove all app-generated Android toast pop-ups across the map, Departure Board, Journey, settings and transit data tools. Routine actions such as bookmarking, clearing, and exporting diagnostics no longer display transient confirmations.
+- Retain existing confirmations, timetable estimate warnings, import/backup results and GPS status. Use inline status or validation for ordinary guidance and progress; show a dismissible error dialog for a user action that cannot complete. Real-time snapshot status explicitly states that saved snapshots are not used for live predictions.
+- No new background work, sorting, filtering or database queries. Preserve the existing screenshot galleries, licensing, package ID and data handling.
 
 ### v0.71.87 — Combined GO Train and Bus Filter Icon
 - Show the existing train and double-decker bus symbols side by side, separated by a vertical divider, on the combined GO Bus / Rail filter button.

@@ -1,0 +1,1 @@
+Experimental connected Journey: validate charted legs and transfer times, separate alternative bookmarks, prefer exact destination stops and show remaining straight-line distance. Preserve saved journeys and local timetable data.

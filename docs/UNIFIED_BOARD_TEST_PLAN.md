@@ -698,3 +698,11 @@ Android compilation or on-device GTFS filtering/performance checks.
 2. Tap either side of the compound icon: both GO service types toggle together. Both symbols retain the same selected/unselected colours. Subway and local bus/streetcar controls are unchanged.
 3. Open a GO bus and GO rail departure and Journey leg: individual vehicle artwork remains distinct, never the combined mark. Stop results remain uncluttered.
 4. Settings reports 0.71.87 (359).
+
+## v0.71.88 — Toast-free feedback
+1. On both phone and unfolded foldable layouts, bookmark and unbookmark Start, Stop and individual departures; clear bookmarks or the active journey after confirming. Check that state changes remain visible and no app toast appears.
+2. Open an estimated departure and Journey leg. Confirm that estimated times and the verify-timetable warning remain visible without a toast.
+3. Open a stop on the map and exercise the GPS acquisition/fallback flow. Confirm that existing status and failure guidance remain visible. If satellite imagery is unavailable, confirm street-map fallback without any automatic pop-up.
+4. Exercise journey save/rename, diagnostics export, real-time snapshot import, and invalid input. Successful routine actions should be silent; genuine failures must provide actionable feedback, and invalid coordinates should retain focus in the original dialog.
+5. Confirm that snapshot status identifies stored files as not used for live predictions. Check that existing backup/restore and destructive-action confirmations are unaffected.
+6. Settings reports 0.71.88 (360). Android-generated system notifications, permissions, clipboard UI and accessibility feedback are managed by Android and are not suppressed.

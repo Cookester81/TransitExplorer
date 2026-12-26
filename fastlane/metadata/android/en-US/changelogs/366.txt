@@ -1,0 +1,1 @@
+Automatically switch to yellow departure bookmarks after assigning the green Start flag. Red Stop and green Start remain manually selectable; clearing Start restores green. Guided exploration and journey charting are retained.

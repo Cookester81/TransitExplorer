@@ -12,6 +12,11 @@ final class BoardBookmarkMode {
         return role==START||role==STOP;
     }
 
+    /** Once the origin exists, ordinary bookmarking charts departures. */
+    static int defaultRole(boolean hasStart) {
+        return hasStart?DEPARTURE:START;
+    }
+
     static int activeRole(boolean departureMode,int endpoint) {
         return departureMode?DEPARTURE:isEndpoint(endpoint)?endpoint:START;
     }

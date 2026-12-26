@@ -218,9 +218,8 @@ final class UnifiedBoard extends Dialog {
         stationBody.setVisibility(searchMode?View.GONE:View.VISIBLE);
         results.setVisibility(searchMode?View.VISIBLE:View.GONE);
         scroll.setDepartureHeader(!searchMode);
-        selectEndpoint(9);
         rememberEndpoints();
-        updateEndpointPresentation();
+        selectDefaultBookmarkMode();
         updateSearchButton();
         panel.requestFocus();
         setContentView(panel);
@@ -516,21 +515,40 @@ final class UnifiedBoard extends Dialog {
             stationHeaderMarks.setBackgroundColor(0x00000000);
         }
         if(endpointStatus!=null){
-            String summary=(a.start==null?"":"Start: "+a.start[2])+
-                    (a.destination==null?"":(a.start==null?"":"  •  ")+"Stop: "+a.destination[2]);
+            android.text.SpannableStringBuilder summary=new android.text.SpannableStringBuilder();
+            if(a.start!=null){
+                summary.append("Start: ");summary.setSpan(new android.text.style.ForegroundColorSpan(0xff71ad79),0,6,android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);summary.append(a.start[2]);
+            }
+            if(a.destination!=null){
+                if(summary.length()>0)summary.append("  →  ");
+                int offset=summary.length();summary.append("Stop: ");summary.setSpan(new android.text.style.ForegroundColorSpan(0xffe98080),offset,offset+5,android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);summary.append(a.destination[2]);
+            }
             endpointStatus.setText(summary);
-            endpointStatus.setVisibility(!searchMode&&!summary.isEmpty()?View.VISIBLE:View.GONE);
+            boolean guided=a.start!=null&&a.destination!=null&&!settings.browsing;
+            endpointStatus.setVisibility((!searchMode||guided)&&summary.length()>0?View.VISIBLE:View.GONE);
         }
         if(green!=null)green.setContentDescription("Start flag; tap or drag onto result"+(a.start==null?"":"; "+a.start[2]));
         if(red!=null)red.setContentDescription("Stop flag; tap or drag onto result"+(a.destination==null?"":"; "+a.destination[2]));
     }
     private void syncExternalEndpoints(){
+        boolean startAvailabilityChanged=lastStartKey.isEmpty()!=(a.start==null);
         boolean startChanged=!lastStartKey.equals(endpointKey(a.start));
         boolean endChanged=!lastStopKey.equals(endpointKey(a.destination));
         if(!startChanged&&!endChanged)return;
-        rememberEndpoints();updateEndpointPresentation();refreshDepartureBookmarkRows();
+        rememberEndpoints();
+        selectDefaultBookmarkMode();
         if(searchMode)renderMatches();
-        if(endChanged)reloadOpenBoards();
+        if(endChanged||startAvailabilityChanged)reloadOpenBoards();
+    }
+
+    // Successful endpoint assignments (including drag/drop) advance back
+    // to departure mode; explicit flag selection remains available.
+    private void selectDefaultBookmarkMode(){
+        int role=BoardBookmarkMode.defaultRole(a.start!=null);
+        departureBookmarkMode=role==DEPARTURE_FLAG;
+        if(!departureBookmarkMode)endpoint=role;
+        updateFlagSelection();
+        refreshBookmarkMode();
     }
 
     private void selectEndpoint(int role) {
@@ -605,8 +623,8 @@ final class UnifiedBoard extends Dialog {
         if(role!=0){setEndpoint(role,item,true);return;}
         if(!departureBookmarkMode){toggleEndpoint(endpoint,item);return;}
         if(entry!=null&&entry.isTransit()){entry.expand(true);return;}
-        Toast.makeText(a,entry!=null&&entry.isAddress()?"Select Start or Stop to bookmark an address":
-                "Gold bookmarks apply to individual departures",Toast.LENGTH_SHORT).show();
+        resultHeader.setText(entry!=null&&entry.isAddress()?"Select Start or Stop to bookmark an address":
+                "Gold bookmarks apply to individual departures");
     }
     private Button flag(LinearLayout host,int role,int color) {
         Button b=a.roundedButton();
@@ -657,6 +675,7 @@ final class UnifiedBoard extends Dialog {
     }
     private void setEndpoint(int role,String[] item,boolean remove) {
         if(role!=8&&role!=9)return;
+        boolean hadStart=a.start!=null;
         String[] value=remove?null:item.clone();
         if(remove)a.clearEndpointMarkersNow();
         if(role==9){a.start=value;a.updateStart();}else{a.destination=value;a.updateDestination();}
@@ -665,11 +684,10 @@ final class UnifiedBoard extends Dialog {
         if(value==null)edit.remove(key);else edit.putString(key,new JSONArray(Arrays.asList(value)).toString());
         edit.apply();
         a.mapWaypoints.clear();a.lastStop=null;a.updateLast();a.refreshStationMap();
-        selectEndpoint(role);
-        rememberEndpoints();updateEndpointPresentation();refreshDepartureBookmarkRows();
+        rememberEndpoints();
+        selectDefaultBookmarkMode();
         if(searchMode){renderMatches();scroll.post(()->scroll.scrollTo(0,0));}
-        if(role==8)reloadOpenBoards();
-        if(!searchMode)Toast.makeText(a,remove?(role==9?"Start cleared":"Stop cleared"):(role==9?"Start: ":"Stop: ")+item[2],Toast.LENGTH_SHORT).show();
+        if(role==8||hadStart!=(a.start!=null))reloadOpenBoards();
     }
     private void confirmClearAllBookmarks(){
         new AlertDialog.Builder(a).setTitle("Clear all bookmarks?")
@@ -695,12 +713,11 @@ final class UnifiedBoard extends Dialog {
             .putString("chartedJourney","[]").apply();
         savedDepartureMarks=Collections.emptySet();
         indexedBookmarkKeys=Collections.emptyMap();
-        requestParentBookmarks();
-        selectEndpoint(9);rememberEndpoints();updateEndpointPresentation();refreshDepartureBookmarkRows();
+        rememberEndpoints();
+        selectDefaultBookmarkMode();
         if(searchMode)renderMatches();
         reloadOpenBoards();
         a.refreshStationMap();
-        Toast.makeText(a,"All current bookmarks cleared",Toast.LENGTH_SHORT).show();
     }
     private void cancelPendingAutoBookmark(){
         settings.autoBookmark=false;
@@ -1032,7 +1049,7 @@ final class UnifiedBoard extends Dialog {
             entry.addView(divider,new LinearLayout.LayoutParams(-1,1));
             View.OnClickListener toggle=v->{
                 if(isTransit())expand(!expanded);
-                else if("PDF".equals(data.stop[0]))Toast.makeText(a,"Import GO GTFS to view departure boards",Toast.LENGTH_SHORT).show();
+                else if("PDF".equals(data.stop[0]))resultHeader.setText("Import GO GTFS to view departure boards");
                 else handleStopBookmark(data.stop,0,this);
             };
             plus.setOnClickListener(toggle);name.setOnClickListener(toggle);line.setOnClickListener(toggle);

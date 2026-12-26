@@ -1,0 +1,1 @@
+Fix manual location dialog Java variable shadowing. Preserve coordinate validation and Connected Journey behaviour.

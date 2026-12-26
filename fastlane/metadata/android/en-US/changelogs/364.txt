@@ -1,0 +1,1 @@
+Experimental on-demand Chart button in Journey. Choose a departure date and time, then search imported timetables for connected legs. Timetable estimates are optional and flagged. Existing bookmarks and saved journeys remain. No recurring routing or added GPS polling.

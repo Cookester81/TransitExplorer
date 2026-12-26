@@ -1,3 +1,39 @@
+## v0.71.94 — Automatic Bookmark Mode
+- Default the unified Departure Board to green Start when no origin exists, and to gold departure bookmarks once Start is assigned, including when opening a nested board or returning after an endpoint change.
+- Keep green and red flags manually selectable and draggable. Once an endpoint is placed, return to the default; clearing Start or clearing all bookmarks restores green. No departure is automatically bookmarked merely by switching modes.
+- Preserve existing guided exploration, optional Chart, bookmark storage, and saved journeys. No new routing or GPS polling.
+
+## v0.71.93 — Guided Exploration (experimental)
+- Show a compact Start → Stop summary and a blue Towards Destination departure group when both endpoints are selected.
+- Highlight meaningful geographic progress and at most three promising later alighting options, including up to two recognised potential interchanges. Direct services retain orange destination-area guidance; gold bookmarks retain priority.
+- Use the existing direct-stop and expanded stop queries to read coordinates, reuse boarding positions, and group already time-ordered results without extra sorting. No new routing, background work, or GPS polling.
+- Retain all other departures, manual charting, automatic Chart, saved journeys, and estimate warnings. Geographic hints are not verified transit transfers; Android APK compilation and device presentation still need validation.
+
+## v0.71.92 — On-Demand Chart (experimental)
+- Add a highlighted Chart action alongside New, Save and Load. Ask for a departure date/time and optional timetable estimates.
+- Search enabled imported GTFS schedules only on request, honoring service calendars, overnight times, pickup/drop-off restrictions and approximate walking/transfer allowances.
+- Populate the existing Journey stop list and map with connected charted legs; retain existing departure bookmarks and named snapshots. Cancellation, timeout or no route leaves the active chart unchanged.
+- Bound searches to six hours, six vehicle legs, corridor padding (minimum 10 km), and a 60-second cancellation deadline. No added GPS polling or background routing; real-device performance and Android APK compilation still need verification.
+
+## v0.71.91 — Manual Location Compilation Fix
+- Fix the Java variable-name collision in manualLocation(int) reported by the Android compiler.
+- Keep coordinate validation, toast-free inline error feedback and connected Journey logic unchanged.
+
+## v0.71.90 — Connected Journey Compilation Fix
+- Resolve the Java local-variable naming conflict in the Journey worker and nested map-selection callback.
+- Retain all v0.71.89 connection-validation behaviour and styling.
+
+## v0.71.89 — Connected Journey (experimental)
+- Keep manually charted legs distinct from alternative/uncharted bookmarks, validate chronology and approximate interchange proximity on opening or refreshing Journey, and limit Journey map/GPS progress to the connected sequence.
+- Check absolute service-date times across midnight; minimum five-minute transfer, with longer allowances for longer walking gaps within 500 m. Allow explicit same-trip continuation at the same stop. Report incomplete journeys and estimated services.
+- Prefer an exact destination stop before nearest permissible alighting stop within 500 m. Cache destination-area stop IDs until the selected endpoint or feed revision changes; retain all gold bookmarks and saved snapshots.
+- This is a test of chronological validation, not automatic network-wide routing. No new GPS polling or live predictions.
+
+## v0.71.88 — Toast-Free Feedback
+- Remove all app-generated Android toast pop-ups across the map, Departure Board, Journey, settings and transit data tools. Routine actions such as bookmarking, clearing, and exporting diagnostics no longer display transient confirmations.
+- Retain existing confirmations, timetable estimate warnings, import/backup results and GPS status. Use inline status or validation for ordinary guidance and progress; show a dismissible error dialog for a user action that cannot complete. Real-time snapshot status explicitly states that saved snapshots are not used for live predictions.
+- No new background work, sorting, filtering or database queries. Preserve the existing screenshot galleries, licensing, package ID and data handling.
+
 ## v0.71.87 — Combined GO Train and Bus Filter Icon
 - Show the existing train and double-decker bus symbols side by side, separated by a vertical divider, on the combined GO Bus / Rail filter button.
 - Preserve its single-toggle behaviour and selected/unselected palette. Reuse the existing bitmap cache and centre the compound symbol, scaling it down if the button becomes unusually narrow. Individual vehicle icons in departures and Journey remain unchanged; no additional sorting, filtering or database queries.

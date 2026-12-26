@@ -1,0 +1,1 @@
+Guided Exploration: blue hints in Departure Board identify services and subsequent stops moving closer to the selected destination. Direct services and existing bookmarks retain their colours. Potential interchanges are for exploration, not verified transfers. Reuses existing timetable queries and avoids extra sorting or GPS polling.

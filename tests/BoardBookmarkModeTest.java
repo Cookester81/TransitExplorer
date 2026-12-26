@@ -12,6 +12,9 @@ public final class BoardBookmarkModeTest {
         String[] downstream={"DRT","1915","Glenanna Southbound @ The Esplanade"};
         String[] otherProvider={"GO","1936","Different operator"};
         String[] address={"ADDRESS","1.0,2.0","Example address"};
+        check(BoardBookmarkMode.defaultRole(false)==start,"No origin: default to green");
+        check(BoardBookmarkMode.defaultRole(true)==gold,"Selected origin: default to gold");
+        check(BoardBookmarkMode.activeRole(false,stop)==stop,"Explicit red selection overrides automatic default");
         check(BoardBookmarkMode.activeRole(false,start)==start,"Green active");
         check(BoardBookmarkMode.activeRole(false,stop)==stop,"Red active");
         check(BoardBookmarkMode.activeRole(true,start)==gold,"Gold overrides Start");
