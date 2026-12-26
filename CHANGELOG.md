@@ -1,3 +1,6 @@
+## v0.71.98 — Arkhive Link Update
+- Update the Arkhive link in the voluntary support panel and README to the new Veilocity English website. No transit or journey logic changes.
+
 ## v0.71.97 — Route Search and Shared Timetable Settings
 - Search local GTFS route numbers, route names and destination headsigns (for example, 165, 165 Weston or 165 Mackenzie). Distinct green vehicle-route rows with a mode icon, route number, operator, direction/headsign and nearest boarding stop expand into actual departures. Stop and address results remain separate.
 - Search/Enter now performs local route and stop lookup. A separate Address action performs the online street-address lookup; routes cannot be assigned as endpoints.

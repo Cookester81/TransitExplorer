@@ -4,7 +4,7 @@
 
 **Explore public transport. Understand your connections. Chart your own journey.**
 
-**v0.71.97 | Android 13+ | Experimental release**
+**v0.71.98 | Android 13+ | Experimental release**
 
 [Download the illustrated PDF user guide](docs/TransitExplorer_User_Guide.pdf) · [Development history](CHANGELOG.md)
 
@@ -84,7 +84,7 @@ Transit Explorer GTA is independent and is not affiliated with, endorsed by, or 
 
 ## Manage data and troubleshoot
 
-**Installed version.** Open Settings to see the actual installed APK version below the heading. Diagnostics also reports it. Version 0.71.97 uses version code 369.
+**Installed version.** Open Settings to see the actual installed APK version below the heading. Diagnostics also reports it. Version 0.71.98 uses version code 370.
 
 **Backup and restore.** Open Settings > Transit Data & Backup. Create a complete backup ZIP and save it somewhere safe. Restore from Backup replaces applicable local data and preferences; keep a separate backup first. Progress is stage-specific. Allow sufficient storage and do not interrupt final commit. Backups are not encrypted and may contain private locations.
 
@@ -170,7 +170,7 @@ Copy the address into your Bitcoin wallet. Verify the address and network before
 
 Empowering Ideas Through Independent Development
 
-**My other projects:** [Arkhive](https://realityonairplanemode.github.io/Veilocity/index.html)
+**My other projects:** [Arkhive](https://truthunbent.github.io/veilocity/English/English.html)
 
 
 ## Project background
@@ -581,6 +581,9 @@ See [the device test checklist](docs/UNIFIED_BOARD_TEST_PLAN.md) for experimenta
 - Keep date/refresh, time window and two-hour navigation, and put Filters beside the three transport icons. Preserve the station-only Board stop/Nearby stops toggle.
 - Remove the Reset board text size button. Move both separate search fields to the bottom of the panel: route/destination/subsequent-stop search first, then stop/station/address search with its magnifier. Retain local stop matches, the actionable address-search prompt and keyboard Search/Enter.
 - Preserve the collapse/resize handle, five bookmark/Journey controls, shared result rows, existing filter behaviour, saved journeys and pinch-to-scale. Standard vertical scrolling remains available when screen space is limited.
+
+### v0.71.98 — Arkhive Link Update
+- Update the Arkhive link in the voluntary support panel and README to the new Veilocity English website. No transit or journey logic changes.
 
 ### v0.71.97 — Route Search and Shared Timetable Settings
 - Search local GTFS route numbers, route names and destination headsigns (for example, 165, 165 Weston or 165 Mackenzie). Distinct green vehicle-route rows with a mode icon, route number, operator, direction/headsign and nearest boarding stop expand into actual departures. Stop and address results remain separate.
