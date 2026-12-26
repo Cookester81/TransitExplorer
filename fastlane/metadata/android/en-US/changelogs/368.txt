@@ -1,0 +1,1 @@
+Tap an eligible subsequent stop to automatically select a yellow exploratory leg and open onward departures. Back undoes the temporary selection. Use the Journey icon and Keep to retain the explored path. Existing saved bookmarks and endpoint controls remain independent.

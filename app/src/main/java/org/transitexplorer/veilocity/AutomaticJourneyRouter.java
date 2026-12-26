@@ -89,13 +89,16 @@ final class AutomaticJourneyRouter {
 
     // Match the Departure Board's comparable-weekday rule only outside feed coverage.
     static LocalDate serviceDay(LocalDate request,LocalDate first,LocalDate last,boolean estimates){
+        return serviceDay(request,first,last,estimates,estimates);
+    }
+    static LocalDate serviceDay(LocalDate request,LocalDate first,LocalDate last,boolean future,boolean expired){
         if(first==null||last==null||first.isAfter(last))return null;
         LocalDate day=request;
         if(request.isBefore(first)){
-            if(!estimates)return null;
+            if(!future)return null;
             day=first.plusDays(Math.floorMod(request.getDayOfWeek().getValue()-first.getDayOfWeek().getValue(),7));
         } else if(request.isAfter(last)){
-            if(!estimates)return null;
+            if(!expired)return null;
             day=last.minusDays(Math.floorMod(last.getDayOfWeek().getValue()-request.getDayOfWeek().getValue(),7));
         }
         return day.isBefore(first)||day.isAfter(last)?null:day;

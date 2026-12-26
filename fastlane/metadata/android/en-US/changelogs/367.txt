@@ -1,0 +1,1 @@
+Add direct access to the Departure Board beside Journey on the home screen. Both buttons share the existing styling. Return to the home map when closing the direct board; all bookmarks and journey features are retained.

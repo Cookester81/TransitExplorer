@@ -20,7 +20,7 @@ final class AutomaticJourneyData {
     }
 
     static Prepared search(MainActivity app,String[] origin,String[] destination,LocalDateTime requested,
-                           Set<String> networks,int padding,boolean estimates,CancellationSignal cancel,
+                           Set<String> networks,int padding,boolean futureEstimates,boolean expiredEstimates,CancellationSignal cancel,
                            Consumer<String> progress)throws Exception {
         cancel.throwIfCanceled();
         double[] from=app.coords(origin),to=app.coords(destination);
@@ -71,8 +71,13 @@ final class AutomaticJourneyData {
             // Previous service day includes GTFS departures at 24:00 and later.
             for(LocalDate requestedDay=base.minusDays(1);!requestedDay.isAfter(lastDay);requestedDay=requestedDay.plusDays(1)){
                 cancel.throwIfCanceled();
-                LocalDate serviceDay=AutomaticJourneyRouter.serviceDay(requestedDay,first,last,estimates);
-                if(serviceDay==null){if(!requestedDay.isBefore(base))coverageWarnings.add(network+" unavailable for selected date");continue;}
+                LocalDate serviceDay=AutomaticJourneyRouter.serviceDay(requestedDay,first,last,futureEstimates,expiredEstimates);
+                if(!requestedDay.isBefore(base)){
+                    if(last!=null&&requestedDay.isAfter(last))coverageWarnings.add(network+" timetable expired "+last+(serviceDay==null?" (excluded)":" (estimated from "+serviceDay+")"));
+                    else if(first!=null&&requestedDay.isBefore(first))coverageWarnings.add(network+" timetable starts "+first+(serviceDay==null?" (excluded)":" (estimated from "+serviceDay+")"));
+                    else if(serviceDay==null)coverageWarnings.add(network+" has no usable timetable for selected date");
+                }
+                if(serviceDay==null)continue;
                 boolean estimated=!serviceDay.equals(requestedDay);
                 long midnight=requestedDay.toEpochDay()*86400;
                 long low=Math.max(0,earliest-midnight),high=latest-midnight;
@@ -121,7 +126,12 @@ final class AutomaticJourneyData {
                 earliest,latest,AutomaticJourneyRouter.MAX_LEGS,cancel::throwIfCanceled);
         if(result==null){
             String explanation="No connected journey found within six hours and the "+padding+" km search boundary. Try another departure time, widen the boundary, or update your transit data.";
-            if(!coverageWarnings.isEmpty())explanation+="\n\n"+String.join("\n",coverageWarnings)+(estimates?"":"\nEnable timetable estimates only if you can verify the services.");
+            if(!coverageWarnings.isEmpty())explanation+="\n\n"+String.join("\n",coverageWarnings)+"\nUpdate expired feeds or enable estimates only if you can verify the services.";
+            int boardable=0,alightable=0;
+            for(AutomaticJourneyRouter.Stop stop:stops){if(JourneyConnections.distance(startPoint,stop.location)<=AutomaticJourneyRouter.RADIUS)boardable++;if(JourneyConnections.distance(endPoint,stop.location)<=AutomaticJourneyRouter.RADIUS)alightable++;}
+            explanation+="\n\nImported stops within 500 m: Start "+boardable+", Stop "+alightable+". Candidate scheduled trips: "+trips.size()+".";
+            if(boardable==0||alightable==0)explanation+=" Select a nearby transit stop and try again.";
+            app.diag("AUTO CHART no connection startStops="+boardable+" endStops="+alightable+" trips="+trips.size()+" "+coverageWarnings);
             return new Prepared(null,explanation);
         }
         progress.accept("Preparing the journey map and stop list…");

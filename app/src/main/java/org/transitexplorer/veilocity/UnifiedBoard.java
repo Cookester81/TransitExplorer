@@ -32,14 +32,16 @@ final class UnifiedBoard extends Dialog {
     private final boolean[] confirmingLeave={false};
     private boolean searchMode, forceNearbySearch, suppressQuery, stationLoaded, stationDirty, searchDirty;
     private int stationScroll, searchScroll;
-    private static final String LOCAL_SEARCH_RETRY="No matching transit stops found. Try search";
+    private static final String LOCAL_SEARCH_RETRY="No matching routes or stops. Search address";
     private String searchStatus="Nearby stops", lastStartKey="", lastStopKey="";
     private LinearLayout stationBody, resultHost, stationHeaderMarks;
     private Button stationSearchButton;
-    private TextView endpointStatus;
+    private TextView endpointStatus, stationSubtitle;
     private final MainActivity.BoardFilter settings = new MainActivity.BoardFilter();
     private final LinkedHashMap<String, StopEntry> entries = new LinkedHashMap<>();
     private final ArrayList<Result> matches = new ArrayList<>();
+    private final ArrayList<RouteResult> routeMatches=new ArrayList<>();
+    private final LinkedHashMap<String,RouteEntry> routeEntries=new LinkedHashMap<>();
     private final String[] directions = {"All", "↑ N", "↓ S", "← W", "→ E"};
     private final String[] directionLabels = {"All", "North", "South", "West", "East"};
     private LocalDateTime window = LocalDateTime.now(ZoneId.of("America/Toronto")).withSecond(0).withNano(0);
@@ -57,9 +59,12 @@ final class UnifiedBoard extends Dialog {
     private final Runnable lookupParentBookmarks=this::loadParentBookmarks;
     private final SharedPreferences.OnSharedPreferenceChangeListener departureMarkListener=(preferences,key)->{
         if("departureMarks".equals(key)&&!this.disposed){
-            savedDepartureMarks=new HashSet<>(preferences.getStringSet("departureMarks",Collections.emptySet()));
+            savedDepartureMarks=currentDepartureMarks();
             refreshStackedIndicators();
+            for(RouteEntry entry:routeEntries.values())entry.filter.refreshExplorationRows();
             requestParentBookmarks();
+        }else if("chartedJourney".equals(key)&&!this.disposed){
+            refreshDepartureBookmarkRows();
         }
     };
     private int endpoint = 9, generation = 0;
@@ -79,7 +84,7 @@ final class UnifiedBoard extends Dialog {
         super(activity, R.style.TransitTheme);
         a = activity;
         prefs = a.getPreferences(0);
-        savedDepartureMarks=new HashSet<>(prefs.getStringSet("departureMarks",Collections.emptySet()));
+        savedDepartureMarks=a.visibleDepartureMarks();
         stationStop=stop==null?null:stop.clone();
         if(stationStop!=null&&(stationStop[2]==null||stationStop[2].trim().isEmpty())){
             stationStop[2]=a.chartName(stationStop[0],stationStop[1]);
@@ -145,7 +150,7 @@ final class UnifiedBoard extends Dialog {
         TextView boardHeading=a.digitalBoardLabel(stationStop==null?"DEPARTURE BOARD":stationStop[2],a.screenTitleColor(),23);
         boardHeading.setAccessibilityHeading(true);
         titles.addView(boardHeading);
-        if(stationStop!=null)titles.addView(a.boardLabel(settings.browsing?"Explore Area • Scheduled departures":"Scheduled departures",0xffcccccc,13));
+        if(stationStop!=null){stationSubtitle=a.boardLabel("",0xffcccccc,13);titles.addView(stationSubtitle);updateExplorationStatus();}
         title.addView(titles,new LinearLayout.LayoutParams(0,-2,1));
         if(stationStop!=null){
             stationHeaderMarks=new LinearLayout(a);stationHeaderMarks.setGravity(Gravity.CENTER_VERTICAL);
@@ -197,10 +202,10 @@ final class UnifiedBoard extends Dialog {
         clear.setTooltipText("Clear all bookmarks");
         flags.addView(clear, new LinearLayout.LayoutParams(dp(48),dp(48)));
         clear.setOnClickListener(v -> confirmClearAllBookmarks());
-        ImageButton journey=a.resultMapButton("Journey",()->{hideKeyboard();leaveBoards(true);});
+        ImageButton journey=a.resultMapButton("Journey",()->{hideKeyboard();leaveBoards(true,true);});
         journey.setImageResource(R.drawable.ic_journey_route);
-        journey.setContentDescription("Open current journey");
-        journey.setTooltipText("Journey");
+        journey.setContentDescription("Keep explored legs and open Journey");
+        journey.setTooltipText("Keep explored legs and open Journey");
         flags.addView(journey,new LinearLayout.LayoutParams(dp(48),dp(48)));
         endpointStatus=a.boardLabel("",0xffe6dda3,12);
         panel.addView(endpointStatus,new LinearLayout.LayoutParams(-1,-2));
@@ -233,7 +238,9 @@ final class UnifiedBoard extends Dialog {
             pauseFollow();
             stationBody.setTag(null);settings.collapseRows.clear();settings.bookmarkRows.clear();
             for (StopEntry entry : entries.values()) entry.invalidate();
+            for(RouteEntry entry:routeEntries.values())entry.invalidate();
             a.activeDepartureBoards.remove(this);
+            a.discardExplorationBookmark(this);
             if(a.activeDepartureBoards.isEmpty()&&!a.isDestroyed()&&!a.isFinishing()&&!a.worker.isShutdown())
                 a.fitJourneyOnClose();
         });
@@ -241,7 +248,7 @@ final class UnifiedBoard extends Dialog {
         prefs.registerOnSharedPreferenceChangeListener(departureMarkListener);
         a.activeDepartureBoards.add(this);
         panel.getViewTreeObserver().addOnWindowFocusChangeListener(focused->{
-            if(focused&&!disposed)syncExternalEndpoints();
+            if(focused&&!disposed){syncExternalEndpoints();syncEstimatePreferences();}
         });
         Window win = getWindow();
         if (win != null) {
@@ -256,11 +263,34 @@ final class UnifiedBoard extends Dialog {
 
     @Override public void onBackPressed(){
         if(stationStop!=null&&searchMode){restoreStation();return;}
-        if(a.activeDepartureBoards.indexOf(this)>0){dismiss();return;}
+        if(a.activeDepartureBoards.indexOf(this)>0){a.discardExplorationBookmark(this);dismiss();return;}
         leaveBoards(journeyOrigin);
     }
-    private void leaveBoards(boolean toJourney){
-        a.confirmBoardLeave(this,confirmingLeave,()->a.exitDepartureBoards(toJourney));
+    private void leaveBoards(boolean toJourney){leaveBoards(toJourney,false);}
+    private void leaveBoards(boolean toJourney,boolean keepExplored){
+        a.confirmBoardLeave(this,confirmingLeave,keepExplored,()->{
+            if(!keepExplored||a.commitExplorationBookmarks())a.exitDepartureBoards(toJourney);
+        });
+    }
+    private Set<String> currentDepartureMarks(){return a.visibleDepartureMarks();}
+    private void updateExplorationStatus(){
+        if(stationSubtitle==null)return;
+        boolean selected=a.explorationBookmarks.containsScope(this);
+        stationSubtitle.setText(selected?"Selected stop • Back to undo":settings.browsing?"Explore Area • Scheduled departures":"Scheduled departures");
+        android.graphics.drawable.Drawable icon=selected?a.bookmarkIcon(true,0xffe6c454):null;
+        if(icon!=null)icon.setBounds(0,0,dp(16),dp(16));
+        stationSubtitle.setCompoundDrawablesRelative(icon,null,null,null);
+        stationSubtitle.setCompoundDrawablePadding(dp(4));
+    }
+    void refreshExplorationBookmarks(){
+        if(disposed)return;
+        updateExplorationStatus();
+        savedDepartureMarks=a.visibleDepartureMarks();
+        refreshStackedIndicators();
+        settings.refreshExplorationRows();
+        for(StopEntry entry:entries.values())entry.filter.refreshExplorationRows();
+        for(RouteEntry entry:routeEntries.values())entry.filter.refreshExplorationRows();
+        requestParentBookmarks();
     }
     void pauseFollow(){
         followLocation=false;a.handler.removeCallbacks(gpsTick);
@@ -295,19 +325,21 @@ final class UnifiedBoard extends Dialog {
     private void makeJourneySearch(LinearLayout controls) {
         query = new EditText(a);
         query.setSingleLine(true); query.setTextSize(17);query.setMinimumHeight(dp(48));
-        query.setHint("Search stop, station or address");
+        query.setHint("Route, stop, station or address");
         query.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
         // Keep the explicit address lookup inside the search row. Typing
         // continues to search the imported transit stops below.
         LinearLayout searchLine=row(controls);
         searchLine.addView(query,new LinearLayout.LayoutParams(0,-2,1));
-        ImageButton searchIcon=a.resultMapButton("Search address",this::searchAddress);
+        ImageButton searchIcon=a.resultMapButton("Search routes and stops",()->{hideKeyboard();searchStops();});
         searchIcon.setImageResource(R.drawable.ic_search_address);
         searchLine.addView(searchIcon,new LinearLayout.LayoutParams(dp(48),dp(48)));
+        Button address=a.roundedButton();address.setText("Address");address.setTextSize(12);address.setMinWidth(0);address.setMinimumWidth(0);address.setPadding(dp(6),0,dp(6),0);address.setContentDescription("Look up street address online");address.setOnClickListener(v->searchAddress());searchLine.addView(address,new LinearLayout.LayoutParams(-2,dp(48)));
         query.addTextChangedListener(new TextWatcher() {
             public void beforeTextChanged(CharSequence s,int start,int count,int after) {}
             public void onTextChanged(CharSequence s,int start,int before,int count) {
                 if(suppressQuery)return;
+                if(!routeMatches.isEmpty()){routeMatches.clear();renderMatches();}
                 generation++; cancelStopSearch();cancelDirections();
                 a.handler.removeCallbacks(lookup);
                 if(stationStop!=null&&s.toString().trim().isEmpty()&&!forceNearbySearch){restoreStation();return;}
@@ -324,7 +356,7 @@ final class UnifiedBoard extends Dialog {
             if(handleSearchEnter(event))return true;
             if(action==EditorInfo.IME_ACTION_SEARCH || action==EditorInfo.IME_ACTION_GO ||
                     action==EditorInfo.IME_ACTION_DONE) {
-                searchAddress(); return true;
+                hideKeyboard();searchStops(); return true;
             }
             return false;
         });
@@ -343,8 +375,8 @@ final class UnifiedBoard extends Dialog {
         if(event==null || (event.getKeyCode()!=KeyEvent.KEYCODE_ENTER &&
                 event.getKeyCode()!=KeyEvent.KEYCODE_NUMPAD_ENTER))return false;
         // Consume both key phases and ignore held-key repeats, so a single
-        // physical Enter press produces one address request.
-        if(event.getAction()==KeyEvent.ACTION_DOWN && event.getRepeatCount()==0)searchAddress();
+        // physical Enter press produces one local transit search.
+        if(event.getAction()==KeyEvent.ACTION_DOWN && event.getRepeatCount()==0){hideKeyboard();searchStops();}
         return true;
     }
 
@@ -409,7 +441,12 @@ final class UnifiedBoard extends Dialog {
                 +(window.toLocalDate().equals(window.plusHours(2).toLocalDate())?"":" (+1d)"));
         updateCompassButtons();
     }
+    private void syncEstimatePreferences(){
+        boolean future=prefs.getBoolean("futureFallback",true),expired=prefs.getBoolean("expiredFallback",true);
+        if(future!=settings.futureFallback||expired!=settings.expiredFallback){settings.futureFallback=future;settings.expiredFallback=expired;reloadOpenBoards();}
+    }
     private void filterDialog() {
+        syncEstimatePreferences();
         String[] labels={"Nearby subway (500 m)","Future timetable estimates","Expired timetable estimates",
                 "Highlighted departures only","Follow current location","All Transport"};
         boolean[] values={settings.nearbySubway,settings.futureFallback,settings.expiredFallback,
@@ -429,7 +466,7 @@ final class UnifiedBoard extends Dialog {
             .setNeutralButton("Clear highlights",(d,w)->new AlertDialog.Builder(a)
                 .setTitle("Clear all highlighted departures?")
                 .setPositiveButton("Clear",(confirm,n)->{
-                    a.autoGpsMark="";prefs.edit().remove("departureMarks").apply();
+                    a.clearExplorationBookmarks();a.autoGpsMark="";prefs.edit().remove("departureMarks").apply();
                     a.saveChart(new JSONArray());reloadOpenBoards();
                 }).setNegativeButton("Cancel",null).show())
             .setNegativeButton("Cancel",null).show();
@@ -464,7 +501,7 @@ final class UnifiedBoard extends Dialog {
         resultHeader.setClickable(retry);
         resultHeader.setFocusable(retry);
         resultHeader.setMinimumHeight(retry?dp(48):0);
-        resultHeader.setContentDescription(retry?"No matching transit stops found. Try address search":null);
+        resultHeader.setContentDescription(retry?"No matching routes or stops. Search address":null);
         resultHeader.setTooltipText(retry?"Search address":null);
     }
     private void updateSearchButton(){
@@ -539,6 +576,7 @@ final class UnifiedBoard extends Dialog {
         selectDefaultBookmarkMode();
         if(searchMode)renderMatches();
         if(endChanged||startAvailabilityChanged)reloadOpenBoards();
+        if(startChanged&&searchMode&&!onlineResults&&RouteSearch.parse(query.getText().toString())!=null)searchStops();
     }
 
     // Successful endpoint assignments (including drag/drop) advance back
@@ -576,8 +614,8 @@ final class UnifiedBoard extends Dialog {
         red.setSelected(stopSelected);
         gold.setContentDescription("Gold departure bookmark; select or drag onto a scheduled departure"
                 +(departureBookmarkMode?"; selected":""));
-        query.setHint(departureBookmarkMode?"Search stop, station or address":
-                endpoint==9?"Search Start stop, station or address":"Search Stop, station or address");
+        query.setHint(departureBookmarkMode?"Route, stop or station":
+                endpoint==9?"Start: route, stop or station":"Stop: route, stop or station");
     }
     private void refreshBookmarkMode(){
         updateEndpointPresentation();
@@ -588,6 +626,7 @@ final class UnifiedBoard extends Dialog {
     private void refreshDepartureBookmarkRows(){
         settings.refreshBookmarkRows();
         for(StopEntry entry:entries.values())entry.filter.refreshBookmarkRows();
+        for(RouteEntry entry:routeEntries.values())entry.filter.refreshBookmarkRows();
     }
     private void refreshStackedIndicators(){
         if(!departureBookmarkMode)return;
@@ -688,6 +727,7 @@ final class UnifiedBoard extends Dialog {
         selectDefaultBookmarkMode();
         if(searchMode){renderMatches();scroll.post(()->scroll.scrollTo(0,0));}
         if(role==8||hadStart!=(a.start!=null))reloadOpenBoards();
+        if(role==9&&searchMode&&RouteSearch.parse(query.getText().toString())!=null&&!onlineResults)searchStops();
     }
     private void confirmClearAllBookmarks(){
         new AlertDialog.Builder(a).setTitle("Clear all bookmarks?")
@@ -703,6 +743,7 @@ final class UnifiedBoard extends Dialog {
         for(Dialog board:new ArrayList<>(a.activeDepartureBoards)){
             if(board instanceof UnifiedBoard)((UnifiedBoard)board).cancelPendingAutoBookmark();
         }
+        a.clearExplorationBookmarks();
         a.autoGpsMark="";
         a.clearEndpointMarkersNow();
         a.start=null;a.destination=null;a.mapWaypoints.clear();a.lastStop=null;
@@ -731,6 +772,111 @@ final class UnifiedBoard extends Dialog {
         Result(String[] stop,double distance){this.stop=stop;this.distance=distance;}
         String key(){return stop[0]+"|"+stop[1];}
     }
+    private static final class RouteResult {
+        final String feed,id,number,name,type,head,qualifier,anchorName;
+        final List<RouteSearch.Platform> platforms;
+        RouteResult(String feed,String id,String number,String name,String type,String head,String qualifier,String anchorName,List<RouteSearch.Platform> platforms){
+            this.feed=feed;this.id=id;this.number=number;this.name=name;this.type=type;this.head=head;this.qualifier=qualifier;this.anchorName=anchorName;this.platforms=platforms;
+        }
+        String key(){return feed+"|"+id+"|"+head;}
+        double distance(){return platforms.isEmpty()?Double.POSITIVE_INFINITY:platforms.get(0).distance;}
+    }
+    private static final class RouteHead {
+        final List<RouteSearch.Platform> platforms=new ArrayList<>();
+        boolean stopMatch;
+    }
+    private List<RouteResult> findRoutes(RouteSearch.Query q,int selectedModes,String[] anchor,double[] gps,CancellationSignal signal){
+        double[] anchorPoint=anchor==null?null:a.coords(anchor);
+        boolean anchored=JourneyConnections.validPosition(anchorPoint);
+        double[] point=anchored?anchorPoint:gps;
+        String anchorName=anchored?anchor[2]:"current location";
+        ArrayList<RouteResult> found=new ArrayList<>();
+        try(Cursor route=a.feed.getReadableDatabase().rawQuery(RouteSearch.ROUTES_SQL,new String[]{q.number+"%"},signal)){
+            while(route.moveToNext()){
+                signal.throwIfCanceled();
+                String net=route.getString(0),id=route.getString(1),number=route.getString(2),name=route.getString(3),type=route.getString(4);
+                if(!a.enabled(net)||!q.matchesNumber(number)||!BoardTransportMode.matches(selectedModes,BoardTransportMode.routeBit(type,net,number)))continue;
+                Map<String,RouteHead> heads=new TreeMap<>();
+                try(Cursor calls=a.feed.getReadableDatabase().rawQuery(RouteSearch.CALLS_SQL,new String[]{net,id},signal)){
+                    while(calls.moveToNext()){
+                        signal.throwIfCanceled();
+                        String head=calls.getString(0)==null?"":calls.getString(0),stopName=calls.getString(2);
+                        RouteHead group=heads.computeIfAbsent(head,k->new RouteHead());
+                        group.stopMatch|=RouteSearch.matches(stopName,q.qualifier);
+                        if(calls.getInt(5)!=1||!JourneyConnections.validPosition(point))continue;
+                        try{
+                            double[] xy={Double.parseDouble(calls.getString(3)),Double.parseDouble(calls.getString(4))};
+                            if(JourneyConnections.validPosition(xy))group.platforms.add(new RouteSearch.Platform(net,calls.getString(1),stopName,a.metres(point,xy)));
+                        }catch(RuntimeException invalid){}
+                    }
+                }
+                boolean nameMatch=RouteSearch.matches(name,q.qualifier);
+                for(Map.Entry<String,RouteHead> entry:heads.entrySet()){
+                    String head=entry.getKey();RouteHead group=entry.getValue();
+                    boolean headMatch=RouteSearch.matches(head,q.qualifier);
+                    if(!nameMatch&&!headMatch&&!group.stopMatch)continue;
+                    found.add(new RouteResult(net,id,number,name,type,head,nameMatch||headMatch?"":q.qualifier,anchorName,RouteSearch.nearby(group.platforms)));
+                }
+            }
+        }
+        found.sort(Comparator.comparingDouble(RouteResult::distance).thenComparing(r->r.feed).thenComparing(r->r.number).thenComparing(r->r.head));
+        return found.size()>30?new ArrayList<>(found.subList(0,30)):found;
+    }
+    private void renderRouteResults(){
+        if(routeMatches.isEmpty())return;
+        results.addView(a.boardLabel("TRANSIT ROUTES",RouteSearch.TEXT,14));
+        for(RouteResult result:routeMatches){
+            RouteEntry entry=routeEntries.get(result.key());
+            // Replace only when search anchor, direction group or platforms actually changed.
+            String signature=result.qualifier+"|"+result.anchorName+"|"+Math.round(result.distance())+"|"+result.platforms.stream().map(p->p.stop[1]).collect(java.util.stream.Collectors.joining(","));
+            if(entry==null||!entry.signature.equals(signature)){
+                if(entry!=null)entry.invalidate();
+                entry=new RouteEntry(result,signature);routeEntries.put(result.key(),entry);
+            }
+            results.addView(entry.view,new LinearLayout.LayoutParams(-1,-2));
+        }
+    }
+    private final class RouteEntry {
+        final RouteResult route;final String signature;
+        final LinearLayout view=column(),details=column();
+        final TextView plus=a.boardExpansionButton("route departures");
+        final MainActivity.BoardFilter filter=new MainActivity.BoardFilter();
+        boolean expanded,loaded;
+        RouteEntry(RouteResult route,String signature){
+            this.route=route;this.signature=signature;
+            LinearLayout line=row(view);line.setMinimumHeight(dp(64));line.setPadding(0,dp(6),dp(6),dp(6));
+            line.setBackground(a.supportShape(0xff23483e,0xff477c6a,10));
+            line.addView(plus,new LinearLayout.LayoutParams(dp(40),dp(48)));
+            View vehicle=a.transportView(route.type,route.feed,route.number);line.addView(vehicle,a.departureGlyphLayout(vehicle,false));
+            LinearLayout labels=column();line.addView(labels,new LinearLayout.LayoutParams(0,-2,1));
+            String mode=BoardTransportMode.modeName(route.type,route.feed,route.number);
+            TextView badge=a.boardLabel(mode.toUpperCase(Locale.ROOT)+" "+route.number+" · "+MainActivity.operatorName(route.feed),RouteSearch.TEXT,14);
+            labels.addView(badge);labels.addView(a.boardLabel(route.head.isEmpty()?route.name:route.head,0xffffffff,16));
+            String nearest=route.platforms.isEmpty()?"Select Start or enable location to find boarding stops":
+                "From "+route.platforms.get(0).stop[2]+" · "+a.remainingDistance(route.distance())+" from "+route.anchorName;
+            labels.addView(a.boardLabel(nearest,0xffc5efdc,12));
+            view.addView(details,new LinearLayout.LayoutParams(-1,-2));details.setVisibility(View.GONE);
+            View divider=new View(a);divider.setBackgroundColor(0xff444444);view.addView(divider,new LinearLayout.LayoutParams(-1,dp(4)));
+            View.OnClickListener toggle=v->{expanded=!expanded;details.setVisibility(expanded?View.VISIBLE:View.GONE);a.setBoardExpansion(plus,expanded,"route departures");if(expanded&&!loaded)load();};
+            plus.setOnClickListener(toggle);line.setOnClickListener(toggle);line.setContentDescription(mode+" route "+route.number+" "+route.head+"; expand departures");
+            line.setFocusable(true);
+        }
+        void load(){
+            if(route.platforms.isEmpty()){details.removeAllViews();details.addView(a.boardLabel("No boarding location available. Select Start or enable location.",0xffdddddd,14));loaded=true;return;}
+            filter.owner=UnifiedBoard.this;filter.endpointDrop=settings.endpointDrop;filter.bookmarkRole=settings.bookmarkRole;
+            filter.endpointToggle=settings.endpointToggle;filter.selectDepartureBookmark=settings.selectDepartureBookmark;
+            filter.browsing=settings.browsing;filter.periodic=loaded;filter.modes.clear();filter.modes.addAll(settings.modes);
+            filter.direction=settings.direction;filter.only=settings.only;filter.nearbySubway=settings.nearbySubway;
+            filter.futureFallback=settings.futureFallback;filter.expiredFallback=settings.expiredFallback;
+            filter.routeId=route.id;filter.routeHead=route.head;filter.routeQualifier=route.qualifier;
+            ArrayList<String[]> platforms=new ArrayList<>();for(RouteSearch.Platform p:route.platforms)platforms.add(p.stop);
+            filter.routePlatforms=platforms;loaded=true;
+            a.explorerDepartures(platforms.get(0),details,window,7200,filter);
+        }
+        void reset(){expanded=false;loaded=false;details.setVisibility(View.GONE);a.setBoardExpansion(plus,false,"route departures");invalidate();}
+        void invalidate(){loaded=false;details.setTag(null);details.removeAllViews();filter.collapseRows.clear();filter.bookmarkRows.clear();filter.expanded.clear();}
+    }
+
     private void cancelStopSearch(){
         if(stopSearchSignal!=null)stopSearchSignal.cancel();
         stopSearchSignal=null;
@@ -755,16 +901,20 @@ final class UnifiedBoard extends Dialog {
         final double[] location=here();
         if(nearby&&location==null){
             setSearchStatus(a.locationGranted()?"Waiting for current location…":"Enable location or search for a stop");
-            matches.clear();renderMatches();
+            matches.clear();routeMatches.clear();renderMatches();
             a.handler.postDelayed(lookup,2000);return;
         }
-        setSearchStatus(nearby?"Searching nearby stops…":"Searching transit stops…");
+        setSearchStatus(nearby?"Searching nearby stops…":"Searching routes and stops…");
+        final String[] anchor=stationStop!=null?stationStop:a.start;
         final CancellationSignal searchSignal=new CancellationSignal();stopSearchSignal=searchSignal;
         a.worker.execute(()->{
             ArrayList<Result> rows=new ArrayList<>();
+            ArrayList<RouteResult> routes=new ArrayList<>();
             String error=null;
             boolean modeExcluded=false;
             try{
+                RouteSearch.Query routeQuery=RouteSearch.parse(term);
+                if(routeQuery!=null)routes.addAll(findRoutes(routeQuery,selectedModes,anchor,location,searchSignal));
                 String geo="";
                 String[] args=new String[0];
                 if(nearby){
@@ -820,9 +970,9 @@ final class UnifiedBoard extends Dialog {
             a.runOnUiThread(()->{
                 if(disposed||token!=generation||!searchMode||searchSignal.isCanceled())return;
                 if(stopSearchSignal==searchSignal)stopSearchSignal=null;
-                matches.clear();matches.addAll(rows);
-                setSearchStatus(failure!=null?"Stop search failed":rows.isEmpty()?(nearby?(excluded?"No nearby stops match the selected transport modes":""):LOCAL_SEARCH_RETRY):
-                        nearby?"Nearby stops":"Stop search results");
+                matches.clear();matches.addAll(rows);routeMatches.clear();routeMatches.addAll(routes);
+                setSearchStatus(failure!=null?"Transit search failed":rows.isEmpty()&&routes.isEmpty()?(nearby?(excluded?"No nearby stops match the selected transport modes":""):LOCAL_SEARCH_RETRY):
+                        nearby?"Nearby stops":routes.isEmpty()?"Stop search results":"Transit search results");
                 renderMatches();
             });
         });
@@ -834,10 +984,11 @@ final class UnifiedBoard extends Dialog {
         hideKeyboard();cancelStopSearch();cancelDirections();a.handler.removeCallbacks(lookup);
         final int token=++generation;
         onlineResults=true;
+        if(!routeMatches.isEmpty()){routeMatches.clear();renderMatches();}
         setSearchStatus("Looking up address…");
         a.address(endpoint,term,found->{
             if(disposed||token!=generation||!searchMode)return;
-            matches.clear();
+            matches.clear();routeMatches.clear();
             for(String[] stop:found)matches.add(new Result(stop,Double.POSITIVE_INFINITY));
             setSearchStatus(found.isEmpty()?"No matching addresses":"Address results");
             renderMatches();
@@ -850,6 +1001,7 @@ final class UnifiedBoard extends Dialog {
             if(!entry.matchesTransport())entry.resetExpansion();
             else entry.invalidateDepartureContent();
         }
+        for(RouteEntry entry:routeEntries.values())entry.reset();
         if(stationStop!=null)stationLoaded=false;
         applyDirectionVisibility();
         if(searchMode&&!onlineResults)searchStops();
@@ -908,6 +1060,7 @@ final class UnifiedBoard extends Dialog {
         // search rows and each row's nested departure expansion keys.
         settings.collapseExpanded();
         for(StopEntry entry:entries.values())entry.resetExpansion();
+        for(RouteEntry entry:routeEntries.values())entry.reset();
     }
 
     private void loadDirections() {
@@ -959,7 +1112,7 @@ final class UnifiedBoard extends Dialog {
         if(pinnedResultsHeading!=null)pinnedResultsHeading.setVisibility(pinnedVisible?View.VISIBLE:View.GONE);
         if(regularResultsHeading!=null)regularResultsHeading.setVisibility(regularVisible?View.VISIBLE:View.GONE);
         if(directionNotice!=null){
-            boolean empty=!CompassFilter.ALL.equals(settings.direction)&&transportVisible&&!pinnedVisible&&!regularVisible;
+            boolean empty=routeMatches.isEmpty()&&!CompassFilter.ALL.equals(settings.direction)&&transportVisible&&!pinnedVisible&&!regularVisible;
             directionNotice.setVisibility(empty?View.VISIBLE:View.GONE);
             if(empty)directionNotice.setText(pending?"Checking stop directions…":"No stops match "+settings.direction+" in these results");
         }
@@ -981,12 +1134,16 @@ final class UnifiedBoard extends Dialog {
             if(!ordered.containsKey(key)){StopEntry entry=entries.remove(key);entry.invalidate();}
         }
         results.removeAllViews();
+        LinkedHashSet<String> routeKeys=new LinkedHashSet<>();
+        for(RouteResult route:routeMatches)routeKeys.add(route.key());
+        for(String key:new ArrayList<>(routeEntries.keySet()))if(!routeKeys.contains(key))routeEntries.remove(key).invalidate();
         pinnedResultsHeading=null;regularResultsHeading=null;
+        renderRouteResults();
         boolean pinnedHeading=false,regularHeading=false;
         for(Result result:ordered.values()){
             boolean pinned=a.pickerSame(result.stop,a.start)||a.pickerSame(result.stop,a.destination);
             if(pinned&&!pinnedHeading){pinnedResultsHeading=a.boardLabel("BOOKMARKED RESULTS",0xffffae50,14);results.addView(pinnedResultsHeading);pinnedHeading=true;}
-            if(!pinned&&!regularHeading){regularResultsHeading=a.boardLabel("RESULTS",0xffcccccc,14);results.addView(regularResultsHeading);regularHeading=true;}
+            if(!pinned&&!regularHeading){regularResultsHeading=a.boardLabel("STOPS / ADDRESSES",0xffcccccc,14);results.addView(regularResultsHeading);regularHeading=true;}
             StopEntry entry=entries.get(result.key());
             if(entry==null){entry=new StopEntry(result);entries.put(result.key(),entry);}
             else entry.updateData(result);
@@ -1011,6 +1168,7 @@ final class UnifiedBoard extends Dialog {
             if(entry.expanded&&entry.matchesTransport())entry.load();
             else entry.invalidateDepartureContent();
         }
+        for(RouteEntry entry:routeEntries.values())if(entry.expanded)entry.load();else entry.invalidate();
     }
 
     private final class StopEntry {

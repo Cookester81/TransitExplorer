@@ -1,3 +1,22 @@
+## v0.71.97 — Route Search and Shared Timetable Settings
+- Search local GTFS route numbers, route names and destination headsigns (for example, 165, 165 Weston or 165 Mackenzie). Distinct green vehicle-route rows with a mode icon, route number, operator, direction/headsign and nearest boarding stop expand into actual departures. Stop and address results remain separate.
+- Search/Enter now performs local route and stop lookup. A separate Address action performs the online street-address lookup; routes cannot be assigned as endpoints.
+- Route results use the selected board stop or Start, otherwise GPS, to find eligible boarding platforms; closer platforms take priority, and farther candidates show their distance. Respect selected network, transport, date/time, direction and estimate filters. Reuse existing direct-to-destination grouping, maps, gold bookmarks and reversible stop selections.
+- Expand the terminal/station platform grouping to a 500 m area across enabled feeds (ordinary roadside stops retain 150 m grouping). Preserve the 500 m automatic Chart/connection validation tolerance rather than silently accepting a longer walk.
+- Share independent future and expired timetable estimate settings between Departure Board and automatic Chart. Show the relevant feed dates and candidate counts when Chart finds no connection; estimated services remain marked and must be verified, especially on holidays.
+- Add local route search, feed/headsign isolation, pickup restrictions and a synthetic Pioneer Village–YRT 165 regression fixture. Android compilation and device testing remain pending.
+
+## v0.71.96 — Reversible Stop Bookmarks
+- Display yellow bookmark icons beside eligible subsequent stops in departure mode. Tap a stop or its yellow bookmark to select that alighting point and open its onward board, without first bookmarking the departure.
+- Keep automatic exploratory legs in memory, scoped to the onward board. Android Back removes that board's selection and restores any previous alighting choice; closing the board stack discards unconfirmed exploratory legs. A selected-stop indicator in the onward board header identifies the temporary selection.
+- Use the Journey icon and confirm Keep to merge the explored legs and departure marks into the active Journey. Existing manually saved departures/legs remain intact unless the user explicitly unmarks them or confirms a different alighting choice for the same departure. Green/red endpoint controls and map browsing remain independent.
+- Reuse the already loaded scheduled stop list for each leg, with no new stop-list query or routing search. Preserve timetable estimate warnings and exclude boarding-only, restricted and invalid-time stops from automatic leg creation.
+
+## v0.71.95 — Home Departure Board Shortcut
+- Add a Departure Board button to the left of Journey in a single home-screen row, with equal-width rounded controls.
+- Open the existing nearby departure board directly, using the current data, filters and bookmarks. Closing this board returns to the map; Journey > New retains its Journey return behavior.
+- Preserve guided exploration, automatic bookmark mode, manual and on-demand charting, and map controls. No new background searches or GPS polling.
+
 ## v0.71.94 — Automatic Bookmark Mode
 - Default the unified Departure Board to green Start when no origin exists, and to gold departure bookmarks once Start is assigned, including when opening a nested board or returning after an endpoint change.
 - Keep green and red flags manually selectable and draggable. Once an endpoint is placed, return to the default; clearing Start or clearing all bookmarks restores green. No departure is automatically bookmarked merely by switching modes.
