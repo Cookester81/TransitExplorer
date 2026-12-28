@@ -27,6 +27,7 @@ final class UnifiedBoard extends Dialog {
     private final MainActivity a;
     private final SharedPreferences prefs;
     private final String[] stationStop;
+    private final DepartureFavourite favourite;
     private final long incoming;
     private final boolean journeyOrigin;
     private final boolean[] confirmingLeave={false};
@@ -81,7 +82,13 @@ final class UnifiedBoard extends Dialog {
 
     UnifiedBoard(MainActivity activity,String[] stop,long incomingTime,boolean fromJourney,
                  boolean browsing,boolean live,String heading,boolean autoBookmark) {
+        this(activity,stop,incomingTime,fromJourney,browsing,live,heading,autoBookmark,null);
+    }
+
+    UnifiedBoard(MainActivity activity,String[] stop,long incomingTime,boolean fromJourney,
+                 boolean browsing,boolean live,String heading,boolean autoBookmark,DepartureFavourite favourite) {
         super(activity, R.style.TransitTheme);
+        this.favourite=favourite;
         a = activity;
         prefs = a.getPreferences(0);
         savedDepartureMarks=a.visibleDepartureMarks();
@@ -102,6 +109,12 @@ final class UnifiedBoard extends Dialog {
         settings.live=live;
         settings.browsing=browsing;
         settings.autoBookmark=autoBookmark;
+        if(favourite!=null&&!favourite.isStation()){
+            settings.routeId=favourite.routeId;
+            settings.routeHead=favourite.head;
+            settings.routePlatforms=Collections.singletonList(stationStop);
+            settings.favourite=true;
+        }
         if(incoming!=Long.MIN_VALUE)
             window=LocalDate.ofEpochDay(Math.floorDiv(incoming,86400)).atStartOfDay()
                     .plusSeconds(Math.floorMod(incoming,86400)).withSecond(0).withNano(0);
@@ -150,7 +163,6 @@ final class UnifiedBoard extends Dialog {
         TextView boardHeading=a.digitalBoardLabel(stationStop==null?"DEPARTURE BOARD":stationStop[2],a.screenTitleColor(),23);
         boardHeading.setAccessibilityHeading(true);
         titles.addView(boardHeading);
-        if(stationStop!=null){stationSubtitle=a.boardLabel("",0xffcccccc,13);titles.addView(stationSubtitle);updateExplorationStatus();}
         title.addView(titles,new LinearLayout.LayoutParams(0,-2,1));
         if(stationStop!=null){
             stationHeaderMarks=new LinearLayout(a);stationHeaderMarks.setGravity(Gravity.CENTER_VERTICAL);
@@ -163,6 +175,15 @@ final class UnifiedBoard extends Dialog {
         close.setContentDescription("Close boards");
         title.addView(close, new LinearLayout.LayoutParams(dp(48),dp(48)));
         close.setOnClickListener(v -> leaveBoards(journeyOrigin));
+        // Keep the full-station star separate from the existing journey
+        // map/bookmark header controls to preserve room for long station names.
+        if(stationStop!=null){
+            LinearLayout status=row(panel);
+            stationSubtitle=a.boardLabel("",0xffcccccc,13);
+            status.addView(stationSubtitle,new LinearLayout.LayoutParams(0,-2,1));
+            a.addStationFavouriteIcon(status,stationStop);
+            updateExplorationStatus();
+        }
 
         // One genuine vertical layout, with no hidden or translated page.
         // Vertical scrolling is only needed if the panel is resized or the
@@ -276,7 +297,10 @@ final class UnifiedBoard extends Dialog {
     private void updateExplorationStatus(){
         if(stationSubtitle==null)return;
         boolean selected=a.explorationBookmarks.containsScope(this);
-        stationSubtitle.setText(selected?"Selected stop • Back to undo":settings.browsing?"Explore Area • Scheduled departures":"Scheduled departures");
+        stationSubtitle.setText(selected?"Selected stop • Back to undo":favourite!=null&&!favourite.isStation()?
+                "Favourite • "+a.operatorName(favourite.feed)+" "+favourite.route+
+                    (favourite.head.isEmpty()?"":" • "+favourite.head):
+                settings.browsing?"Explore Area • Scheduled departures":"Scheduled departures");
         android.graphics.drawable.Drawable icon=selected?a.bookmarkIcon(true,0xffe6c454):null;
         if(icon!=null)icon.setBounds(0,0,dp(16),dp(16));
         stationSubtitle.setCompoundDrawablesRelative(icon,null,null,null);
@@ -1176,6 +1200,7 @@ final class UnifiedBoard extends Dialog {
         final LinearLayout entry=column();
         final LinearLayout line=new LinearLayout(a);
         final LinearLayout marks=new LinearLayout(a);
+        final LinearLayout markLine=new LinearLayout(a);
         ImageView stackIndicator;
         Set<String> renderedDepartureKeys=Collections.emptySet();
         final LinearLayout details=column();
@@ -1199,6 +1224,10 @@ final class UnifiedBoard extends Dialog {
             line.addView(name,new LinearLayout.LayoutParams(0,-2,1));
             marks.setGravity(Gravity.CENTER_VERTICAL);
             line.addView(marks,new LinearLayout.LayoutParams(-2,-2));
+            markLine.setGravity(Gravity.END|Gravity.CENTER_VERTICAL);
+            markLine.setVisibility(View.GONE);
+            entry.addView(markLine,new LinearLayout.LayoutParams(-1,-2));
+            entry.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->entry.post(this::reflowMarks));
             details.setVisibility(View.GONE);
             details.setPadding(dp(8),0,dp(4),dp(6));
             entry.addView(details,new LinearLayout.LayoutParams(-1,-2));
@@ -1257,9 +1286,23 @@ final class UnifiedBoard extends Dialog {
             plus.setVisibility(isTransit()?View.VISIBLE:View.INVISIBLE);
             compass.setVisibility(isTransit()?View.VISIBLE:View.GONE);
         }
+        void reflowMarks(){
+            int width=entry.getWidth();
+            if(width<=0)return;
+            // Three or more 48dp actions must not squeeze a station name
+            // into a few characters on compact phones or large font settings.
+            boolean below=isTransit()&&(width-dp(40+56+48*marks.getChildCount())<dp(128)||a.boardScale()>1.2f||a.getResources().getConfiguration().fontScale>1.25f);
+            LinearLayout target=below?markLine:line;
+            if(marks.getParent()!=target){
+                ((ViewGroup)marks.getParent()).removeView(marks);
+                target.addView(marks,new LinearLayout.LayoutParams(-2,-2));
+            }
+            markLine.setVisibility(below?View.VISIBLE:View.GONE);
+        }
         void paint(){
             boolean marked=a.pickerSame(data.stop,a.start)||a.pickerSame(data.stop,a.destination);
-            line.setBackgroundColor(dragOver?0xff596b39:marked?0xff50451b:0xff303236);
+            int color=dragOver?0xff596b39:marked?0xff50451b:0xff303236;
+            line.setBackgroundColor(color);markLine.setBackgroundColor(color);
         }
         void updateMark(){
             marks.removeAllViews();marks.setBackgroundColor(0x00000000);stackIndicator=null;
@@ -1272,7 +1315,9 @@ final class UnifiedBoard extends Dialog {
                 marks.addView(stackIndicator,new LinearLayout.LayoutParams(dp(48),dp(48)));
                 refreshStackedIndicator();
             }
+            if(isTransit())a.addStationFavouriteIcon(marks,data.stop);
             marks.setBackgroundColor(0x00000000);paint();
+            entry.post(this::reflowMarks);
         }
         void refreshStackedIndicator(){
             if(stackIndicator==null)return;

@@ -1,0 +1,1 @@
+Star stops and stations to save their entire departure boards. Favourite Departures now separates Stops & Stations from Services and preserves existing favourites and journey bookmarks.

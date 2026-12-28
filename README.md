@@ -4,7 +4,7 @@
 
 **Explore public transport. Understand your connections. Chart your own journey.**
 
-**v0.71.98 | Android 13+ | Experimental release**
+**v0.72.04 | Android 13+ | Experimental release**
 
 [Download the illustrated PDF user guide](docs/TransitExplorer_User_Guide.pdf) · [Development history](CHANGELOG.md)
 
@@ -48,6 +48,9 @@ Transit Explorer GTA is independent and is not affiliated with, endorsed by, or 
 
 **Open the Departure Board.** Tap Departure Board on the home screen to browse nearby stops directly, or tap Journey > New to enter the same board from Journey. Closing it returns to the screen it was opened from. Select North, South, West or East for directional discovery. Nearby stop suggestions are ordered by distance from device location when available. Direction indicators are approximate.
 
+**Favourites.** Star a stop or station in nearby/search results, or use the star in its board header, to save its whole departure board. Star a scheduled departure to save only that recurring service and exact boarding stop. Filled stars remove the corresponding favourite. Open the solid gold star beside Departure Board to view the separate Stops & Stations and Services lists. A whole-station favourite opens the usual board with all eligible services and connected platforms; a service favourite opens its selected route and headsign. Both use the current Toronto date and time, and closing the board returns to favourites. Existing service favourites are retained when upgrading. Changing journey bookmarks does not clear favourites. If a stop or service identifier changes after a GTFS update, remove the obsolete favourite and star the replacement. Favourites are included in transit backup preferences.
+
+
 **Set endpoints.** Select the green Start or red Stop flag, then search for a stop, station or address in the single search field. Typing, the magnifying glass and keyboard Search query imported routes and stops; use the separately labelled Address button for online address lookup. Tap a matching bookmark, or drag a flag onto an appropriate result. Green and red identify the endpoints; gold is for individual departures. Once Start is assigned, gold becomes the default on the current and subsequent boards. Select red whenever you want to place or change Stop, or green to change Start; after placing an endpoint the board returns to its default. Clearing Start restores the green default.
 
 **Clear or dismiss.** Tap an already assigned endpoint bookmark to toggle it off. The crossed-bookmark control clears bookmarks with confirmation; save a journey first if needed. The top-right X closes the board without clearing the journey.
@@ -84,7 +87,7 @@ Transit Explorer GTA is independent and is not affiliated with, endorsed by, or 
 
 ## Manage data and troubleshoot
 
-**Installed version.** Open Settings to see the actual installed APK version below the heading. Diagnostics also reports it. Version 0.71.98 uses version code 370.
+**Installed version.** Open Settings to see the actual installed APK version below the heading. Diagnostics also reports it. Version 0.72.04 uses version code 376.
 
 **Backup and restore.** Open Settings > Transit Data & Backup. Create a complete backup ZIP and save it somewhere safe. Restore from Backup replaces applicable local data and preferences; keep a separate backup first. Progress is stage-specific. Allow sufficient storage and do not interrupt final commit. Backups are not encrypted and may contain private locations.
 
@@ -170,7 +173,7 @@ Copy the address into your Bitcoin wallet. Verify the address and network before
 
 Empowering Ideas Through Independent Development
 
-**My other projects:** [Arkhive](https://truthunbent.github.io/veilocity/English/English.html)
+**My other projects:** [Arkhive](https://truthunbent.github.io/veilocity/index.html)
 
 
 ## Project background
@@ -581,6 +584,30 @@ See [the device test checklist](docs/UNIFIED_BOARD_TEST_PLAN.md) for experimenta
 - Keep date/refresh, time window and two-hour navigation, and put Filters beside the three transport icons. Preserve the station-only Board stop/Nearby stops toggle.
 - Remove the Reset board text size button. Move both separate search fields to the bottom of the panel: route/destination/subsequent-stop search first, then stop/station/address search with its magnifier. Retain local stop matches, the actionable address-search prompt and keyboard Search/Enter.
 - Preserve the collapse/resize handle, five bookmark/Journey controls, shared result rows, existing filter behaviour, saved journeys and pinch-to-scale. Standard vertical scrolling remains available when screen space is limited.
+
+### v0.72.04 — Matching Home Icon Colours
+- Use the same pale gold theme colour for the filled Favourites star and normal Explore plus icon. Keep the active Finder highlight and individual favourite-state colours unchanged.
+
+### v0.72.03 — Solid Gold Home Favourites Star
+- Fill the home-screen Favourites shortcut with the existing gold star artwork. Keep the shortcut geometry and saved-state stars on departure, stop and station rows unchanged.
+
+### v0.72.02 — Aligned Home Shortcuts
+- Place Explore directly below Departure Board, and Refresh stations / Filters directly below Journey.
+- Use the same proportional width, height, margins and insets for the home-screen star and plus shortcuts on folded and unfolded displays.
+- Rename the favourites screen and its home shortcut to Favourites; saved stops, stations and services are unchanged.
+
+### v0.72.01 — Favourite Stops and Stations
+- Star nearby/searched stops and station board headers to save the whole departure board. The same home-screen star opens separate Stops & Stations and Services sections.
+- Reopening a station favourite uses the usual current-time board with all eligible routes and platforms, without a service-specific filter. Existing saved service favourites, journey bookmarks and backups are preserved.
+- Keep the star distinct from the coloured journey flags; move the stop-row action icons onto a second line when needed on compact screens.
+
+### v0.72.00 — Favourite Departure Boards
+- Add an inset star beside Departure Board on the home map; it opens a Journey-style favourites list.
+- Star a scheduled departure to save its operator, exact boarding platform, route ID and headsign; a filled star removes it. Reopen the saved service using the current Toronto date and two-hour window, with the normal timetable controls.
+- Keep favourites separate from journey bookmarks, preserve them across app restarts and include them in the existing preferences backup. No extra GPS polling or live arrival prediction.
+
+### v0.71.99 — Arkhive Homepage Link
+- Update the Arkhive link in the voluntary support panel and README to the Veilocity homepage. No transit or journey logic changes.
 
 ### v0.71.98 — Arkhive Link Update
 - Update the Arkhive link in the voluntary support panel and README to the new Veilocity English website. No transit or journey logic changes.

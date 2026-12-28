@@ -1,3 +1,27 @@
+## v0.72.04 — Matching Home Icon Colours
+- Use the same pale gold theme colour for the filled Favourites star and normal Explore plus icon. Keep the active Finder highlight and individual favourite-state colours unchanged.
+
+## v0.72.03 — Solid Gold Home Favourites Star
+- Fill the home-screen Favourites shortcut with the existing gold star artwork. Keep the shortcut geometry and saved-state stars on departure, stop and station rows unchanged.
+
+## v0.72.02 — Aligned Home Shortcuts
+- Place Explore directly below Departure Board, and Refresh stations / Filters directly below Journey.
+- Use the same proportional width, height, margins and insets for the home-screen star and plus shortcuts on folded and unfolded displays.
+- Rename the favourites screen and its home shortcut to Favourites; saved stops, stations and services are unchanged.
+
+## v0.72.01 — Favourite Stops and Stations
+- Star nearby/searched stops and station board headers to save the whole departure board. The same home-screen star opens separate Stops & Stations and Services sections.
+- Reopening a station favourite uses the usual current-time board with all eligible routes and platforms, without a service-specific filter. Existing saved service favourites, journey bookmarks and backups are preserved.
+- Keep the star distinct from the coloured journey flags; move the stop-row action icons onto a second line when needed on compact screens.
+
+## v0.72.00 — Favourite Departure Boards
+- Add an inset star beside Departure Board on the home map; it opens a Journey-style favourites list.
+- Star a scheduled departure to save its operator, exact boarding platform, route ID and headsign; a filled star removes it. Reopen the saved service using the current Toronto date and two-hour window, with the normal timetable controls.
+- Keep favourites separate from journey bookmarks, preserve them across app restarts and include them in the existing preferences backup. No extra GPS polling or live arrival prediction.
+
+## v0.71.99 — Arkhive Homepage Link
+- Update the Arkhive link in the voluntary support panel and README to the Veilocity homepage. No transit or journey logic changes.
+
 ## v0.71.98 — Arkhive Link Update
 - Update the Arkhive link in the voluntary support panel and README to the new Veilocity English website. No transit or journey logic changes.
 

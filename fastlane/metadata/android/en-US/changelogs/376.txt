@@ -1,0 +1,1 @@
+Match the filled home Favourites star colour to the normal Explore plus icon. Retain the active Finder highlight and saved-state star colours.
