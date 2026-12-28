@@ -1,6 +1,7 @@
 """Source contracts for the home-screen shortcut and board return path."""
 from pathlib import Path
 import unittest
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 JAVA = ROOT / "app/src/main/java/org/transitexplorer/veilocity"
@@ -28,10 +29,32 @@ class HomeDepartureBoardTests(unittest.TestCase):
 
     def test_home_shortcut_colours_match(self):
         self.assertIn("favourites.setImageDrawable(favouriteStarIcon(true,screenTitleColor()))", MAIN)
-        self.assertIn("finderButton.setTextColor(finderActive?0xfffff4ce:screenTitleColor())", MAIN)
+        self.assertIn("finderButton.setImageTintList(android.content.res.ColorStateList.valueOf(finderActive?0xfffff4ce:screenTitleColor()))", MAIN)
         self.assertIn("return favouriteStarIcon(saved,saved?0xffe6c454:screenTitleColor());", MAIN)
         self.assertIn("star.close();paint.setColor(color);", MAIN)
         self.assertIn("saved?android.graphics.Paint.Style.FILL_AND_STROKE:android.graphics.Paint.Style.STROKE", MAIN)
+
+    def test_home_glyphs_share_drawable_size_and_padding(self):
+        drawable = ET.parse(ROOT / "app/src/main/res/drawable/ic_home_plus.xml").getroot()
+        android = "{http://schemas.android.com/apk/res/android}"
+        self.assertEqual(drawable.get(android + "width"), "24dp")
+        self.assertEqual(drawable.get(android + "height"), "24dp")
+        self.assertEqual(drawable.get(android + "viewportWidth"), "24")
+        self.assertEqual(drawable.get(android + "viewportHeight"), "24")
+        self.assertEqual(drawable.find("path").get(android + "fillColor"), "@color/screen_title_color")
+        self.assertEqual(drawable.find("path").get(android + "pathData"),
+                         "M10.3,2 H13.7 V10.3 H22 V13.7 H13.7 V22 H10.3 V13.7 H2 V10.3 H10.3 Z")
+        star = MAIN.split("Drawable favouriteStarIcon(boolean saved,int color)", 1)[1].split("ImageButton favouriteStarButton", 1)[0]
+        self.assertIn("getIntrinsicWidth(){return dp46(24);}", star)
+        self.assertIn("getIntrinsicHeight(){return dp46(24);}", star)
+        self.assertIn("radius=i%2==0?10:4.6f", star)
+        shortcut = MAIN.split("void configureHomeShortcut(ImageButton button)", 1)[1].split("void setupStationMap", 1)[0]
+        self.assertIn("button.setScaleType(ImageView.ScaleType.FIT_CENTER)", shortcut)
+        self.assertIn("button.setPadding(dp46(10),dp46(10),dp46(10),dp46(10))", shortcut)
+        self.assertIn("configureHomeShortcut(favourites)", MAIN)
+        self.assertIn("configureHomeShortcut(finderButton)", MAIN)
+        self.assertIn("finderButton.setImageResource(R.drawable.ic_home_plus)", MAIN)
+        self.assertNotIn('finderButton.setText("+")', MAIN)
 
     def test_explore_and_refresh_swapped(self):
         row = MAIN.split(" void setupStationMap(",1)[1].split("mapHint=new TextView",1)[0]

@@ -1,3 +1,6 @@
+## v0.72.05 — Matching Home Icon Sizes
+- Replace the text-based Explore plus with a centred 24dp vector icon, with a 20dp visible cross to match the filled star's visual size. Both shortcuts share the same padding and scaling, and retain their colours, button dimensions and behaviour.
+
 ## v0.72.04 — Matching Home Icon Colours
 - Use the same pale gold theme colour for the filled Favourites star and normal Explore plus icon. Keep the active Finder highlight and individual favourite-state colours unchanged.
 

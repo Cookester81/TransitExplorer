@@ -55,7 +55,7 @@ class ScreenPaletteTest(unittest.TestCase):
             self.assertTrue(paths)
             for path in paths:
                 self.assertEqual(path.get(ANDROID + "strokeColor"), "@color/screen_title_color")
-        self.assertIn("finderButton.setTextColor(finderActive?0xfffff4ce:screenTitleColor())", MAIN)
+        self.assertIn("finderButton.setImageTintList(android.content.res.ColorStateList.valueOf(finderActive?0xfffff4ce:screenTitleColor()))", MAIN)
         self.assertIn("stationExploreButton.setTextColor(exploreMode?0xff30280f:screenTitleColor())", MAIN)
 
     def test_two_colour_launcher_uses_un_tinted_artwork(self):
