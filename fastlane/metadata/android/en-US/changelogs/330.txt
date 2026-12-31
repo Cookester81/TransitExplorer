@@ -1,0 +1,1 @@
+Fixed green Start and red Stop selection on scheduled departure rows. Yellow continues to bookmark services independently. Expanded subsequent stops also support endpoint selection. Retained inline address search, drag-and-drop and map actions.

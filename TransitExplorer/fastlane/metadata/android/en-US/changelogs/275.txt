@@ -1,0 +1,1 @@
+Add maximum Journey timeline expansion by hiding header details while retaining the title, map controls and footer. Preserve departure board return confirmation.

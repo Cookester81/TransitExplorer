@@ -1,0 +1,1 @@
+Removed premature empty-transit-search messages. Stop matches still appear as you type; press the magnifying glass or keyboard Search to look up an address. Genuine address results and search feedback are retained.

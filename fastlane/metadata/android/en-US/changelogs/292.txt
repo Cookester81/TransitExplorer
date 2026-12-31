@@ -1,0 +1,1 @@
+Group Explore and the independent local bus finder in a single gold-bordered control with a wide inset plus button; preserve existing discovery logic.

@@ -1,0 +1,1 @@
+Shorten the Journey footer button to Clear, retaining its existing confirmation and behaviour.

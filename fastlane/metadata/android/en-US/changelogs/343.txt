@@ -1,0 +1,1 @@
+Simplify Departure Board return confirmations to Return, with Cancel and Return actions. Navigation and transport filtering are unchanged.

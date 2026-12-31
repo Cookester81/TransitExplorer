@@ -1,0 +1,1 @@
+Extended golden-yellow borders to departure board controls and results, direction selection popup and compass tiles, and My Journey popup and content area.

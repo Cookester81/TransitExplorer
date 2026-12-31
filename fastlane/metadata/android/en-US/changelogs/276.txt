@@ -1,0 +1,1 @@
+- Preserve departure board history for Back navigation; confirm session exit from the original board or any X button. Remove the gold perimeter in full-screen Journey maps and restore it on close.

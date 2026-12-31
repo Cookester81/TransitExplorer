@@ -1,0 +1,1 @@
+Align the Explore hint and Location status with the main map’s rounded corners.

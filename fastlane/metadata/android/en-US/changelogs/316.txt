@@ -1,0 +1,1 @@
+Enable direct movement-based dragging of compact endpoint flags while retaining long-press and tap actions.

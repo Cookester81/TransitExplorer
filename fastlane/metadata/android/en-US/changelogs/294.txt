@@ -1,0 +1,1 @@
+Enforce equal-width Filters/Refresh and Explore toolbar controls, including the nested plus button.

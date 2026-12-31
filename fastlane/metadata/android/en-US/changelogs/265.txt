@@ -1,0 +1,1 @@
+Remove manual journey leg reordering buttons while retaining leg numbering, existing sequence, bookmarks and map navigation.

@@ -1,0 +1,1 @@
+Hide the Transit Data & Backup scrollbar while retaining touch scrolling.

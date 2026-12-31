@@ -1,0 +1,1 @@
+A cleaner Departure Board with just one stop, station and address search field. Retains the magnifier, keyboard Search/Enter, compass controls, filters and all bookmark and journey actions.

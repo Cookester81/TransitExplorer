@@ -1,0 +1,1 @@
+Extend dot-matrix lettering to digits 0–9 and departure stop labels; preserve timetable and journey data.

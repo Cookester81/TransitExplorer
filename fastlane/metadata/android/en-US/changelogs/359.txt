@@ -1,0 +1,1 @@
+Show a train and double-decker bus together on the existing GO Bus / Rail filter. Filtering behaviour stays unchanged.

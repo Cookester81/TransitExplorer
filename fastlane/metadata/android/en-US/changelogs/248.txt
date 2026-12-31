@@ -1,0 +1,1 @@
+Added Start Journey to departure boards for direct access to My Journey while preserving bookmarks and selections.

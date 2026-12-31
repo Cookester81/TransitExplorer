@@ -1,0 +1,1 @@
+Search addresses using the magnifying glass beside the input, the keyboard Search key, or Enter. Transit stops still appear as you type. The separate Search address button has been removed.

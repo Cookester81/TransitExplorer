@@ -1,0 +1,1 @@
+Separate nearby departures and journey planning into dedicated tabs.

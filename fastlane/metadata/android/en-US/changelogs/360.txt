@@ -1,0 +1,1 @@
+Remove app-generated toast pop-ups. Keep essential errors, confirmations, and timetable guidance visible through regular screens and dialogs.

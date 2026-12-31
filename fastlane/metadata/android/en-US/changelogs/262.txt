@@ -1,0 +1,1 @@
+Rename the departure board Start Journey button to Return to Journey. Navigation is unchanged.

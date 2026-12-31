@@ -1,0 +1,1 @@
+Make white and near-white icon pixels transparent across header and launcher artwork.

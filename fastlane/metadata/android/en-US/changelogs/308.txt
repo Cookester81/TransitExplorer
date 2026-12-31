@@ -1,0 +1,1 @@
+Display the embedded Journey map for selected endpoints even without transit legs, with green Start and red Stop markers and existing map framing and controls. No automatic routing.

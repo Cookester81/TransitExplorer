@@ -1,0 +1,1 @@
+Unified transport discovery icons and direct departure mode filters; automatic exploration rectangle visibility.

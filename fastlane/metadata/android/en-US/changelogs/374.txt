@@ -1,0 +1,1 @@
+Align Explore beneath Departure Board and Refresh stations beneath Journey. Match the star and plus shortcut dimensions and rename the saved boards screen Favourites.

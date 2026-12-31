@@ -1,0 +1,1 @@
+Keep journey map arrows horizontal and retain orientation on north/south or ambiguous segments.

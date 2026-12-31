@@ -1,0 +1,1 @@
+Centre transport icons between departure time and route badge with balanced spacing in compact and wide board layouts.

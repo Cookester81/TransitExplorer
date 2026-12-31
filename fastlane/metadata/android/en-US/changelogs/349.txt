@@ -1,0 +1,1 @@
+Simplify Journey buttons to New, Save and Load. Keep the Clear footer and existing actions unchanged.

@@ -1,0 +1,1 @@
+Moved the Main Map golden border to the outer screen perimeter, enclosing all controls and removing the internal map outline.

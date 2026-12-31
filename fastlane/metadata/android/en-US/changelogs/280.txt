@@ -1,0 +1,1 @@
+Themed departure board exit confirmations with gold borders, rounded buttons and responsive width.

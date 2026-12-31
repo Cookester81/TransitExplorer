@@ -1,0 +1,1 @@
+Improved Current Journey Start and Stop cards with extra padding, distinct coloured endpoint labels and matching bookmark icons. Map and endpoint actions remain unchanged.

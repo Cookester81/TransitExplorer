@@ -1,0 +1,1 @@
+Move the full-screen Journey map close button below the compass to avoid overlap.

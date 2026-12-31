@@ -1,0 +1,7 @@
+Transit Explorer GTA is a free Android application for independent public transit navigation using publicly available GTFS data, OpenStreetMap and MapLibre.
+
+Explore transit stops, search by direction, browse scheduled departures, bookmark services, save journeys and follow your location on an integrated map. Import transit data for offline timetable access. Estimated departures are marked and are not confirmed live services.
+
+The app focuses on the Greater Toronto Area, including TTC, GO Transit, York Region Transit, Durham Region Transit and UP Express. Internet access may be needed for maps, address searches and transit data downloads. No Google Maps API key or Google account is required.
+
+Licensed under GNU GPL v3.

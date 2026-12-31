@@ -1,0 +1,1 @@
+Simplified departure board exit confirmation with Cancel and Exit actions.

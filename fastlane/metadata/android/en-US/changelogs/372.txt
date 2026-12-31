@@ -1,0 +1,1 @@
+Save recurring departures with a star. Open Favourite Departures directly from the home map, then tap a saved service for upcoming scheduled departures. Favourites are separate from journey bookmarks and included in backups.

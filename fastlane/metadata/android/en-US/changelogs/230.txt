@@ -1,0 +1,1 @@
+Remove bulk and unattended downloads; show installed and missing scheduled feeds on startup with direct access to individual provider settings and backup restoration.

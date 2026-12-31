@@ -1,0 +1,1 @@
+Mirror departure board styling in journey results with dot-matrix stop names, gold pinned rows and right-aligned coloured bookmark icons.

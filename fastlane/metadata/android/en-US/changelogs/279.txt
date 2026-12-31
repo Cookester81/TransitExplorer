@@ -1,0 +1,1 @@
+Fixed Journey map controls: left up arrow retreats, right down arrow advances in waypoint order, independent of travel direction.

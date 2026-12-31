@@ -1,0 +1,1 @@
+Rename the transport filter to All Transport and display the installed app version in Settings.

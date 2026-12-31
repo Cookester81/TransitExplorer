@@ -1,0 +1,1 @@
+Moved the journey direction outline to the outer dialog window, including header and footer; restored neutral compass tile borders.

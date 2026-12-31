@@ -1,0 +1,1 @@
+Removed the Board Back arrow and Journey/Board tabs. Controls now follow horizontal finger drags and settle with a smooth slide. Android Back and close remain. Results, filters, flags and expanded departures stay independent. Includes accessible page scroll actions.

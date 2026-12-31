@@ -1,0 +1,1 @@
+Combined Journey and Board controls into one compact panel. Removed horizontal control swiping and the text-size reset button. Compass, timetable, transport, filters and both searches are available together.

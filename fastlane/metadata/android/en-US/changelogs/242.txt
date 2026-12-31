@@ -1,0 +1,1 @@
+Added departure board exit confirmation for the X, Back button and Android back navigation. Existing return paths and journey selections are retained.

@@ -1,0 +1,1 @@
+Center the gold header title alongside the logo and increase its size while retaining responsive scaling.

@@ -1,0 +1,1 @@
+Match the visible Explore plus icon size to the filled Favourites star. Preserve existing button geometry, colours and behaviour.

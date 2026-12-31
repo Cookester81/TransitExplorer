@@ -1,0 +1,1 @@
+Shared, foreground-only location with GPS-only, network-only and Off modes. Reduced location request frequency, bounded background work and routing memory, improved lifecycle cleanup and resource diagnostics.

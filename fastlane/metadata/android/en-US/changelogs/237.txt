@@ -1,0 +1,1 @@
+Added a top-right departure board close button returning to direction selection. Existing Back behavior retained.

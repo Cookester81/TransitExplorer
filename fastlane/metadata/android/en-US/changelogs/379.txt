@@ -1,0 +1,1 @@
+Use the existing dot-matrix style for favourite service and stop/station names only. Preserve all other Favourites typography and behaviour.

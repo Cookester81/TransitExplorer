@@ -1,0 +1,1 @@
+Bottom-align the gold Transit Explorer GTA title with the branding icon while retaining the existing header height and styling.

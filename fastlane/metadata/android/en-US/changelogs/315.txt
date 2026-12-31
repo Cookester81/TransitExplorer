@@ -1,0 +1,1 @@
+Reuse board bookmark dimensions and padding; compact icon-only draggable endpoint selectors.

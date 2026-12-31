@@ -1,0 +1,1 @@
+Place the transparent gold full-screen Journey close control beside the compass, retaining a 48dp touch target.

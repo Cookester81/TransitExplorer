@@ -1,0 +1,1 @@
+Equalize map toolbar controls and separate departure-map return into a conditional header close button; retain nested Explore plus and discovery logic.

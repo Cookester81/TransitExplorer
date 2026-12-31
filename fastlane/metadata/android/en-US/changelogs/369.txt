@@ -1,0 +1,1 @@
+Search route numbers and destinations, with distinct green route rows and expandable departures. Use a separate address lookup. Include nearby terminal platforms across networks and share the timetable estimate settings between Chart and Departure Board. Improve no-connection diagnostics.
